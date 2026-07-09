@@ -1,111 +1,151 @@
-import { useState, useMemo } from "react";
+// frontend/src/components/EndoLens.jsx
+import React, { useState } from "react";
 
-const SYMPTOMS = [
-  { key: "dysmenorrhea", label: "Dysmenorrhea", hint: "Cyclic pelvic pain that starts before or with menstrual bleeding", weight: 2 },
-  { key: "dyspareunia", label: "Dyspareunia", hint: "Pain during or after intercourse, especially deep pain", weight: 2 },
-  { key: "cyclicBowel", label: "Cyclic bowel symptoms", hint: "Bloating, painful bowel movements that intensify around your period", weight: 1 },
-  { key: "cyclicBladder", label: "Cyclic bladder symptoms", hint: "Urinary urgency or pain that intensifies around your period", weight: 1 },
-  { key: "chronicPelvicPain", label: "Chronic non-cyclic pelvic pain", hint: "Pain present most days, not tied to the cycle", weight: 1 },
-  { key: "infertility", label: "Difficulty conceiving", hint: "12+ months of unprotected attempts without pregnancy", weight: 1 },
-  { key: "feverOrDischarge", label: "Fever or unusual discharge", hint: "Suggests an infectious process rather than endometriosis", weight: -2 },
-  { key: "bowelHabitChange", label: "Bowel habit changes without pelvic pain link", hint: "Symptoms track with food/stress more than the menstrual cycle", weight: -1 },
+const QUESTION_GROUPS = [
+  {
+    id: "dysmenorrhea",
+    label: "Dysmenorrhea (Painful Periods)",
+    items: [
+      { id: "d1", text: "Pain begins before menstrual bleeding starts", weight: 2 },
+      { id: "d2", text: "Pain is severe enough to miss school/work", weight: 3 },
+      { id: "d3", text: "Over-the-counter pain relief provides little relief", weight: 2 },
+      { id: "d4", text: "Pain radiates to the lower back or thighs", weight: 1 },
+    ],
+  },
+  {
+    id: "dyspareunia",
+    label: "Dyspareunia (Pain During Intercourse)",
+    items: [
+      { id: "p1", text: "Deep pelvic pain during or after intercourse", weight: 3 },
+      { id: "p2", text: "Pain that is consistently cyclical (worse near periods)", weight: 2 },
+    ],
+  },
+  {
+    id: "bowel",
+    label: "Cyclic Bowel & Bladder Symptoms",
+    items: [
+      { id: "b1", text: "Painful bowel movements that worsen around periods", weight: 2 },
+      { id: "b2", text: "Cyclic bloating (\"endo belly\")", weight: 1 },
+      { id: "b3", text: "Alternating constipation/diarrhea tied to cycle timing", weight: 2 },
+      { id: "b4", text: "Painful urination that is cyclical rather than constant", weight: 1 },
+    ],
+  },
 ];
 
-function interpret(score, checked) {
-  if (checked.feverOrDischarge) {
-    return {
-      level: "differential",
-      title: "Consider an infectious differential",
-      body:
-        "Fever or unusual discharge alongside pelvic symptoms points toward pelvic inflammatory disease (PID) rather than endometriosis. This pattern warrants prompt clinical evaluation, ideally within days, since PID is time-sensitive to treat.",
-    };
-  }
-  if (score >= 4) {
-    return {
-      level: "high",
-      title: "Pattern consistent with an endometriosis workup",
-      body:
-        "The combination of cyclic pain tied to menstruation, especially alongside deep dyspareunia, is the classic endometriosis pattern. A gynecologist can discuss imaging (transvaginal ultrasound) and, if needed, laparoscopic evaluation.",
-    };
-  }
-  if (score >= 2) {
-    return {
-      level: "moderate",
-      title: "Worth a clinical conversation",
-      body:
-        "Some cyclic features are present. It's reasonable to track symptoms across 2–3 cycles and bring the pattern to a clinician, who can help distinguish endometriosis from IBS or other causes of cyclic pelvic discomfort.",
-    };
-  }
-  return {
-    level: "low",
-    title: "Limited cyclic pattern so far",
-    body:
-      "Few of the classic cyclic markers are checked. If bowel symptoms dominate and shift with diet or stress rather than the menstrual cycle, irritable bowel syndrome (IBS) is a common differential worth discussing with a clinician.",
-  };
-}
-
-const LEVEL_STYLE = {
-  high: "bg-alert/10 border-alert/40",
-  differential: "bg-alert/10 border-alert/40",
-  moderate: "bg-caution/10 border-caution/40",
-  low: "bg-calm/10 border-calm/40",
-};
+const MAX_SCORE = QUESTION_GROUPS.flatMap((g) => g.items).reduce(
+  (sum, item) => sum + item.weight,
+  0
+);
 
 export default function EndoLens() {
   const [checked, setChecked] = useState({});
+  const [result, setResult] = useState(null);
 
-  const score = useMemo(
-    () => SYMPTOMS.reduce((sum, s) => sum + (checked[s.key] ? s.weight : 0), 0),
-    [checked]
-  );
-  const anyChecked = Object.values(checked).some(Boolean);
-  const result = anyChecked ? interpret(score, checked) : null;
+  function toggleItem(id) {
+    setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
 
-  function toggle(key) {
-    setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
+  function runEvaluation() {
+    let score = 0;
+    let cyclicalBowelHits = 0;
+
+    QUESTION_GROUPS.forEach((group) => {
+      group.items.forEach((item) => {
+        if (checked[item.id]) {
+          score += item.weight;
+          if (group.id === "bowel") cyclicalBowelHits += 1;
+        }
+      });
+    });
+
+    const percentage = Math.round((score / MAX_SCORE) * 100);
+
+    let band;
+    if (percentage >= 60) {
+      band = {
+        label: "Higher Concordance with Endometriosis Pattern",
+        tone: "high",
+      };
+    } else if (percentage >= 30) {
+      band = { label: "Moderate / Mixed Symptom Pattern", tone: "moderate" };
+    } else {
+      band = { label: "Lower Concordance with Screened Pattern", tone: "low" };
+    }
+
+    const differential =
+      cyclicalBowelHits >= 2
+        ? "Bowel-predominant symptoms that track with the menstrual cycle (rather than being constant) point away from a pure IBS picture and warrant discussion of endometriosis alongside IBS/PID differentials with a clinician."
+        : "Bowel symptoms here are limited, so this screen leans more toward gynecologic pain patterns than a bowel-driven differential — still worth discussing with a clinician alongside PID and other pelvic pain causes.";
+
+    setResult({ score, percentage, band, differential });
   }
 
   return (
-    <div className="space-y-6 max-w-3xl">
-      <header>
-        <h1 className="font-display text-2xl font-semibold text-ink">EndoLens Triage Tool</h1>
-        <p className="text-sm text-muted mt-1">
-          A structured symptom check to help frame a conversation with a clinician — not a diagnosis.
+    <div className="max-w-3xl space-y-6">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h2 className="text-slate-100 font-semibold text-lg mb-1">
+          EndoLens Triage Tool
+        </h2>
+        <p className="text-sm text-slate-500">
+          A self-report screening checklist to help organize a conversation
+          with a clinician. This tool does not diagnose any condition.
         </p>
-      </header>
-
-      <div className="bg-panel border border-hairline rounded-xl p-5 panel-texture space-y-1">
-        {SYMPTOMS.map((s) => (
-          <label
-            key={s.key}
-            className="flex items-start gap-3 py-3 border-b border-hairline last:border-b-0 cursor-pointer"
-          >
-            <input
-              type="checkbox"
-              checked={!!checked[s.key]}
-              onChange={() => toggle(s.key)}
-              className="mt-1 h-4 w-4 accent-pulse"
-            />
-            <span>
-              <span className="block text-sm text-ink">{s.label}</span>
-              <span className="block text-xs text-muted mt-0.5">{s.hint}</span>
-            </span>
-          </label>
-        ))}
       </div>
+
+      {QUESTION_GROUPS.map((group) => (
+        <div
+          key={group.id}
+          className="bg-slate-900 border border-slate-800 rounded-xl p-5"
+        >
+          <h3 className="text-slate-200 font-semibold mb-3">{group.label}</h3>
+          <div className="space-y-2">
+            {group.items.map((item) => (
+              <label
+                key={item.id}
+                className="flex items-center gap-3 text-sm text-slate-300 cursor-pointer select-none"
+              >
+                <input
+                  type="checkbox"
+                  checked={!!checked[item.id]}
+                  onChange={() => toggleItem(item.id)}
+                  className="h-4 w-4 rounded border-slate-600 bg-slate-800 text-cyan-500 focus:ring-cyan-500"
+                />
+                {item.text}
+              </label>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <button
+        type="button"
+        onClick={runEvaluation}
+        className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium rounded-lg px-4 py-2.5 transition-colors"
+      >
+        Evaluate Checklist
+      </button>
 
       {result && (
-        <div className={`border rounded-xl p-5 ${LEVEL_STYLE[result.level]}`}>
-          <h2 className="font-display font-semibold text-ink mb-2">{result.title}</h2>
-          <p className="text-sm text-ink/90 leading-relaxed">{result.body}</p>
+        <div
+          className={[
+            "rounded-xl p-5 border",
+            result.band.tone === "high"
+              ? "bg-amber-950/40 border-amber-600 text-amber-100"
+              : "bg-slate-900 border-slate-800 text-slate-200",
+          ].join(" ")}
+        >
+          <h3 className="font-bold text-lg mb-1">{result.band.label}</h3>
+          <p className="text-sm text-slate-400 mb-3">
+            Weighted symptom score: {result.score} / {MAX_SCORE} (
+            {result.percentage}%)
+          </p>
+          <p className="text-sm mb-3">{result.differential}</p>
+          <p className="text-xs text-slate-500 italic">
+            This is an educational self-screen, not a diagnosis. Please bring
+            these results to a licensed clinician for proper evaluation.
+          </p>
         </div>
       )}
-
-      <div className="text-xs text-muted border-t border-hairline pt-4">
-        EndoLens is a screening aid, not a diagnostic tool. Endometriosis is confirmed clinically and, often,
-        surgically — this checklist only helps organize what to bring to that appointment. Always seek same-day
-        care for fever with pelvic pain, heavy bleeding, or sudden severe pain.
-      </div>
     </div>
   );
 }

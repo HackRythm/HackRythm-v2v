@@ -20,7 +20,7 @@ own location so the pipeline works regardless of the execution directory.
 Unified record schema
 ---------------------
 {
-    "scope":        str   -- domain tag   ("lactation_safety" | "maternal_vitals" | "endometriosis"),
+    "scope":        str   -- domain tag   ("lactation_safety" | "maternal_vitals" | "endometriosis_guidelines"),
     "identifier":   str   -- machine-friendly slug derived from the heading,
     "display_name": str   -- human-readable heading text,
     "metadata":     dict  -- all key/value pairs extracted from the section body
@@ -37,7 +37,7 @@ from typing import Any
 
 
 # =============================================================================
-# 1. DYNAMIC PATH RESOLUTION
+# 1. DYNAMIC PATH RESOLUTION & INSULATION
 # =============================================================================
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -52,7 +52,7 @@ BACKEND_TARGET = os.path.join(PROCESSED_DATA_DIR, "processed_knowledge.json")
 FRONTEND_PUBLIC_DIR = os.path.join(_PROJECT_DIR, "frontend", "public", "data")
 FRONTEND_PUBLIC_TARGET = os.path.join(FRONTEND_PUBLIC_DIR, "processed_knowledge.json")
 
-# Pre-create target directories so downstream writers never fail.
+# Enforce dynamic directory generation for all targets.
 os.makedirs(PROCESSED_DATA_DIR, exist_ok=True)
 os.makedirs(VECTOR_DB_DIR, exist_ok=True)
 os.makedirs(FRONTEND_PUBLIC_DIR, exist_ok=True)
@@ -61,6 +61,13 @@ os.makedirs(FRONTEND_PUBLIC_DIR, exist_ok=True)
 # =============================================================================
 # 2. SHARED HELPERS
 # =============================================================================
+
+def _clean_whitespace(text: str) -> str:
+    """Normalize whitespace by converting multiple spaces/newlines to a single space."""
+    if not text:
+        return ""
+    return re.sub(r"\s+", " ", text).strip()
+
 
 def _slugify(text: str) -> str:
     """Convert a display name into a lowercase, underscore-separated slug."""
@@ -144,17 +151,19 @@ def parse_lactation_file(filename: str = "lactation_safety_data.txt") -> list[di
 
         # Single-value key: value pairs.
         for m in kv_re.finditer(section):
-            meta[_slugify(m.group(1))] = m.group(2).strip()
+            meta[_slugify(m.group(1))] = _clean_whitespace(m.group(2))
 
         # Bullet-list fields.
         for m in list_field_re.finditer(section):
             items = _parse_bullet_list(m.group(2))
-            meta[_slugify(m.group(1))] = items if len(items) > 1 else items[0]
+            meta[_slugify(m.group(1))] = [
+                _clean_whitespace(i) for i in items
+            ] if len(items) > 1 else _clean_whitespace(items[0])
 
         # Prose / consensus fields.
         for m in prose_re.finditer(section):
             key = _slugify(m.group(1))
-            meta[key] = " ".join(m.group(2).split())
+            meta[key] = _clean_whitespace(m.group(2))
 
         records.append(
             {
@@ -208,11 +217,11 @@ def parse_vitals_file(filename: str = "maternal_vitals_reference.txt") -> list[d
 
         code_m = code_re.search(section)
         if code_m:
-            meta["metric_code"] = code_m.group(1).strip()
+            meta["metric_code"] = _clean_whitespace(code_m.group(1))
 
         unit_m = unit_re.search(section)
         if unit_m:
-            meta["unit"] = unit_m.group(1).strip()
+            meta["unit"] = _clean_whitespace(unit_m.group(1))
 
         # ------------------------------------------------------------------
         # Granular structural tokenization: each bullet under
@@ -231,15 +240,18 @@ def parse_vitals_file(filename: str = "maternal_vitals_reference.txt") -> list[d
                 cm = re.match(r"^(.+?):\s+(.+)$", item)
                 if cm:
                     parsed_classes.append(
-                        {"label": cm.group(1).strip(), "description": cm.group(2).strip()}
+                        {
+                            "label": _clean_whitespace(cm.group(1)),
+                            "description": _clean_whitespace(cm.group(2))
+                        }
                     )
                 else:
-                    parsed_classes.append({"label": item, "description": ""})
+                    parsed_classes.append({"label": _clean_whitespace(item), "description": ""})
             meta["clinical_classifications"] = parsed_classes
 
         emergency_m = emergency_re.search(section)
         if emergency_m:
-            meta["emergency_protocols"] = " ".join(emergency_m.group(1).split())
+            meta["emergency_protocols"] = _clean_whitespace(emergency_m.group(1))
 
         records.append(
             {
@@ -291,7 +303,7 @@ def parse_endometriosis_file(
         # Collect every Key: Value pair.
         for m in inline_kv_re.finditer(body):
             key = _slugify(m.group(1))
-            value = m.group(2).strip()
+            value = _clean_whitespace(m.group(2))
             # If the key already exists, coerce to a list.
             if key in meta:
                 existing = meta[key]
@@ -305,16 +317,16 @@ def parse_endometriosis_file(
         # Capture standalone bullet lists not already absorbed by a KV line.
         bullet_items = _parse_bullet_list(body)
         if bullet_items:
-            meta["key_points"] = bullet_items
+            meta["key_points"] = [_clean_whitespace(item) for item in bullet_items]
 
         # Capture standalone numbered lists.
         numbered_items = _parse_numbered_list(body)
         if numbered_items:
-            meta["enumerated_items"] = numbered_items
+            meta["enumerated_items"] = [_clean_whitespace(item) for item in numbered_items]
 
         records.append(
             {
-                "scope": "endometriosis",
+                "scope": "endometriosis_guidelines",
                 "identifier": identifier,
                 "display_name": heading,
                 "metadata": meta,
@@ -335,8 +347,8 @@ def _build_document_payload(record: dict[str, Any]) -> str:
     values into a single passage that is optimised for semantic embedding.
     """
     parts: list[str] = [
-        f"[{record['scope'].upper().replace('_', ' ')}]",
-        record["display_name"],
+        f"Scope: {record['scope']}",
+        f"Title: {record['display_name']}",
     ]
 
     meta = record.get("metadata", {})
@@ -457,8 +469,8 @@ def upsert_to_chromadb(
     embeds: list[list[float]] = []
 
     for idx, record in enumerate(records):
-        # Unique deterministic ID: scope::identifier
-        doc_id = f"{record['scope']}::{record['identifier']}"
+        # Scalar index identifiers (doc_chunk_0, doc_chunk_1)
+        doc_id = f"doc_chunk_{idx}"
         ids.append(doc_id)
         docs.append(_build_document_payload(record))
 
@@ -482,14 +494,14 @@ def upsert_to_chromadb(
 
 
 # =============================================================================
-# 8. MAIN PIPELINE  --  DUAL COMPILATION
+# 8. MAIN PIPELINE  --  DUAL COMPILATION & EXPORT
 # =============================================================================
 
 def main() -> None:
     """
     Run the full preprocessing pipeline:
 
-    Phase A  -- Parse raw text into structured records.
+    Phase A  -- Parse raw text into structured records with customized regex patterns.
     Phase B  -- Write identical JSON contracts to backend and frontend public targets.
     Phase C  -- Generate dense embeddings (all-MiniLM-L6-v2).
     Phase D  -- Upsert vectors into persistent ChromaDB store.

@@ -1,85 +1,81 @@
-/**
- * telemetryGenerator.js
- *
- * Frontend-side equivalent of the requested `MaternalTelemetrySimulator`
- * Python class. It stands in for a real smartwatch feed until the wearable
- * integration lands, so the dashboard (and judges) can exercise every chart
- * and alert path on demand.
- *
- * Fields returned by generateReading() intentionally mirror the backend
- * data contract: timestamp, sysBp, diaBp, heartRate, spo2, respRate,
- * temperature, bloodGlucose.
- */
+// frontend/src/utils/telemetryGenerator.js
+//
+// MaternaWatch client-side telemetry simulator.
+// Produces synthetic smartwatch-style vital sign readings so the
+// live FastAPI backend can be exercised without real hardware.
 
-// Single source of truth for "what counts as critical" — imported by the
-// dashboard so the simulator and the alert banners never drift apart.
-export const CRITICAL_THRESHOLDS = {
-  sysBp: 160,       // >= flags severe preeclampsia-range hypertension
-  diaBp: 110,        // >= flags severe hypertension
-  heartRate: 120,    // >= flags tachycardia (sepsis/anomaly range)
-  spo2: 92,          // <= flags hypoxia
-  respRate: 24,       // >= flags tachypnea
-  temperature: 38.0,  // >= flags fever (sepsis screening threshold)
-  bloodGlucose: 180,  // >= flags hyperglycemia
-};
-
-function randomInRange(min, max, decimals = 0) {
-  const value = Math.random() * (max - min) + min;
-  const factor = 10 ** decimals;
-  return Math.round(value * factor) / factor;
+function pad(n) {
+  return n.toString().padStart(2, "0");
 }
 
-export class MaternalTelemetrySimulator {
+function formatTimestamp(date) {
+  const y = date.getFullYear();
+  const m = pad(date.getMonth() + 1);
+  const d = pad(date.getDate());
+  const hh = pad(date.getHours());
+  const mm = pad(date.getMinutes());
+  const ss = pad(date.getSeconds());
+  return `${y}-${m}-${d} ${hh}:${mm}:${ss}`;
+}
+
+function randomBetween(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function randomInt(min, max) {
+  return Math.floor(randomBetween(min, max + 1));
+}
+
+// Baseline healthy pregnancy vitals (approximate clinical reference ranges)
+const LOW_RISK_RANGES = {
+  sys_bp: [105, 120],
+  dia_bp: [65, 78],
+  heart_rate: [70, 92],
+  spo2: [97, 100],
+  respiratory_rate: [14, 18],
+  temperature: [36.4, 37.2],
+  blood_glucose: [80, 110],
+  current_hrv: [65, 85],
+};
+
+// Anomalous ranges used to stress-test the backend's alerting pipeline.
+// These intentionally simulate severe hypertensive and hyperthermic events.
+const HIGH_RISK_RANGES = {
+  sys_bp: [150, 185],
+  dia_bp: [95, 120],
+  heart_rate: [110, 145],
+  spo2: [86, 93],
+  respiratory_rate: [22, 30],
+  temperature: [38.6, 40.1],
+  blood_glucose: [140, 210],
+  current_hrv: [30, 48],
+};
+
+const MaternalTelemetrySimulator = {
   /**
-   * @param {"low"|"high"} riskLevel - "low" produces readings inside normal
-   *   maternal vital bounds; "high" injects critical anomalies (modeling a
-   *   preeclampsia / sepsis-pattern event) so the dashboard's alert banners
-   *   can be demoed reliably.
-   * @returns {object} a single telemetry reading
+   * Generate a single synthetic vital reading.
+   * @param {"low"|"high"} riskLevel
+   * @returns {object} vitals reading
    */
   generateReading(riskLevel = "low") {
-    const isHigh = riskLevel === "high";
+    const ranges = riskLevel === "high" ? HIGH_RISK_RANGES : LOW_RISK_RANGES;
 
     const reading = {
-      timestamp: new Date().toISOString(),
-      riskLevel,
-      sysBp: isHigh ? randomInRange(160, 190) : randomInRange(95, 115),
-      diaBp: isHigh ? randomInRange(100, 120) : randomInRange(60, 78),
-      heartRate: isHigh ? randomInRange(120, 145) : randomInRange(68, 95),
-      spo2: isHigh ? randomInRange(85, 92) : randomInRange(96, 100),
-      respRate: isHigh ? randomInRange(24, 34) : randomInRange(12, 20),
-      temperature: isHigh ? randomInRange(38.0, 40.1, 1) : randomInRange(36.1, 37.2, 1),
-      bloodGlucose: isHigh ? randomInRange(180, 260) : randomInRange(70, 99),
+      timestamp: formatTimestamp(new Date()),
+      sys_bp: randomInt(...ranges.sys_bp),
+      dia_bp: randomInt(...ranges.dia_bp),
+      heart_rate: randomInt(...ranges.heart_rate),
+      spo2: randomInt(...ranges.spo2),
+      respiratory_rate: randomInt(...ranges.respiratory_rate),
+      temperature: Number(randomBetween(...ranges.temperature).toFixed(1)),
+      blood_glucose: randomInt(...ranges.blood_glucose),
+      baseline_hrv: 75,
+      current_hrv: randomInt(...ranges.current_hrv),
     };
 
     return reading;
-  }
+  },
+};
 
-  /**
-   * Compares a reading against CRITICAL_THRESHOLDS and returns a list of
-   * human-readable alert strings — empty array means all vitals are
-   * within normal maternal bounds.
-   */
-  static evaluateAlerts(reading) {
-    const alerts = [];
-    if (reading.sysBp >= CRITICAL_THRESHOLDS.sysBp || reading.diaBp >= CRITICAL_THRESHOLDS.diaBp) {
-      alerts.push(`Severe hypertension: ${reading.sysBp}/${reading.diaBp} mmHg — possible preeclampsia pattern.`);
-    }
-    if (reading.heartRate >= CRITICAL_THRESHOLDS.heartRate) {
-      alerts.push(`Tachycardia: heart rate ${reading.heartRate} bpm.`);
-    }
-    if (reading.spo2 <= CRITICAL_THRESHOLDS.spo2) {
-      alerts.push(`Low oxygen saturation: SpO₂ ${reading.spo2}%.`);
-    }
-    if (reading.respRate >= CRITICAL_THRESHOLDS.respRate) {
-      alerts.push(`Tachypnea: respiratory rate ${reading.respRate} breaths/min.`);
-    }
-    if (reading.temperature >= CRITICAL_THRESHOLDS.temperature) {
-      alerts.push(`Fever: ${reading.temperature}°C — sepsis screening threshold crossed.`);
-    }
-    if (reading.bloodGlucose >= CRITICAL_THRESHOLDS.bloodGlucose) {
-      alerts.push(`Hyperglycemia: blood glucose ${reading.bloodGlucose} mg/dL.`);
-    }
-    return alerts;
-  }
-}
+export default MaternalTelemetrySimulator;
+export { MaternalTelemetrySimulator };

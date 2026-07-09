@@ -386,7 +386,7 @@
     }
   },
   {
-    "scope": "endometriosis",
+    "scope": "endometriosis_guidelines",
     "identifier": "endometriosis_pathological",
     "display_name": "Endometriosis Pathological Overview",
     "metadata": {
@@ -396,7 +396,7 @@
     }
   },
   {
-    "scope": "endometriosis",
+    "scope": "endometriosis_guidelines",
     "identifier": "cyclic_and_acyclic_symptom",
     "display_name": "Cyclic and Acyclic Symptom Profiles",
     "metadata": {
@@ -413,7 +413,7 @@
     }
   },
   {
-    "scope": "endometriosis",
+    "scope": "endometriosis_guidelines",
     "identifier": "diagnostic_latency_and_differential",
     "display_name": "Diagnostic Latency and Differential Diagnostics",
     "metadata": {
@@ -429,7 +429,7 @@
     }
   },
   {
-    "scope": "endometriosis",
+    "scope": "endometriosis_guidelines",
     "identifier": "eshre_staging_and_visual_scoring",
     "display_name": "ESHRE Staging and Visual Scoring Baseline",
     "metadata": {
@@ -444,7 +444,7 @@
     }
   },
   {
-    "scope": "endometriosis",
+    "scope": "endometriosis_guidelines",
     "identifier": "clinical_biomarkers_and_non_invasive_imaging",
     "display_name": "Clinical Biomarkers and Non-Invasive Imaging Framework",
     "metadata": {
