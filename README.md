@@ -10,4 +10,3 @@ This repository has been created for our team's participation in the Vibe2Vision
 
 The project source code, documentation, and other deliverables will be added as the hackathon progresses.
 
-Stay tuned!
