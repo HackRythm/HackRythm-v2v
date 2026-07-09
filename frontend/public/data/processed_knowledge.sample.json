@@ -1,0 +1,65 @@
+[
+  {
+    "id": "kn-0001",
+    "scope": "lactation_safety",
+    "term": "Ibuprofen",
+    "classification": "Safe / Compatible",
+    "summary": "Considered compatible with breastfeeding at standard OTC doses; minimal transfer into milk.",
+    "source_doc": "LactMed_NSAID_Monograph.pdf",
+    "page": 4
+  },
+  {
+    "id": "kn-0002",
+    "scope": "lactation_safety",
+    "term": "Codeine",
+    "classification": "High Risk / Avoid",
+    "summary": "Avoid where possible; ultra-rapid metabolizers can produce dangerously high infant exposure.",
+    "source_doc": "LactMed_Opioid_Monograph.pdf",
+    "page": 11
+  },
+  {
+    "id": "kn-0003",
+    "scope": "lactation_safety",
+    "term": "Sertraline",
+    "classification": "Safe / Compatible",
+    "summary": "Among the preferred SSRIs during lactation; well studied, low relative infant dose.",
+    "source_doc": "LactMed_SSRI_Monograph.pdf",
+    "page": 7
+  },
+  {
+    "id": "kn-0004",
+    "scope": "lactation_safety",
+    "term": "Methotrexate",
+    "classification": "High Risk / Avoid",
+    "summary": "Contraindicated during breastfeeding due to cytotoxic accumulation risk in infants.",
+    "source_doc": "LactMed_Immunosuppressant_Monograph.pdf",
+    "page": 2
+  },
+  {
+    "id": "kn-0005",
+    "scope": "lactation_safety",
+    "term": "Acetaminophen",
+    "classification": "Safe / Compatible",
+    "summary": "First-line analgesic/antipyretic in lactation; long history of safe use at labeled doses.",
+    "source_doc": "LactMed_Analgesic_Monograph.pdf",
+    "page": 1
+  },
+  {
+    "id": "kn-0006",
+    "scope": "lactation_safety",
+    "term": "Pseudoephedrine",
+    "classification": "Moderate Risk / Caution",
+    "summary": "May transiently reduce milk supply; use lowest effective dose and monitor feeding.",
+    "source_doc": "LactMed_Decongestant_Monograph.pdf",
+    "page": 5
+  },
+  {
+    "id": "kn-0007",
+    "scope": "clinical_symptom",
+    "term": "Preeclampsia",
+    "classification": "Reference",
+    "summary": "New-onset hypertension with proteinuria or end-organ dysfunction after 20 weeks gestation.",
+    "source_doc": "ACOG_Hypertension_Pregnancy.pdf",
+    "page": 14
+  }
+]

@@ -1,21 +1,29 @@
 """
 preprocess_knowledge.py
 =======================
+Milestone 1 -- V2V Collaborative Engineering Blueprint
+-------------------------------------------------------
 Reads the three raw clinical data files from  backend/data/raw/,
 parses each with a dedicated function, normalises every record into a
-unified schema, and writes the combined array to
-backend/data/processed/processed_knowledge.json.
+unified schema, generates 384-dimensional dense embeddings via
+sentence-transformers/all-MiniLM-L6-v2, and persists the vectors into a
+local ChromaDB collection ('maternal_knowledge_store').
+
+Dual compilation targets (JSON contracts)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. backend/data/processed/processed_knowledge.json
+2. frontend/public/data/processed_knowledge.json
 
 All filesystem paths are resolved dynamically relative to this script's
-own location so the pipeline works regardless of the working directory.
+own location so the pipeline works regardless of the execution directory.
 
 Unified record schema
----------------------   
+---------------------
 {
-    "scope":        str   – domain tag   ("lactation_safety" | "maternal_vitals" | "endometriosis"),
-    "identifier":   str   – machine-friendly slug derived from the heading,
-    "display_name": str   – human-readable heading text,
-    "metadata":     dict  – all key/value pairs extracted from the section body
+    "scope":        str   -- domain tag   ("lactation_safety" | "maternal_vitals" | "endometriosis"),
+    "identifier":   str   -- machine-friendly slug derived from the heading,
+    "display_name": str   -- human-readable heading text,
+    "metadata":     dict  -- all key/value pairs extracted from the section body
 }
 """
 
@@ -28,16 +36,31 @@ import sys
 from typing import Any
 
 
-# -- Path resolution -----------------------------------------------------------
+# =============================================================================
+# 1. DYNAMIC PATH RESOLUTION
+# =============================================================================
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _BACKEND_DIR = os.path.abspath(os.path.join(_SCRIPT_DIR, os.pardir))
-RAW_DIR = os.path.join(_BACKEND_DIR, "data", "raw")
-PROCESSED_DIR = os.path.join(_BACKEND_DIR, "data", "processed")
-OUTPUT_FILE = os.path.join(PROCESSED_DIR, "processed_knowledge.json")
+_PROJECT_DIR = os.path.abspath(os.path.join(_BACKEND_DIR, os.pardir))
+
+RAW_DATA_DIR = os.path.join(_BACKEND_DIR, "data", "raw")
+PROCESSED_DATA_DIR = os.path.join(_BACKEND_DIR, "data", "processed")
+VECTOR_DB_DIR = os.path.join(_BACKEND_DIR, "data", "vector_db")
+
+BACKEND_TARGET = os.path.join(PROCESSED_DATA_DIR, "processed_knowledge.json")
+FRONTEND_PUBLIC_DIR = os.path.join(_PROJECT_DIR, "frontend", "public", "data")
+FRONTEND_PUBLIC_TARGET = os.path.join(FRONTEND_PUBLIC_DIR, "processed_knowledge.json")
+
+# Pre-create target directories so downstream writers never fail.
+os.makedirs(PROCESSED_DATA_DIR, exist_ok=True)
+os.makedirs(VECTOR_DB_DIR, exist_ok=True)
+os.makedirs(FRONTEND_PUBLIC_DIR, exist_ok=True)
 
 
-# -- Helpers -------------------------------------------------------------------
+# =============================================================================
+# 2. SHARED HELPERS
+# =============================================================================
 
 def _slugify(text: str) -> str:
     """Convert a display name into a lowercase, underscore-separated slug."""
@@ -53,23 +76,25 @@ def _split_sections(raw_text: str) -> list[str]:
 
 
 def _parse_bullet_list(block: str) -> list[str]:
-    """Extract a list of '- …' items from a text block."""
+    """Extract a list of '- ...' items from a text block."""
     return [m.group(1).strip() for m in re.finditer(r"^-\s+(.+)$", block, re.MULTILINE)]
 
 
 def _parse_numbered_list(block: str) -> list[str]:
-    """Extract a list of '1. …' items from a text block."""
+    """Extract a list of '1. ...' items from a text block."""
     return [m.group(1).strip() for m in re.finditer(r"^\d+\.\s+(.+)$", block, re.MULTILINE)]
 
 
-def _read_file(filename: str) -> str:
+def _read_raw_file(filename: str) -> str:
     """Read a UTF-8 text file from the raw data directory."""
-    filepath = os.path.join(RAW_DIR, filename)
+    filepath = os.path.join(RAW_DATA_DIR, filename)
     with open(filepath, "r", encoding="utf-8") as fh:
         return fh.read()
 
 
-# -- Lactation safety parser ---------------------------------------------------
+# =============================================================================
+# 3. PARSER  --  LACTATION SAFETY DATA
+# =============================================================================
 
 def parse_lactation_file(filename: str = "lactation_safety_data.txt") -> list[dict[str, Any]]:
     """
@@ -82,7 +107,7 @@ def parse_lactation_file(filename: str = "lactation_safety_data.txt") -> list[di
       - Lactation & Breastfeeding Data, Alternative Recommendations
       - Storage Guidelines
     """
-    raw = _read_file(filename)
+    raw = _read_raw_file(filename)
     sections = _split_sections(raw)
     records: list[dict[str, Any]] = []
 
@@ -143,24 +168,31 @@ def parse_lactation_file(filename: str = "lactation_safety_data.txt") -> list[di
     return records
 
 
-# -- Maternal vitals parser ----------------------------------------------------
+# =============================================================================
+# 4. PARSER  --  MATERNAL VITALS REFERENCE
+# =============================================================================
 
 def parse_vitals_file(filename: str = "maternal_vitals_reference.txt") -> list[dict[str, Any]]:
     """
-    Parse ``### <Metric> Thresholds / Baselines / …`` sections.
+    Parse ``### <Metric> Thresholds / Baselines / ...`` sections.
 
     Each section is mined for:
       - Metric Code, Unit
-      - Clinical Classifications (bullet list)
+      - Clinical Classifications  -->  list[{"label": ..., "description": ...}]
       - Emergency Protocols (free-text)
+
+    The granular structural tokenization of each classification bullet into
+    a child dictionary enables downstream conditional triage evaluations.
     """
-    raw = _read_file(filename)
+    raw = _read_raw_file(filename)
     sections = _split_sections(raw)
     records: list[dict[str, Any]] = []
 
     code_re = re.compile(r"^Metric Code:\s*(\S+)", re.MULTILINE)
     unit_re = re.compile(r"^Unit:\s*(.+)$", re.MULTILINE)
-    emergency_re = re.compile(r"^Emergency Protocols:\s*(.+?)(?=\n###|\Z)", re.MULTILINE | re.DOTALL)
+    emergency_re = re.compile(
+        r"^Emergency Protocols:\s*(.+?)(?=\n###|\Z)", re.MULTILINE | re.DOTALL
+    )
 
     for section in sections:
         heading = section.split("\n", 1)[0].strip()
@@ -182,7 +214,10 @@ def parse_vitals_file(filename: str = "maternal_vitals_reference.txt") -> list[d
         if unit_m:
             meta["unit"] = unit_m.group(1).strip()
 
-        # Extract clinical classifications as a list of dicts.
+        # ------------------------------------------------------------------
+        # Granular structural tokenization: each bullet under
+        # 'Clinical Classifications' becomes {"label": ..., "description": ...}
+        # ------------------------------------------------------------------
         classifications_block = re.search(
             r"^Clinical Classifications:\s*\n((?:\s*-\s+.+\n?)+)",
             section,
@@ -192,7 +227,7 @@ def parse_vitals_file(filename: str = "maternal_vitals_reference.txt") -> list[d
             raw_items = _parse_bullet_list(classifications_block.group(1))
             parsed_classes: list[dict[str, str]] = []
             for item in raw_items:
-                # Pattern: "Label: value (optional note)"
+                # Pattern: "Label: value (optional parenthetical note)"
                 cm = re.match(r"^(.+?):\s+(.+)$", item)
                 if cm:
                     parsed_classes.append(
@@ -218,24 +253,26 @@ def parse_vitals_file(filename: str = "maternal_vitals_reference.txt") -> list[d
     return records
 
 
-# -- Endometriosis clinical guidelines parser ----------------------------------
+# =============================================================================
+# 5. PARSER  --  ENDOMETRIOSIS CLINICAL GUIDELINES
+# =============================================================================
 
 def parse_endometriosis_file(
     filename: str = "endometriosis_clinical_guidelines.txt",
 ) -> list[dict[str, Any]]:
     """
-    Parse ``### <Topic> Overview / Profiles / …`` sections.
+    Parse ``### <Topic> Overview / Profiles / ...`` sections.
 
     Each section is mined for:
       - Any inline ``Key: Value`` pairs on their own lines
-      - Bullet lists (``- item``)
+      - Bullet lists  (``- item``)
       - Numbered lists (``1. item``)
     """
-    raw = _read_file(filename)
+    raw = _read_raw_file(filename)
     sections = _split_sections(raw)
     records: list[dict[str, Any]] = []
 
-    # Generic "Key: long value…" at the start of a line.
+    # Generic "Key: long value..." at the start of a line.
     inline_kv_re = re.compile(r"^([A-Z][A-Za-z &/\-]+?):\s+(.+?)$", re.MULTILINE)
 
     for section in sections:
@@ -287,36 +324,268 @@ def parse_endometriosis_file(
     return records
 
 
-# -- Main pipeline -------------------------------------------------------------
+# =============================================================================
+# 6. EMBEDDING GENERATION  (sentence-transformers / all-MiniLM-L6-v2)
+# =============================================================================
+
+def _build_document_payload(record: dict[str, Any]) -> str:
+    """
+    Construct a descriptive natural-language document string from a parsed
+    knowledge record.  Combines scope, display name, and all metadata
+    values into a single passage that is optimised for semantic embedding.
+    """
+    parts: list[str] = [
+        f"[{record['scope'].upper().replace('_', ' ')}]",
+        record["display_name"],
+    ]
+
+    meta = record.get("metadata", {})
+    for key, value in meta.items():
+        if isinstance(value, list):
+            # For lists of dicts (e.g. clinical_classifications), flatten.
+            stringified_items: list[str] = []
+            for item in value:
+                if isinstance(item, dict):
+                    stringified_items.append(
+                        " -- ".join(f"{k}: {v}" for k, v in item.items() if v)
+                    )
+                else:
+                    stringified_items.append(str(item))
+            parts.append(f"{key}: {'; '.join(stringified_items)}")
+        elif isinstance(value, dict):
+            flat = ", ".join(f"{k}: {v}" for k, v in value.items() if v)
+            parts.append(f"{key}: {flat}")
+        else:
+            parts.append(f"{key}: {value}")
+
+    return "\n".join(parts)
+
+
+def generate_embeddings(
+    records: list[dict[str, Any]],
+) -> list[list[float]]:
+    """
+    Generate 384-dimensional dense float vectors for every record using
+    the 'sentence-transformers/all-MiniLM-L6-v2' model.
+
+    Returns a list of embedding vectors aligned 1:1 with *records*.
+
+    Raises ImportError with a user-friendly message if the
+    sentence-transformers package is not installed.
+    """
+    try:
+        from sentence_transformers import SentenceTransformer
+    except ImportError:
+        print(
+            "\n[ERROR] The 'sentence-transformers' package is required for "
+            "embedding generation but was not found in the current environment.\n"
+            "Install it with:\n"
+            "    pip install sentence-transformers\n"
+        )
+        raise
+
+    model_name = "sentence-transformers/all-MiniLM-L6-v2"
+    print(f"  [..] Loading embedding model: {model_name}")
+    model = SentenceTransformer(model_name)
+
+    documents: list[str] = [_build_document_payload(r) for r in records]
+
+    print(f"  [..] Encoding {len(documents)} documents into 384-d vectors ...")
+    embeddings = model.encode(documents, show_progress_bar=True, convert_to_numpy=True)
+
+    # Ensure we return plain Python lists of floats (JSON-safe / Chroma-safe).
+    embedding_lists: list[list[float]] = [vec.tolist() for vec in embeddings]
+    print(f"  [OK] Generated {len(embedding_lists)} embedding vectors")
+    return embedding_lists
+
+
+# =============================================================================
+# 7. CHROMADB PERSISTENT VECTOR STORE
+# =============================================================================
+
+def _stringify_metadata(meta: dict[str, Any]) -> dict[str, str]:
+    """
+    ChromaDB metadata values must be scalar (str | int | float | bool).
+    Serialise any complex (list / dict) values to JSON strings so the
+    entire metadata dict satisfies the database constraint.
+    """
+    flat: dict[str, str] = {}
+    for key, value in meta.items():
+        if isinstance(value, (str, int, float, bool)):
+            flat[key] = str(value) if not isinstance(value, str) else value
+        else:
+            flat[key] = json.dumps(value, ensure_ascii=False)
+    return flat
+
+
+def upsert_to_chromadb(
+    records: list[dict[str, Any]],
+    embeddings: list[list[float]],
+) -> None:
+    """
+    Persist every record + embedding into a local ChromaDB collection.
+
+    - Client:      ``chromadb.PersistentClient(path=VECTOR_DB_DIR)``
+    - Collection:  ``maternal_knowledge_store``
+    - Operation:   ``upsert()`` (idempotent create-or-update)
+
+    Raises ImportError with a user-friendly message if chromadb is missing.
+    """
+    try:
+        import chromadb
+    except ImportError:
+        print(
+            "\n[ERROR] The 'chromadb' package is required for vector storage "
+            "but was not found in the current environment.\n"
+            "Install it with:\n"
+            "    pip install chromadb\n"
+        )
+        raise
+
+    print(f"  [..] Initialising ChromaDB PersistentClient -> {VECTOR_DB_DIR}")
+    client = chromadb.PersistentClient(path=VECTOR_DB_DIR)
+
+    collection = client.get_or_create_collection(
+        name="maternal_knowledge_store",
+        metadata={"hnsw:space": "cosine"},
+    )
+
+    # Prepare batch arrays aligned by index.
+    ids: list[str] = []
+    docs: list[str] = []
+    metas: list[dict[str, str]] = []
+    embeds: list[list[float]] = []
+
+    for idx, record in enumerate(records):
+        # Unique deterministic ID: scope::identifier
+        doc_id = f"{record['scope']}::{record['identifier']}"
+        ids.append(doc_id)
+        docs.append(_build_document_payload(record))
+
+        # Build Chroma-safe metadata (scalars only).
+        chroma_meta = _stringify_metadata(record.get("metadata", {}))
+        chroma_meta["scope"] = record["scope"]
+        chroma_meta["identifier"] = record["identifier"]
+        chroma_meta["display_name"] = record["display_name"]
+        metas.append(chroma_meta)
+
+        embeds.append(embeddings[idx])
+
+    print(f"  [..] Upserting {len(ids)} vectors into 'maternal_knowledge_store' ...")
+    collection.upsert(
+        ids=ids,
+        documents=docs,
+        metadatas=metas,
+        embeddings=embeds,
+    )
+    print(f"  [OK] ChromaDB collection now holds {collection.count()} documents")
+
+
+# =============================================================================
+# 8. MAIN PIPELINE  --  DUAL COMPILATION
+# =============================================================================
 
 def main() -> None:
-    """Run the full preprocessing pipeline and emit processed_knowledge.json."""
-    print("[preprocess] Starting knowledge preprocessing pipeline ...")
+    """
+    Run the full preprocessing pipeline:
+
+    Phase A  -- Parse raw text into structured records.
+    Phase B  -- Write identical JSON contracts to backend and frontend public targets.
+    Phase C  -- Generate dense embeddings (all-MiniLM-L6-v2).
+    Phase D  -- Upsert vectors into persistent ChromaDB store.
+    """
+    print("=" * 68)
+    print("  V2V Preprocess Knowledge Pipeline  --  Milestone 1 (Dual-Export)")
+    print("=" * 68)
+    print(f"  RAW_DATA_DIR           : {RAW_DATA_DIR}")
+    print(f"  PROCESSED_DATA_DIR     : {PROCESSED_DATA_DIR}")
+    print(f"  VECTOR_DB_DIR          : {VECTOR_DB_DIR}")
+    print(f"  BACKEND_TARGET         : {BACKEND_TARGET}")
+    print(f"  FRONTEND_PUBLIC_TARGET : {FRONTEND_PUBLIC_TARGET}")
+    print()
+
+    # ------------------------------------------------------------------
+    # PHASE A : Parse all three raw clinical data files
+    # ------------------------------------------------------------------
+    print("[Phase A] Parsing raw clinical data files ...")
 
     all_records: list[dict[str, Any]] = []
 
-    # 1 ── Lactation safety data
     lactation_records = parse_lactation_file()
     print(f"  [OK] Parsed {len(lactation_records)} lactation safety records")
     all_records.extend(lactation_records)
 
-    # 2 ── Maternal vitals reference
     vitals_records = parse_vitals_file()
     print(f"  [OK] Parsed {len(vitals_records)} maternal vitals records")
     all_records.extend(vitals_records)
 
-    # 3 ── Endometriosis clinical guidelines
     endo_records = parse_endometriosis_file()
     print(f"  [OK] Parsed {len(endo_records)} endometriosis guideline records")
     all_records.extend(endo_records)
 
-    # 4 ── Write combined output
-    os.makedirs(PROCESSED_DIR, exist_ok=True)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as fh:
-        json.dump(all_records, fh, indent=2, ensure_ascii=False)
+    print(f"  [OK] Total compiled records: {len(all_records)}")
+    print()
 
-    print(f"  [OK] Wrote {len(all_records)} total records -> {OUTPUT_FILE}")
-    print("[preprocess] Done.")
+    # ------------------------------------------------------------------
+    # PHASE B : Write JSON contracts to backend and frontend public targets
+    # ------------------------------------------------------------------
+    print("[Phase B] Writing processed_knowledge.json targets ...")
+
+    # Formatting identical JSON output
+    json_string = json.dumps(all_records, indent=2, ensure_ascii=False)
+
+    # Backend target
+    with open(BACKEND_TARGET, "w", encoding="utf-8") as fh:
+        fh.write(json_string)
+    print(f"  [OK] Saved backend target -> {BACKEND_TARGET}")
+
+    # Frontend public target
+    with open(FRONTEND_PUBLIC_TARGET, "w", encoding="utf-8") as fh:
+        fh.write(json_string)
+    print(f"  [OK] Saved frontend public target -> {FRONTEND_PUBLIC_TARGET}")
+    print()
+
+    # ------------------------------------------------------------------
+    # PHASE C : Generate dense embeddings
+    # ------------------------------------------------------------------
+    print("[Phase C] Generating semantic embeddings ...")
+
+    try:
+        embeddings = generate_embeddings(all_records)
+    except ImportError:
+        print("  [WARN] Skipping embedding generation (missing dependency).")
+        print("  [WARN] Skipping vector DB upsert.")
+        print()
+        print("=" * 68)
+        print("  Pipeline completed with PARTIAL output (JSON only).")
+        print("=" * 68)
+        return
+
+    print()
+
+    # ------------------------------------------------------------------
+    # PHASE D : Upsert into persistent ChromaDB
+    # ------------------------------------------------------------------
+    print("[Phase D] Upserting vectors into ChromaDB ...")
+
+    try:
+        upsert_to_chromadb(all_records, embeddings)
+    except ImportError:
+        print("  [WARN] Skipping vector DB upsert (missing dependency).")
+        print()
+        print("=" * 68)
+        print("  Pipeline completed with PARTIAL output (JSON + embeddings,")
+        print("  but no persistent vector store).")
+        print("=" * 68)
+        return
+
+    print()
+    print("=" * 68)
+    print("  Pipeline completed SUCCESSFULLY -- all targets written.")
+    print(f"    -> JSON Backend  : {BACKEND_TARGET}")
+    print(f"    -> JSON Frontend : {FRONTEND_PUBLIC_TARGET}")
+    print(f"    -> Vector store  : {VECTOR_DB_DIR}")
+    print("=" * 68)
 
 
 if __name__ == "__main__":
