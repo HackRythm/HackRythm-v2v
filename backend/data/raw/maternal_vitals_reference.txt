@@ -1,0 +1,73 @@
+### Systolic Blood Pressure Thresholds
+Metric Code: SYS_BP
+Unit: mmHg
+Clinical Classifications:
+- Critical Hypotension Limit: 89 mmHg or lower (Risk of maternal hemodynamic collapse or systemic shock)
+- Normal Optimal Range: 90 to 119 mmHg
+- Prehypertension / Elevated Risk: 120 to 129 mmHg
+- Stage 1 Gestational Hypertension: 130 to 139 mmHg
+- Stage 2 Gestational Hypertension: 140 to 159 mmHg
+- Severe Hypertensive Crisis / Acute Preeclampsia Trigger: 160 mmHg or higher
+Emergency Protocols: Any single reading hitting or exceeding 160 mmHg requires an immediate automated critical telemetry alert push to the emergency medical loop. Sustained readings above 140 mmmHg over a 4-hour window require diagnostic escalation.
+
+### Diastolic Blood Pressure Thresholds
+Metric Code: DIA_BP
+Unit: mmHg
+Clinical Classifications:
+- Critical Hypotension Limit: 49 mmHg or lower
+- Normal Optimal Range: 60 to 79 mmHg
+- Elevated / Active Monitor: 80 to 89 mmHg
+- Stage 1 Hypertension: 90 to 99 mmHg
+- Stage 2 Severe Hypertension: 100 to 109 mmHg
+- Hypertensive Crisis / Critical Preeclampsia Spike: 110 mmHg or higher
+Emergency Protocols: A diastolic reading of 110 mmHg or higher constitutes an immediate hypertensive crisis milestone. Combine this value with a Systolic reading >= 160 mmHg for absolute diagnostic classification flags.
+
+### Maternal Heart Rate Baselines
+Metric Code: HEART_RATE
+Unit: BPM
+Clinical Classifications:
+- Severe Bradycardia Limit: 49 BPM or lower (Risk of maternal hemodynamic instability)
+- Normal Resting Range: 60 to 100 BPM (Note: Normal pregnancy physiology naturally elevates baseline resting heart rate by 10-15 BPM)
+- Mild Tachycardia: 101 to 120 BPM (Monitor closely for dehydration, blood loss, or early systemic infection markers)
+- Severe Tachycardia: 121 BPM or higher (Risk vector for active postpartum hemorrhage or cardiac compromise)
+Emergency Protocols: Flag sustained resting rates > 110 BPM or drops below 50 BPM if paired with fluctuating blood pressure parameters.
+
+### Oxygen Saturation Baselines
+Metric Code: SPO2
+Unit: %
+Clinical Classifications:
+- Optimal Normal Baseline: 95% to 100%
+- Mild Hypoxia / Warning Limit: 92% to 94% (Requires immediate position shifting and deep breathing prompts)
+- Severe Hypoxia / Critical Respiratory Failure: 91% or lower (Immediate risk of fetal and maternal hypoxia)
+Emergency Protocols: Drop below 92% generates an instant flashing UI alert profile on the main dashboard display engine.
+
+### Respiratory Rate Parameters
+Metric Code: RESP_RATE
+Unit: RPM
+Clinical Classifications:
+- Bradypnea Limit: 11 RPM or lower (Risk of central nervous system depression, often tracking magnesium sulfate toxicity)
+- Normal Baseline Range: 12 to 20 RPM
+- Tachypnea Anomaly / Warning: 21 to 24 RPM (Early sign of maternal distress, pulmonary edema, or metabolic imbalance)
+- Critical Tachypnea: 25 RPM or higher (Severe systemic failure or acute fluid retention tracking)
+Emergency Protocols: Any drop below 12 RPM during active magnesium sulfate tracking requires immediate clinical hold alerts.
+
+### Core Body Temperature Limits
+Metric Code: TEMPERATURE
+Unit: °C
+Clinical Classifications:
+- Hypothermia Threshold: 35.9°C or lower
+- Normal Physiological Baseline: 36.0°C to 37.4°C
+- Low-Grade Pyrexia / Active Monitor: 37.5°C to 37.9°C
+- High Fever / Active Infection Flag: 38.0°C or higher (Primary clinical marker for endometritis, chorioamnionitis, or mastitis)
+Emergency Protocols: Trigger an infection-alert workflow on the dashboard if temperature sustains >= 38.0°C for more than two consecutive tracking cycles.
+
+### Postpartum Blood Glucose Target Windows
+Metric Code: BLOOD_GLUCOSE
+Unit: mg/dL
+Clinical Classifications:
+- Hypoglycemia Danger Limit: 59 mg/dL or lower (Risk of maternal cognitive confusion and immediate shock)
+- Normal Fasting Baseline: 60 to 95 mg/dL
+- Normal 2-Hour Postprandial Limit: 96 to 120 mg/dL
+- Hyperglycemia Spike / Impaired Glucose Tolerance: 121 to 199 mg/dL
+- Critical Diabetic Ketoacidosis Danger Zone: 200 mg/dL or higher
+Emergency Protocols: Flag persistent fasting spikes > 95 mg/dL or post-meal values > 120 mg/dL for mothers tracking a historical carryover of gestational diabetes.

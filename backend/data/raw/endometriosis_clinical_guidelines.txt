@@ -1,0 +1,38 @@
+### Endometriosis Pathological Overview
+Condition Definition: A systemic, chronic inflammatory gynecological disease characterized by the presence of endometrial-like tissue (stroma and glands) outside the uterine cavity.
+Primary Lesion Sites: Commonly proliferates on the pelvic peritoneum, ovaries, uterosacral ligaments, pouch of Douglas, and rectovaginal septum. It can occasionally manifest extra-pelvically in the gastrointestinal tract, urinary bladder, or thoracic cavity.
+Biochemical Characteristics: Driven by local estrogen hypersensitivity, systemic progesterone resistance, and heightened prostaglandin-E2 (PGE2) expression, fueling an environment of chronic pelvic inflammation, micro-hemorrhaging, progressive tissue scarring, and dense adhesion formations.
+
+### Cyclic and Acyclic Symptom Profiles
+Core Clinical Presentations: Symptoms typically present cyclically in lockstep with the menstrual phase, but can transition into continuous acyclic pain profiles over time due to structural scarring.
+Primary Symptom Vectors:
+- Dysmenorrhea: Severe, debilitating cramping during menstruation that fails to respond to standard over-the-counter analgesics.
+- Dyspareunia: Deep, structural pelvic pain during or secondary to sexual intercourse, indicating active involvement of the rectovaginal septum or uterosacral ligaments.
+- Dyschezia: Painful or restricted bowel movements, tracking with cyclical rectal pressure and rectal wall lesions.
+- Dysuria: Painful urination or cyclic bladder spasms, indicating potential detrusor muscle infiltration.
+- Chronic Pelvic Pain (CPP): Persistent, structural pain lasting 6 months or longer, uncorrelated to active menstruation cycles.
+Secondary Constitutional Indicators: Chronic physical fatigue, severe cyclical abdominal bloating ("endo belly"), systemic lower back pain, and primary or secondary infertility issues caused by distorted pelvic anatomy or poor oocyte quality.
+
+### Diagnostic Latency and Differential Diagnostics
+Global Diagnostic Delay: Averages a highly critical 7 to 12 years from early symptom onset to surgical or definitive clinical confirmation.
+Misdiagnosis Risk Factors: Symptoms overlap significantly with other organ-system pathologies, causing catastrophic tracking confusion.
+Differential Diagnostic Overlaps:
+1. Irritable Bowel Syndrome (IBS): Cyclical bloating, painful bowel cramping, and diarrhea/constipation phases are frequently misattributed to a standalone GI disorder rather than bowel-infiltrating endometriosis.
+2. Pelvic Inflammatory Disease (PID): Low-grade chronic pelvic tenderness and elevated inflammatory markers can be misidentified as chronic bacterial infections.
+3. Adenomyosis: Co-exists in up to 30% of cases, causing heavy menstrual bleeding and severe uterine contractions that mimic general pelvic lesions.
+4. Fibromyalgia / Somatoform Pain: Long-term neuro-inflammation can lead to central pain sensitization, causing physicians to dismiss structural lesions as purely psychological or generalized pain tracking issues.
+
+### ESHRE Staging and Visual Scoring Baseline
+Revised rASRM Clinical Indexing: Categorized strictly across four progressive developmental phases determined via cumulative lesion surface dimensions and structural adhesion density markers.
+Staging Schema:
+- Stage I (Minimal): Isolated, superficial peritoneal implants totaling fewer than 3 cm; no significant adhesive bands present.
+- Stage II (Mild): Scattered superficial and deep implants localized on the pelvic lining and peritoneum; mild, filmy adhesion strings present.
+- Stage III (Moderate): Multiple deep implants, visible ovarian endometriomas (chocolate cysts) exhibiting localized dense adhesions, and architectural distortion of the fallopian tubes.
+- Stage IV (Severe): Extensive deep infiltrating endometriosis (DIE), large bilateral ovarian endometriomas, dense, rigid pelvic adhesions, obliteration of the pouch of Douglas, and structural fusion of the rectosigmoid colon to the posterior uterus.
+
+### Clinical Biomarkers and Non-Invasive Imaging Framework
+Gold Standard Diagnostic Protocol: Historically dependent on diagnostic laparoscopy with histological confirmation, clinical consensus now establishes non-invasive imaging workflows as a viable diagnostic baseline.
+Imaging Modalities:
+- Transvaginal Ultrasound (TVUS): High-resolution TVUS utilizing the "sliding sign" protocol represents the first-line method to identify deep ovarian endometriomas and map retrouterine immobility.
+- Pelvic Magnetic Resonance Imaging (MRI): Highly preferred for pre-surgical mapping. It excels at detecting deep infiltrating endometriosis (DIE) nodes, rectovaginal septum thickness, and multi-compartment soft tissue scarring.
+Biochemical Markers: Serum CA-125 (Cancer Antigen 125) exhibits moderate elevation during active structural inflammatory phases. However, it lacks the single-point sensitivity or specificity required for a standalone screening tool and must be coupled with multi-variable cyclical symptom diaries for accurate diagnostic risk estimation.

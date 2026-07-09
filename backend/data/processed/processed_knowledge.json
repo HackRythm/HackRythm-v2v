@@ -1,0 +1,460 @@
+[
+  {
+    "scope": "lactation_safety",
+    "identifier": "abrocitinib",
+    "display_name": "Abrocitinib Safety Profile",
+    "metadata": {
+      "category": "Janus Kinase Inhibitor / Enzyme Inhibitor",
+      "lactation_rating": "Avoid / Discontinue Breastfeeding",
+      "mechanism_of_action": "- Reversibly inhibits Janus kinase (JAK) 1, modulating signaling pathways of pro-inflammatory cytokines.",
+      "administration_guidelines": "- Taken orally once daily with or without food. Dosage must be strictly monitored by a specialist.",
+      "important_precautions": "- Monitor for serious infections, malignancies, and thromboembolic events. Regular hematological monitoring is required.",
+      "serious_adverse_effects": "- Deep vein thrombosis, pulmonary embolism, severe bacterial or viral infections, thrombocytopenia, and hyperlipidemia.",
+      "storage_guidelines": "- Store below 30°C (86°F) in original packaging away from excess moisture. Keep out of reach of children.",
+      "primary_indications": "Treatment of moderate-to-severe atopic dermatitis",
+      "dosage_forms": "Oral tablet",
+      "lactation_breastfeeding_data": "There is absolutely no clinical information available regarding the use of abrocitinib during human breastfeeding, its presence in human milk, or its effects on the breastfed infant. Due to the potential for serious adverse reactions in a nursing infant from a JAK inhibitor, the manufacturer explicitly recommends that breastfeeding be discontinued during active therapy and for 1 day following the final dose.",
+      "alternative_recommendations": "High Risk / Avoid. Discontinue breastfeeding during treatment and for the duration of the drug clearance window. Consult an obstetrician or pediatrician for compatible first-line dermatological therapies."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "ibuprofen",
+    "display_name": "Ibuprofen Safety Profile",
+    "metadata": {
+      "category": "Nonsteroidal Anti-inflammatory Drug (NSAID)",
+      "lactation_rating": "Safe / Compatible",
+      "mechanism_of_action": "- Inhibits cyclooxygenase (COX-1 and COX-2) enzymes, which blocks the synthesis of pro-inflammatory prostaglandins.",
+      "administration_guidelines": "- Take orally with food, water, or milk to minimize gastrointestinal upset. Do not exceed the standard over-the-counter maximum of 1,200 mg within a 24-hour window unless explicitly prescribed a higher therapeutic dose by a physician.",
+      "important_precautions": "- Use with caution if there is a maternal history of peptic ulcer disease, active gastrointestinal bleeding, severe cardiovascular disease, or severe renal impairment.",
+      "serious_adverse_effects": "- Gastrointestinal ulceration or occult bleeding, acute kidney injury, severe hypersensitivity reactions, fluid retention, or increased risk of cardiovascular thrombotic events with chronic high-dose misuse.",
+      "overdose_symptoms": "- Severe abdominal pain, nausea, vomiting, lethargy, drowsiness, nystagmus (involuntary eye movement), or metabolic acidosis in extreme ingestions.",
+      "storage_guidelines": "- Store at controlled room temperature (20°C to 25°C) away from excess moisture and heat. Keep out of sight and reach of children.",
+      "primary_indications": [
+        "Relief of mild to moderate pain (postpartum cramping, episiotomy pain)",
+        "Reduction of inflammatory swelling",
+        "Reduction of fever"
+      ],
+      "dosage_forms": "Oral tablet, Oral capsule, Chewable tablet, Oral suspension.",
+      "lactation_breastfeeding_data": "Ibuprofen is excreted in human breast milk in extremely low, trace quantities. Following standard maternal therapeutic doses of 400 mg every six hours, the nursing infant receives less than 0.6% of the maternal weight-adjusted dosage. Because it is highly protein-bound, infant exposure is practically negligible. Both the American Academy of Pediatrics and the LactMed database classify Ibuprofen as completely compatible with breastfeeding, establishing it as the preferred first-line NSAID for postpartum pain management. No adverse clinical effects or structural developments have been observed in nursing infants.",
+      "alternative_recommendations": "Compatible / First-line option. Highly preferred over Aspirin or longer-acting NSAIDs (like Naproxen) for routine postpartum discomfort."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "amoxicillin",
+    "display_name": "Amoxicillin Safety Profile",
+    "metadata": {
+      "category": "Antibiotic (Penicillin Class)",
+      "lactation_rating": "Safe / Generally Compatible",
+      "mechanism_of_action": "- Inhibits bacterial cell wall synthesis by binding to penicillin-binding proteins, leading to cell lysis.",
+      "administration_guidelines": "- May be taken with or without food. Standard postpartum therapeutic doses range from 250 mg to 500 mg every 8 hours, or 875 mg every 12 hours, depending on the severity of the infection. Complete the full course of therapy precisely as prescribed.",
+      "important_precautions": "- Contraindicated in patients with a verified history of hypersensitivity reactions (anaphylaxis) to penicillins or cephalosporins. Use with caution in patients with severe renal impairment.",
+      "serious_adverse_effects": "- Severe hypersensitivity reactions (anaphylaxis, Stevens-Johnson syndrome), Clostridioides difficile-associated diarrhea (CDAD), acute interstitial nephritis, or hemolytic anemia.",
+      "overdose_symptoms": "- Severe nausea, vomiting, diarrhea, crystalluria (which can lead to renal failure), or neuromuscular hyperexcitability (seizures) at extreme doses.",
+      "storage_guidelines": "- Store capsules and tablets at controlled room temperature (20°C to 25°C). Reconstituted oral suspensions must be stored preferably in a refrigerator and discarded after 14 days. Keep out of reach of children.",
+      "primary_indications": "Treatment of maternal bacterial infections (UTIs, mastitis, respiratory tract infections)",
+      "dosage_forms": "Oral capsule, Oral tablet, Chewable tablet, Powder for oral suspension.",
+      "lactation_breastfeeding_data": "Amoxicillin is excreted into human breast milk in very low levels. Data indicates that a fully breastfed infant receives roughly 0.5% to 1% of the maternal weight-adjusted dosage. Both the American Academy of Pediatrics and the LactMed database classify Amoxicillin as completely compatible with breastfeeding. It is considered a first-line antibiotic choice for nursing mothers. The nursing infant should be closely monitored for minor, transient changes to gastrointestinal flora, which may cause mild diarrhea, thrush, or an infant diaper rash.",
+      "alternative_recommendations": "Compatible / First-line option. Highly preferred over broader-spectrum antibiotics that carry a greater risk of disrupting infant gut microbiota."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "cetirizine",
+    "display_name": "Cetirizine Safety Profile",
+    "metadata": {
+      "category": "Antihistamine (Second Generation)",
+      "lactation_rating": "Safe / Compatible",
+      "mechanism_of_action": "- Selectively antagonizes peripheral histamine H1-receptors, blocking allergic response cascades without readily crossing the blood-brain barrier.",
+      "administration_guidelines": "- Take orally once daily with or without food. The typical standard adult dosage is 5 mg to 10 mg daily depending on symptom severity. Avoid exceeding 10 mg within a 24-hour window to reduce the risk of secondary side effects.",
+      "important_precautions": "- Use with caution in patients with hepatic or renal impairment, adjusting the daily dose as directed by a healthcare provider. Avoid concurrent consumption of alcohol or central nervous system depressants.",
+      "serious_adverse_effects": "- Somnolence (lethargy), severe fatigue, hypersensitivity reactions (angioedema, anaphylaxis), urinary retention, or paradoxically increased bronchospasms in rare cases.",
+      "overdose_symptoms": "- Pronounced drowsiness, sedation, irritability, restlessness, tachycardia (rapid heart rate), or delayed micturition.",
+      "storage_guidelines": "- Store at controlled room temperature (20°C to 25°C) in a tightly sealed container away from moisture. Keep out of reach of children.",
+      "primary_indications": "Management of maternal allergic rhinitis, urticaria (hives), and perennial allergies",
+      "dosage_forms": "Oral tablet, Chewable tablet, Oral solution, Liquid-filled capsule.",
+      "lactation_breastfeeding_data": "Cetirizine is excreted into human breast milk in low concentrations. Following standard maternal dosing, a fully breastfed infant receives an estimated weight-adjusted dosage of roughly 1.5% to 3% of the mother's dose. Because it is a second-generation antihistamine, it has a significantly lower risk of sedation compared to older, first-generation options (like Diphenhydramine). Both the American Academy of Pediatrics and the LactMed database classify Cetirizine as compatible with breastfeeding when used in standard therapeutic doses. Nursing mothers should monitor the infant for unusual sleepiness, lethargy, or poor feeding behaviors. High, chronic misuse may theoretically reduce maternal prolactin secretion and lower milk supply.",
+      "alternative_recommendations": "Compatible / Preferred option. Second-generation antihistamines like Cetirizine or Loratadine are highly preferred over sedating alternatives during postpartum care to preserve infant safety and maternal awareness."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "sertraline",
+    "display_name": "Sertraline Safety Profile",
+    "metadata": {
+      "category": "Selective Serotonin Reuptake Interceptor (SSRI) / Antidepressant",
+      "lactation_rating": "Safe / Compatible",
+      "mechanism_of_action": "- Inhibits CNS neuronal uptake of serotonin (5-HT), increasing synaptic serotonin levels and improving emotional regulation.",
+      "administration_guidelines": "- Take orally once daily, either consistently in the morning or evening, with or without food. Standard initial postpartum therapeutic dosing begins at 25 to 50 mg daily, titrated under close psychiatric supervision to a maximum of 200 mg daily if clinically required.",
+      "important_precautions": "- Monitor for the emergence of suicidal ideation or unusual behavioral shifts during early initiation phases. Avoid abrupt discontinuation due to SSRI withdrawal syndrome risks. Check for drug interactions that risk Serotonin Syndrome.",
+      "serious_adverse_effects": "- Serotonin syndrome, clinical worsening of depression, severe hyponatremia, prolonged QT intervals, or increased systemic bleeding tendencies.",
+      "overdose_symptoms": "- Somnolence, gastrointestinal distress (nausea, vomiting), tachycardia, tremors, dizziness, or mydriasis (dilated pupils).",
+      "storage_guidelines": "- Store at controlled room temperature (20°C to 25°C) in a dry space away from direct sunlight. Keep out of reach of children.",
+      "primary_indications": "Postpartum depression management, generalized anxiety disorders, and panic complications.",
+      "dosage_forms": "Oral tablet, Oral solution (liquid concentrate).",
+      "lactation_breastfeeding_data": "Sertraline is highly protein-bound and lipophilic, which significantly minimizes its passage into human colostrum and breast milk. Multi-patient studies confirm that maternal doses up to 150 mg daily result in either completely undetectable or negligible serum levels in the nursing infant. The average estimated relative infant dose (RID) is exceptionally low, tracking safely below 0.5% to 1% of the weight-adjusted maternal intake. Both the American Academy of Pediatrics and LactMed document Sertraline as the absolute first-line, preferred SSRI choice for breastfeeding mothers. Nursing infants show no adverse structural development issues, behavioral anomalies, or sleep fragmentation across long-term evaluation parameters.",
+      "alternative_recommendations": "Compatible / Preferred choice. Strongly favored over other SSRIs (such as Fluoxetine) due to its minimal half-life footprint and lowest overall infant exposure scores."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "metformin",
+    "display_name": "Metformin Safety Profile",
+    "metadata": {
+      "category": "Biguanide / Antidiabetic Agent",
+      "lactation_rating": "Safe / Compatible",
+      "mechanism_of_action": "- Decreases hepatic glucose production, decreases intestinal absorption of glucose, and improves insulin sensitivity by increasing peripheral glucose uptake and utilization.",
+      "administration_guidelines": "- Take orally with meals to significantly reduce associated gastrointestinal side effects. Standard initial adult therapeutic dosing ranges from 500 mg to 850 mg once or twice daily, up to a typical maximum of 2,550 mg daily as clinically directed. Extended-release variants are swallowed whole once daily with an evening meal.",
+      "important_precautions": "- Contraindicated in patients with severe renal impairment (eGFR < 30 mL/min), acute or chronic metabolic acidosis, or severe hepatic failure due to the risk of lactic acidosis. Avoid excessive alcohol intake during therapy.",
+      "serious_adverse_effects": "- Lactic acidosis (rare but severe medical emergency), severe vitamin B12 deficiency with long-term use, megaloblastic anemia, or acute gastrointestinal distress.",
+      "overdose_symptoms": "- Hypoglycemia (uncommon when used alone but possible in combinations), severe abdominal pain, hypothermia, intense lethargy, or progressive cardiovascular collapse secondary to profound lactic acidosis.",
+      "storage_guidelines": "- Store at controlled room temperature (20°C to 25°C) away from excess light and heat. Keep out of reach of children.",
+      "primary_indications": "Management of type 2 diabetes mellitus, gestational diabetes follow-up care, and polycystic ovary syndrome (PCOS).",
+      "dosage_forms": "Oral tablet, Oral tablet (Extended-Release), Oral solution.",
+      "lactation_breastfeeding_data": "Metformin is excreted into human breast milk in low levels, resulting in an estimated relative infant dose (RID) ranging between 0.2% and 1% of the weight-adjusted maternal intake. This falls well below the standard 10% safety threshold. Peer-reviewed tracking data shows that infant serum levels are consistently negligible or completely undetectable. Both the American Academy of Pediatrics and the LactMed database classify Metformin as highly compatible with breastfeeding. Long-term developmental studies monitoring breastfed infants up to six months of age have confirmed zero adverse shifts in growth rates, physical milestones, or metabolic baselines.",
+      "alternative_recommendations": "Compatible / Preferred choice. First-line oral choice for breastfeeding mothers requiring glycemic control, reducing the immediate dependency on insulin injections where appropriate."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "omeprazole",
+    "display_name": "Omeprazole Safety Profile",
+    "metadata": {
+      "category": "Proton Pump Inhibitor (PPI) / Antacid Agent",
+      "lactation_rating": "Safe / Compatible",
+      "mechanism_of_action": "- Irreversibly inhibits the H+/K+-ATPase enzyme system (the proton pump) at the secretory surface of gastric parietal cells, shutting down the final step of gastric acid production.",
+      "administration_guidelines": "- Take orally at least 30 to 60 minutes before the first meal of the day (typically breakfast). Delayed-release capsules and tablets must be swallowed whole and never crushed, split, or chewed, as the enteric coating protects the drug from premature degradation in stomach acid. Standard adult dosage is 20 mg to 40 mg once daily.",
+      "important_precautions": "- Prolonged use can mask symptoms of underlying gastric conditions. Chronic therapy requires tracking for potential bone density depletion or nutrient malabsorption. May interact with medications whose absorption profiles are strictly dependent on an acidic gastric pH.",
+      "serious_adverse_effects": "- Clostridioides difficile-associated diarrhea (CDAD), hypomagnesemia (with extended chronic use), acute interstitial nephritis, cutaneous lupus erythematosus, or systemic B12 malabsorption.",
+      "overdose_symptoms": "- Confusion, sedation, blurred vision, tachycardia, nausea, diaphoresis (sweating), facial flushing, or severe headaches.",
+      "storage_guidelines": "- Store at controlled room temperature (20°C to 25°C) inside a tightly closed container away from excess humidity and localized heat vectors. Keep out of sight and reach of children.",
+      "primary_indications": "Treatment of gastroesophageal reflux disease (GERD), postpartum acid reflux, laryngopharyngeal reflux, and gastric ulcers.",
+      "dosage_forms": "Delayed-release capsule, delayed-release tablet, packet for oral suspension.",
+      "lactation_breastfeeding_data": "Omeprazole is excreted into human breast milk in extremely minute, negligible quantities. Peer-reviewed parameters estimate that a fully breastfed infant receives a relative infant dose (RID) of less than 1% of the weight-adjusted maternal intake. Furthermore, because raw omeprazole is highly unstable in an acidic environment, any trace amount a nursing infant might consume via breast milk is instantly destroyed by the infant's own stomach acid before it can achieve systemic absorption. Both the American Academy of Pediatrics and the LactMed database classify Omeprazole as completely compatible with breastfeeding. No transient side effects, structural development delays, or behavioral anomalies have been observed in infant case tracking histories.",
+      "alternative_recommendations": "Compatible / Preferred choice. It represents the first-line, standard-of-care PPI for lactating individuals requiring intensive gastric acid suppression, highly favored over older or less stable formulations."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "loratadine",
+    "display_name": "Loratadine Safety Profile",
+    "metadata": {
+      "category": "Antihistamine (Second Generation)",
+      "lactation_rating": "Safe / Compatible",
+      "mechanism_of_action": "- Long-acting, selective peripheral histamine H1-receptor antagonist. It prevents histamine-mediated pathways from activating without readily crossing the blood-brain barrier, drastically reducing central sedating effects.",
+      "administration_guidelines": "- Take orally once daily with or without food. The standard standard adult dosage is 10 mg daily. Rapidly-disintegrating variants are placed directly on the tongue to dissolve and can be swallowed with or without water. Avoid exceeding 10 mg within 24 hours.",
+      "important_precautions": "- Use with caution and lower initial dosing frequencies (e.g., 10 mg every other day) in patients with severe hepatic or renal impairment due to reduced drug clearance rates.",
+      "serious_adverse_effects": "- Severe hypersensitivity reactions (anaphylaxis, angioedema), severe hepatotoxicity or abnormal hepatic function parameters, or supraventricular tachycardias in exceptional cases.",
+      "overdose_symptoms": "- Somnolence, tachycardia, and severe headaches. Extrapyramidal signs and palpitations have been noted in extreme ingestion profiles.",
+      "storage_guidelines": "- Store at controlled room temperature (20°C to 25°C) in a dry environment. Keep rapidly-disintegrating tablets in their original blister packs until immediate use. Keep out of reach of children.",
+      "primary_indications": "Relief of maternal seasonal allergic rhinitis, chronic idiopathic urticaria, and perennial environmental allergy symptoms.",
+      "dosage_forms": "Oral tablet, rapidly-disintegrating tablet, oral solution (syrup), liquid-filled capsule.",
+      "lactation_breastfeeding_data": "Loratadine and its active metabolite are excreted into human breast milk in extremely low, clinically insignificant levels. Following a single maternal dose of 40 mg (four times the standard dose), the maximum calculated relative infant dose (RID) is roughly 0.46% to 1.1% of the weight-adjusted maternal intake—far below the standard 10% safety margin. Both the American Academy of Pediatrics and the LactMed database classify Loratadine as completely compatible with breastfeeding. Infant exposure data has shown no signs of sedation, developmental delays, or feeding irregularities. Like other antihistamines, exceptionally high or chronic misuse could theoretically lower maternal prolactin and affect milk supply, but therapeutic daily usage shows zero impact on lactation parameters.",
+      "alternative_recommendations": "Compatible / Preferred choice. Along with Cetirizine, Loratadine represents the gold standard choice for non-sedating allergy management in breastfeeding and postpartum individuals."
+    }
+  },
+  {
+    "scope": "lactation_safety",
+    "identifier": "azithromycin",
+    "display_name": "Azithromycin Safety Profile",
+    "metadata": {
+      "category": "Macrolide Antibiotic",
+      "lactation_rating": "Safe / Generally Compatible",
+      "mechanism_of_action": "- Binds reversibly to the 50S ribosomal subunit of susceptible microorganisms, interfering with microbial protein synthesis and inhibiting bacterial growth.",
+      "administration_guidelines": "- Take orally with or without food. Standard dosing typically follows a \"Z-Pak\" regimen: 500 mg on Day 1, followed by 250 mg once daily on Days 2 through 5. Complete the entire course of therapy precisely as prescribed.",
+      "important_precautions": "- Contraindicated in patients with a history of cholestatic jaundice or hepatic dysfunction associated with prior azithromycin use. Use with extreme caution in patients with known proarrhythmic conditions or prolonged QT intervals.",
+      "serious_adverse_effects": "- Hepatotoxicity (including severe liver failure), QT interval prolongation, Torsades de Pointes, pseudomembranous colitis (C. diff), or severe hypersensitivity reactions (DRESS syndrome).",
+      "overdose_symptoms": "- Severe nausea, vomiting, diarrhea, transient hearing loss, or localized gastrointestinal distress.",
+      "storage_guidelines": "- Store dry oral tablets at controlled room temperature (20°C to 25°C). Reconstituted oral suspensions may be stored at room temperature or refrigerated, but any remaining contents must be safely discarded after 10 days. Keep out of reach of children.",
+      "primary_indications": "Treatment of maternal bacterial infections, including community-acquired pneumonia, chlamydia, urethritis, and skin/soft tissue infections.",
+      "dosage_forms": "Oral tablet, oral suspension, intravenous injection.",
+      "lactation_breastfeeding_data": "Azithromycin is excreted into human breast milk in relatively low amounts. The calculated relative infant dose (RID) safely tracks around 6% to 7.5% of the weight-adjusted maternal intake, remaining below the standard 10% clinical safety threshold. Both the American Academy of Pediatrics and the LactMed database classify Azithromycin as compatible with breastfeeding. It is widely considered a safe alternative for individuals allergic to penicillin frameworks. The nursing infant should be monitored closely for transient shifts in gut flora, including mild diarrhea, diaper rash, or signs of thrush. A minute epidemiological risk note highlights checking for infantile hypertrophic pyloric stenosis (IHPS) with early macrolide exposure, though direct evidence via breast milk remains exceptionally low.",
+      "alternative_recommendations": "Compatible / Generally preferred alternative. Represents a reliable first-line option for lactating individuals with verified beta-lactam or penicillin hypersitivities."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "systolic_blood_pressure",
+    "display_name": "Systolic Blood Pressure Thresholds",
+    "metadata": {
+      "metric_code": "SYS_BP",
+      "unit": "mmHg",
+      "clinical_classifications": [
+        {
+          "label": "Critical Hypotension Limit",
+          "description": "89 mmHg or lower (Risk of maternal hemodynamic collapse or systemic shock)"
+        },
+        {
+          "label": "Normal Optimal Range",
+          "description": "90 to 119 mmHg"
+        },
+        {
+          "label": "Prehypertension / Elevated Risk",
+          "description": "120 to 129 mmHg"
+        },
+        {
+          "label": "Stage 1 Gestational Hypertension",
+          "description": "130 to 139 mmHg"
+        },
+        {
+          "label": "Stage 2 Gestational Hypertension",
+          "description": "140 to 159 mmHg"
+        },
+        {
+          "label": "Severe Hypertensive Crisis / Acute Preeclampsia Trigger",
+          "description": "160 mmHg or higher"
+        }
+      ],
+      "emergency_protocols": "Any single reading hitting or exceeding 160 mmHg requires an immediate automated critical telemetry alert push to the emergency medical loop. Sustained readings above 140 mmmHg over a 4-hour window require diagnostic escalation."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "diastolic_blood_pressure",
+    "display_name": "Diastolic Blood Pressure Thresholds",
+    "metadata": {
+      "metric_code": "DIA_BP",
+      "unit": "mmHg",
+      "clinical_classifications": [
+        {
+          "label": "Critical Hypotension Limit",
+          "description": "49 mmHg or lower"
+        },
+        {
+          "label": "Normal Optimal Range",
+          "description": "60 to 79 mmHg"
+        },
+        {
+          "label": "Elevated / Active Monitor",
+          "description": "80 to 89 mmHg"
+        },
+        {
+          "label": "Stage 1 Hypertension",
+          "description": "90 to 99 mmHg"
+        },
+        {
+          "label": "Stage 2 Severe Hypertension",
+          "description": "100 to 109 mmHg"
+        },
+        {
+          "label": "Hypertensive Crisis / Critical Preeclampsia Spike",
+          "description": "110 mmHg or higher"
+        }
+      ],
+      "emergency_protocols": "A diastolic reading of 110 mmHg or higher constitutes an immediate hypertensive crisis milestone. Combine this value with a Systolic reading >= 160 mmHg for absolute diagnostic classification flags."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "maternal_heart_rate",
+    "display_name": "Maternal Heart Rate Baselines",
+    "metadata": {
+      "metric_code": "HEART_RATE",
+      "unit": "BPM",
+      "clinical_classifications": [
+        {
+          "label": "Severe Bradycardia Limit",
+          "description": "49 BPM or lower (Risk of maternal hemodynamic instability)"
+        },
+        {
+          "label": "Normal Resting Range",
+          "description": "60 to 100 BPM (Note: Normal pregnancy physiology naturally elevates baseline resting heart rate by 10-15 BPM)"
+        },
+        {
+          "label": "Mild Tachycardia",
+          "description": "101 to 120 BPM (Monitor closely for dehydration, blood loss, or early systemic infection markers)"
+        },
+        {
+          "label": "Severe Tachycardia",
+          "description": "121 BPM or higher (Risk vector for active postpartum hemorrhage or cardiac compromise)"
+        }
+      ],
+      "emergency_protocols": "Flag sustained resting rates > 110 BPM or drops below 50 BPM if paired with fluctuating blood pressure parameters."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "oxygen_saturation",
+    "display_name": "Oxygen Saturation Baselines",
+    "metadata": {
+      "metric_code": "SPO2",
+      "unit": "%",
+      "clinical_classifications": [
+        {
+          "label": "Optimal Normal Baseline",
+          "description": "95% to 100%"
+        },
+        {
+          "label": "Mild Hypoxia / Warning Limit",
+          "description": "92% to 94% (Requires immediate position shifting and deep breathing prompts)"
+        },
+        {
+          "label": "Severe Hypoxia / Critical Respiratory Failure",
+          "description": "91% or lower (Immediate risk of fetal and maternal hypoxia)"
+        }
+      ],
+      "emergency_protocols": "Drop below 92% generates an instant flashing UI alert profile on the main dashboard display engine."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "respiratory_rate",
+    "display_name": "Respiratory Rate Parameters",
+    "metadata": {
+      "metric_code": "RESP_RATE",
+      "unit": "RPM",
+      "clinical_classifications": [
+        {
+          "label": "Bradypnea Limit",
+          "description": "11 RPM or lower (Risk of central nervous system depression, often tracking magnesium sulfate toxicity)"
+        },
+        {
+          "label": "Normal Baseline Range",
+          "description": "12 to 20 RPM"
+        },
+        {
+          "label": "Tachypnea Anomaly / Warning",
+          "description": "21 to 24 RPM (Early sign of maternal distress, pulmonary edema, or metabolic imbalance)"
+        },
+        {
+          "label": "Critical Tachypnea",
+          "description": "25 RPM or higher (Severe systemic failure or acute fluid retention tracking)"
+        }
+      ],
+      "emergency_protocols": "Any drop below 12 RPM during active magnesium sulfate tracking requires immediate clinical hold alerts."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "core_body_temperature",
+    "display_name": "Core Body Temperature Limits",
+    "metadata": {
+      "metric_code": "TEMPERATURE",
+      "unit": "°C",
+      "clinical_classifications": [
+        {
+          "label": "Hypothermia Threshold",
+          "description": "35.9°C or lower"
+        },
+        {
+          "label": "Normal Physiological Baseline",
+          "description": "36.0°C to 37.4°C"
+        },
+        {
+          "label": "Low-Grade Pyrexia / Active Monitor",
+          "description": "37.5°C to 37.9°C"
+        },
+        {
+          "label": "High Fever / Active Infection Flag",
+          "description": "38.0°C or higher (Primary clinical marker for endometritis, chorioamnionitis, or mastitis)"
+        }
+      ],
+      "emergency_protocols": "Trigger an infection-alert workflow on the dashboard if temperature sustains >= 38.0°C for more than two consecutive tracking cycles."
+    }
+  },
+  {
+    "scope": "maternal_vitals",
+    "identifier": "postpartum_blood_glucose",
+    "display_name": "Postpartum Blood Glucose Target Windows",
+    "metadata": {
+      "metric_code": "BLOOD_GLUCOSE",
+      "unit": "mg/dL",
+      "clinical_classifications": [
+        {
+          "label": "Hypoglycemia Danger Limit",
+          "description": "59 mg/dL or lower (Risk of maternal cognitive confusion and immediate shock)"
+        },
+        {
+          "label": "Normal Fasting Baseline",
+          "description": "60 to 95 mg/dL"
+        },
+        {
+          "label": "Normal 2-Hour Postprandial Limit",
+          "description": "96 to 120 mg/dL"
+        },
+        {
+          "label": "Hyperglycemia Spike / Impaired Glucose Tolerance",
+          "description": "121 to 199 mg/dL"
+        },
+        {
+          "label": "Critical Diabetic Ketoacidosis Danger Zone",
+          "description": "200 mg/dL or higher"
+        }
+      ],
+      "emergency_protocols": "Flag persistent fasting spikes > 95 mg/dL or post-meal values > 120 mg/dL for mothers tracking a historical carryover of gestational diabetes."
+    }
+  },
+  {
+    "scope": "endometriosis",
+    "identifier": "endometriosis_pathological",
+    "display_name": "Endometriosis Pathological Overview",
+    "metadata": {
+      "condition_definition": "A systemic, chronic inflammatory gynecological disease characterized by the presence of endometrial-like tissue (stroma and glands) outside the uterine cavity.",
+      "primary_lesion_sites": "Commonly proliferates on the pelvic peritoneum, ovaries, uterosacral ligaments, pouch of Douglas, and rectovaginal septum. It can occasionally manifest extra-pelvically in the gastrointestinal tract, urinary bladder, or thoracic cavity.",
+      "biochemical_characteristics": "Driven by local estrogen hypersensitivity, systemic progesterone resistance, and heightened prostaglandin-E2 (PGE2) expression, fueling an environment of chronic pelvic inflammation, micro-hemorrhaging, progressive tissue scarring, and dense adhesion formations."
+    }
+  },
+  {
+    "scope": "endometriosis",
+    "identifier": "cyclic_and_acyclic_symptom",
+    "display_name": "Cyclic and Acyclic Symptom Profiles",
+    "metadata": {
+      "core_clinical_presentations": "Symptoms typically present cyclically in lockstep with the menstrual phase, but can transition into continuous acyclic pain profiles over time due to structural scarring.",
+      "primary_symptom_vectors": "- Dysmenorrhea: Severe, debilitating cramping during menstruation that fails to respond to standard over-the-counter analgesics.",
+      "secondary_constitutional_indicators": "Chronic physical fatigue, severe cyclical abdominal bloating (\"endo belly\"), systemic lower back pain, and primary or secondary infertility issues caused by distorted pelvic anatomy or poor oocyte quality.",
+      "key_points": [
+        "Dysmenorrhea: Severe, debilitating cramping during menstruation that fails to respond to standard over-the-counter analgesics.",
+        "Dyspareunia: Deep, structural pelvic pain during or secondary to sexual intercourse, indicating active involvement of the rectovaginal septum or uterosacral ligaments.",
+        "Dyschezia: Painful or restricted bowel movements, tracking with cyclical rectal pressure and rectal wall lesions.",
+        "Dysuria: Painful urination or cyclic bladder spasms, indicating potential detrusor muscle infiltration.",
+        "Chronic Pelvic Pain (CPP): Persistent, structural pain lasting 6 months or longer, uncorrelated to active menstruation cycles."
+      ]
+    }
+  },
+  {
+    "scope": "endometriosis",
+    "identifier": "diagnostic_latency_and_differential",
+    "display_name": "Diagnostic Latency and Differential Diagnostics",
+    "metadata": {
+      "global_diagnostic_delay": "Averages a highly critical 7 to 12 years from early symptom onset to surgical or definitive clinical confirmation.",
+      "misdiagnosis_risk_factors": "Symptoms overlap significantly with other organ-system pathologies, causing catastrophic tracking confusion.",
+      "differential_diagnostic_overlaps": "1. Irritable Bowel Syndrome (IBS): Cyclical bloating, painful bowel cramping, and diarrhea/constipation phases are frequently misattributed to a standalone GI disorder rather than bowel-infiltrating endometriosis.",
+      "enumerated_items": [
+        "Irritable Bowel Syndrome (IBS): Cyclical bloating, painful bowel cramping, and diarrhea/constipation phases are frequently misattributed to a standalone GI disorder rather than bowel-infiltrating endometriosis.",
+        "Pelvic Inflammatory Disease (PID): Low-grade chronic pelvic tenderness and elevated inflammatory markers can be misidentified as chronic bacterial infections.",
+        "Adenomyosis: Co-exists in up to 30% of cases, causing heavy menstrual bleeding and severe uterine contractions that mimic general pelvic lesions.",
+        "Fibromyalgia / Somatoform Pain: Long-term neuro-inflammation can lead to central pain sensitization, causing physicians to dismiss structural lesions as purely psychological or generalized pain tracking issues."
+      ]
+    }
+  },
+  {
+    "scope": "endometriosis",
+    "identifier": "eshre_staging_and_visual_scoring",
+    "display_name": "ESHRE Staging and Visual Scoring Baseline",
+    "metadata": {
+      "revised_rasrm_clinical_indexing": "Categorized strictly across four progressive developmental phases determined via cumulative lesion surface dimensions and structural adhesion density markers.",
+      "staging_schema": "- Stage I (Minimal): Isolated, superficial peritoneal implants totaling fewer than 3 cm; no significant adhesive bands present.",
+      "key_points": [
+        "Stage I (Minimal): Isolated, superficial peritoneal implants totaling fewer than 3 cm; no significant adhesive bands present.",
+        "Stage II (Mild): Scattered superficial and deep implants localized on the pelvic lining and peritoneum; mild, filmy adhesion strings present.",
+        "Stage III (Moderate): Multiple deep implants, visible ovarian endometriomas (chocolate cysts) exhibiting localized dense adhesions, and architectural distortion of the fallopian tubes.",
+        "Stage IV (Severe): Extensive deep infiltrating endometriosis (DIE), large bilateral ovarian endometriomas, dense, rigid pelvic adhesions, obliteration of the pouch of Douglas, and structural fusion of the rectosigmoid colon to the posterior uterus."
+      ]
+    }
+  },
+  {
+    "scope": "endometriosis",
+    "identifier": "clinical_biomarkers_and_non_invasive_imaging",
+    "display_name": "Clinical Biomarkers and Non-Invasive Imaging Framework",
+    "metadata": {
+      "gold_standard_diagnostic_protocol": "Historically dependent on diagnostic laparoscopy with histological confirmation, clinical consensus now establishes non-invasive imaging workflows as a viable diagnostic baseline.",
+      "imaging_modalities": "- Transvaginal Ultrasound (TVUS): High-resolution TVUS utilizing the \"sliding sign\" protocol represents the first-line method to identify deep ovarian endometriomas and map retrouterine immobility.",
+      "biochemical_markers": "Serum CA-125 (Cancer Antigen 125) exhibits moderate elevation during active structural inflammatory phases. However, it lacks the single-point sensitivity or specificity required for a standalone screening tool and must be coupled with multi-variable cyclical symptom diaries for accurate diagnostic risk estimation.",
+      "key_points": [
+        "Transvaginal Ultrasound (TVUS): High-resolution TVUS utilizing the \"sliding sign\" protocol represents the first-line method to identify deep ovarian endometriomas and map retrouterine immobility.",
+        "Pelvic Magnetic Resonance Imaging (MRI): Highly preferred for pre-surgical mapping. It excels at detecting deep infiltrating endometriosis (DIE) nodes, rectovaginal septum thickness, and multi-compartment soft tissue scarring."
+      ]
+    }
+  }
+]

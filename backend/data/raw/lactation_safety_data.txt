@@ -1,0 +1,317 @@
+### Abrocitinib Safety Profile
+Category: Janus Kinase Inhibitor / Enzyme Inhibitor
+Lactation Rating: Avoid / Discontinue Breastfeeding
+
+Primary Indications:
+- Treatment of moderate-to-severe atopic dermatitis
+
+Mechanism of Action:
+- Reversibly inhibits Janus kinase (JAK) 1, modulating signaling pathways of pro-inflammatory cytokines.
+
+Dosage Forms:
+- Oral tablet
+
+Administration Guidelines:
+- Taken orally once daily with or without food. Dosage must be strictly monitored by a specialist.
+
+Important Precautions:
+- Monitor for serious infections, malignancies, and thromboembolic events. Regular hematological monitoring is required.
+
+Serious Adverse Effects:
+- Deep vein thrombosis, pulmonary embolism, severe bacterial or viral infections, thrombocytopenia, and hyperlipidemia.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus: There is absolutely no clinical information available regarding the use of abrocitinib during human breastfeeding, its presence in human milk, or its effects on the breastfed infant. Due to the potential for serious adverse reactions in a nursing infant from a JAK inhibitor, the manufacturer explicitly recommends that breastfeeding be discontinued during active therapy and for 1 day following the final dose.
+
+Alternative Recommendations:
+- High Risk / Avoid. Discontinue breastfeeding during treatment and for the duration of the drug clearance window. Consult an obstetrician or pediatrician for compatible first-line dermatological therapies.
+
+Storage Guidelines:
+- Store below 30°C (86°F) in original packaging away from excess moisture. Keep out of reach of children.
+
+
+
+### Ibuprofen Safety Profile
+Category: Nonsteroidal Anti-inflammatory Drug (NSAID)
+Lactation Rating: Safe / Compatible
+
+Primary Indications:
+- Relief of mild to moderate pain (postpartum cramping, episiotomy pain)
+- Reduction of inflammatory swelling
+- Reduction of fever
+
+Mechanism of Action:
+- Inhibits cyclooxygenase (COX-1 and COX-2) enzymes, which blocks the synthesis of pro-inflammatory prostaglandins.
+
+Dosage Forms:
+- Oral tablet, Oral capsule, Chewable tablet, Oral suspension.
+
+Administration Guidelines:
+- Take orally with food, water, or milk to minimize gastrointestinal upset. Do not exceed the standard over-the-counter maximum of 1,200 mg within a 24-hour window unless explicitly prescribed a higher therapeutic dose by a physician.
+
+Important Precautions:
+- Use with caution if there is a maternal history of peptic ulcer disease, active gastrointestinal bleeding, severe cardiovascular disease, or severe renal impairment. 
+
+Serious Adverse Effects:
+- Gastrointestinal ulceration or occult bleeding, acute kidney injury, severe hypersensitivity reactions, fluid retention, or increased risk of cardiovascular thrombotic events with chronic high-dose misuse.
+
+Overdose Symptoms:
+- Severe abdominal pain, nausea, vomiting, lethargy, drowsiness, nystagmus (involuntary eye movement), or metabolic acidosis in extreme ingestions.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus: Ibuprofen is excreted in human breast milk in extremely low, trace quantities. Following standard maternal therapeutic doses of 400 mg every six hours, the nursing infant receives less than 0.6% of the maternal weight-adjusted dosage. Because it is highly protein-bound, infant exposure is practically negligible. Both the American Academy of Pediatrics and the LactMed database classify Ibuprofen as completely compatible with breastfeeding, establishing it as the preferred first-line NSAID for postpartum pain management. No adverse clinical effects or structural developments have been observed in nursing infants.
+
+Alternative Recommendations:
+- Compatible / First-line option. Highly preferred over Aspirin or longer-acting NSAIDs (like Naproxen) for routine postpartum discomfort.
+
+Storage Guidelines:
+- Store at controlled room temperature (20°C to 25°C) away from excess moisture and heat. Keep out of sight and reach of children.
+
+
+
+### Amoxicillin Safety Profile
+Category: Antibiotic (Penicillin Class)
+Lactation Rating: Safe / Generally Compatible
+
+Primary Indications:
+- Treatment of maternal bacterial infections (UTIs, mastitis, respiratory tract infections)
+
+Mechanism of Action:
+- Inhibits bacterial cell wall synthesis by binding to penicillin-binding proteins, leading to cell lysis.
+
+Dosage Forms:
+- Oral capsule, Oral tablet, Chewable tablet, Powder for oral suspension.
+
+Administration Guidelines:
+- May be taken with or without food. Standard postpartum therapeutic doses range from 250 mg to 500 mg every 8 hours, or 875 mg every 12 hours, depending on the severity of the infection. Complete the full course of therapy precisely as prescribed.
+
+Important Precautions:
+- Contraindicated in patients with a verified history of hypersensitivity reactions (anaphylaxis) to penicillins or cephalosporins. Use with caution in patients with severe renal impairment.
+
+Serious Adverse Effects:
+- Severe hypersensitivity reactions (anaphylaxis, Stevens-Johnson syndrome), Clostridioides difficile-associated diarrhea (CDAD), acute interstitial nephritis, or hemolytic anemia.
+
+Overdose Symptoms:
+- Severe nausea, vomiting, diarrhea, crystalluria (which can lead to renal failure), or neuromuscular hyperexcitability (seizures) at extreme doses.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus: Amoxicillin is excreted into human breast milk in very low levels. Data indicates that a fully breastfed infant receives roughly 0.5% to 1% of the maternal weight-adjusted dosage. Both the American Academy of Pediatrics and the LactMed database classify Amoxicillin as completely compatible with breastfeeding. It is considered a first-line antibiotic choice for nursing mothers. The nursing infant should be closely monitored for minor, transient changes to gastrointestinal flora, which may cause mild diarrhea, thrush, or an infant diaper rash.
+
+Alternative Recommendations:
+- Compatible / First-line option. Highly preferred over broader-spectrum antibiotics that carry a greater risk of disrupting infant gut microbiota.
+
+Storage Guidelines:
+- Store capsules and tablets at controlled room temperature (20°C to 25°C). Reconstituted oral suspensions must be stored preferably in a refrigerator and discarded after 14 days. Keep out of reach of children.
+
+
+
+
+### Cetirizine Safety Profile
+Category: Antihistamine (Second Generation)
+Lactation Rating: Safe / Compatible
+
+Primary Indications:
+- Management of maternal allergic rhinitis, urticaria (hives), and perennial allergies
+
+Mechanism of Action:
+- Selectively antagonizes peripheral histamine H1-receptors, blocking allergic response cascades without readily crossing the blood-brain barrier.
+
+Dosage Forms:
+- Oral tablet, Chewable tablet, Oral solution, Liquid-filled capsule.
+
+Administration Guidelines:
+- Take orally once daily with or without food. The typical standard adult dosage is 5 mg to 10 mg daily depending on symptom severity. Avoid exceeding 10 mg within a 24-hour window to reduce the risk of secondary side effects.
+
+Important Precautions:
+- Use with caution in patients with hepatic or renal impairment, adjusting the daily dose as directed by a healthcare provider. Avoid concurrent consumption of alcohol or central nervous system depressants.
+
+Serious Adverse Effects:
+- Somnolence (lethargy), severe fatigue, hypersensitivity reactions (angioedema, anaphylaxis), urinary retention, or paradoxically increased bronchospasms in rare cases.
+
+Overdose Symptoms:
+- Pronounced drowsiness, sedation, irritability, restlessness, tachycardia (rapid heart rate), or delayed micturition.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus: Cetirizine is excreted into human breast milk in low concentrations. Following standard maternal dosing, a fully breastfed infant receives an estimated weight-adjusted dosage of roughly 1.5% to 3% of the mother's dose. Because it is a second-generation antihistamine, it has a significantly lower risk of sedation compared to older, first-generation options (like Diphenhydramine). Both the American Academy of Pediatrics and the LactMed database classify Cetirizine as compatible with breastfeeding when used in standard therapeutic doses. Nursing mothers should monitor the infant for unusual sleepiness, lethargy, or poor feeding behaviors. High, chronic misuse may theoretically reduce maternal prolactin secretion and lower milk supply.
+
+Alternative Recommendations:
+- Compatible / Preferred option. Second-generation antihistamines like Cetirizine or Loratadine are highly preferred over sedating alternatives during postpartum care to preserve infant safety and maternal awareness.
+
+Storage Guidelines:
+- Store at controlled room temperature (20°C to 25°C) in a tightly sealed container away from moisture. Keep out of reach of children.
+
+
+### Sertraline Safety Profile
+Category: Selective Serotonin Reuptake Interceptor (SSRI) / Antidepressant
+Lactation Rating: Safe / Compatible
+
+Primary Indications:
+- Postpartum depression management, generalized anxiety disorders, and panic complications.
+
+Mechanism of Action:
+- Inhibits CNS neuronal uptake of serotonin (5-HT), increasing synaptic serotonin levels and improving emotional regulation.
+
+Dosage Forms:
+- Oral tablet, Oral solution (liquid concentrate).
+
+Administration Guidelines:
+- Take orally once daily, either consistently in the morning or evening, with or without food. Standard initial postpartum therapeutic dosing begins at 25 to 50 mg daily, titrated under close psychiatric supervision to a maximum of 200 mg daily if clinically required.
+
+Important Precautions:
+- Monitor for the emergence of suicidal ideation or unusual behavioral shifts during early initiation phases. Avoid abrupt discontinuation due to SSRI withdrawal syndrome risks. Check for drug interactions that risk Serotonin Syndrome.
+
+Serious Adverse Effects:
+- Serotonin syndrome, clinical worsening of depression, severe hyponatremia, prolonged QT intervals, or increased systemic bleeding tendencies.
+
+Overdose Symptoms:
+- Somnolence, gastrointestinal distress (nausea, vomiting), tachycardia, tremors, dizziness, or mydriasis (dilated pupils).
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus Data: Sertraline is highly protein-bound and lipophilic, which significantly minimizes its passage into human colostrum and breast milk. Multi-patient studies confirm that maternal doses up to 150 mg daily result in either completely undetectable or negligible serum levels in the nursing infant. The average estimated relative infant dose (RID) is exceptionally low, tracking safely below 0.5% to 1% of the weight-adjusted maternal intake. Both the American Academy of Pediatrics and LactMed document Sertraline as the absolute first-line, preferred SSRI choice for breastfeeding mothers. Nursing infants show no adverse structural development issues, behavioral anomalies, or sleep fragmentation across long-term evaluation parameters.
+
+Alternative Recommendations:
+- Compatible / Preferred choice. Strongly favored over other SSRIs (such as Fluoxetine) due to its minimal half-life footprint and lowest overall infant exposure scores.
+
+Storage Guidelines:
+- Store at controlled room temperature (20°C to 25°C) in a dry space away from direct sunlight. Keep out of reach of children.
+
+
+
+### Metformin Safety Profile
+Category: Biguanide / Antidiabetic Agent
+Lactation Rating: Safe / Compatible
+
+Primary Indications:
+- Management of type 2 diabetes mellitus, gestational diabetes follow-up care, and polycystic ovary syndrome (PCOS).
+
+Mechanism of Action:
+- Decreases hepatic glucose production, decreases intestinal absorption of glucose, and improves insulin sensitivity by increasing peripheral glucose uptake and utilization.
+
+Dosage Forms:
+- Oral tablet, Oral tablet (Extended-Release), Oral solution.
+
+Administration Guidelines:
+- Take orally with meals to significantly reduce associated gastrointestinal side effects. Standard initial adult therapeutic dosing ranges from 500 mg to 850 mg once or twice daily, up to a typical maximum of 2,550 mg daily as clinically directed. Extended-release variants are swallowed whole once daily with an evening meal.
+
+Important Precautions:
+- Contraindicated in patients with severe renal impairment (eGFR < 30 mL/min), acute or chronic metabolic acidosis, or severe hepatic failure due to the risk of lactic acidosis. Avoid excessive alcohol intake during therapy.
+
+Serious Adverse Effects:
+- Lactic acidosis (rare but severe medical emergency), severe vitamin B12 deficiency with long-term use, megaloblastic anemia, or acute gastrointestinal distress.
+
+Overdose Symptoms:
+- Hypoglycemia (uncommon when used alone but possible in combinations), severe abdominal pain, hypothermia, intense lethargy, or progressive cardiovascular collapse secondary to profound lactic acidosis.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus Data: Metformin is excreted into human breast milk in low levels, resulting in an estimated relative infant dose (RID) ranging between 0.2% and 1% of the weight-adjusted maternal intake. This falls well below the standard 10% safety threshold. Peer-reviewed tracking data shows that infant serum levels are consistently negligible or completely undetectable. Both the American Academy of Pediatrics and the LactMed database classify Metformin as highly compatible with breastfeeding. Long-term developmental studies monitoring breastfed infants up to six months of age have confirmed zero adverse shifts in growth rates, physical milestones, or metabolic baselines.
+
+Alternative Recommendations:
+- Compatible / Preferred choice. First-line oral choice for breastfeeding mothers requiring glycemic control, reducing the immediate dependency on insulin injections where appropriate.
+
+Storage Guidelines:
+- Store at controlled room temperature (20°C to 25°C) away from excess light and heat. Keep out of reach of children.
+
+
+### Omeprazole Safety Profile
+Category: Proton Pump Inhibitor (PPI) / Antacid Agent
+Lactation Rating: Safe / Compatible
+
+Primary Indications:
+- Treatment of gastroesophageal reflux disease (GERD), postpartum acid reflux, laryngopharyngeal reflux, and gastric ulcers.
+
+Mechanism of Action:
+- Irreversibly inhibits the H+/K+-ATPase enzyme system (the proton pump) at the secretory surface of gastric parietal cells, shutting down the final step of gastric acid production.
+
+Dosage Forms:
+- Delayed-release capsule, delayed-release tablet, packet for oral suspension.
+
+Administration Guidelines:
+- Take orally at least 30 to 60 minutes before the first meal of the day (typically breakfast). Delayed-release capsules and tablets must be swallowed whole and never crushed, split, or chewed, as the enteric coating protects the drug from premature degradation in stomach acid. Standard adult dosage is 20 mg to 40 mg once daily.
+
+Important Precautions:
+- Prolonged use can mask symptoms of underlying gastric conditions. Chronic therapy requires tracking for potential bone density depletion or nutrient malabsorption. May interact with medications whose absorption profiles are strictly dependent on an acidic gastric pH.
+
+Serious Adverse Effects:
+- Clostridioides difficile-associated diarrhea (CDAD), hypomagnesemia (with extended chronic use), acute interstitial nephritis, cutaneous lupus erythematosus, or systemic B12 malabsorption.
+
+Overdose Symptoms:
+- Confusion, sedation, blurred vision, tachycardia, nausea, diaphoresis (sweating), facial flushing, or severe headaches.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus Data: Omeprazole is excreted into human breast milk in extremely minute, negligible quantities. Peer-reviewed parameters estimate that a fully breastfed infant receives a relative infant dose (RID) of less than 1% of the weight-adjusted maternal intake. Furthermore, because raw omeprazole is highly unstable in an acidic environment, any trace amount a nursing infant might consume via breast milk is instantly destroyed by the infant's own stomach acid before it can achieve systemic absorption. Both the American Academy of Pediatrics and the LactMed database classify Omeprazole as completely compatible with breastfeeding. No transient side effects, structural development delays, or behavioral anomalies have been observed in infant case tracking histories.
+
+Alternative Recommendations:
+- Compatible / Preferred choice. It represents the first-line, standard-of-care PPI for lactating individuals requiring intensive gastric acid suppression, highly favored over older or less stable formulations.
+
+Storage Guidelines:
+- Store at controlled room temperature (20°C to 25°C) inside a tightly closed container away from excess humidity and localized heat vectors. Keep out of sight and reach of children.
+
+
+### Loratadine Safety Profile
+Category: Antihistamine (Second Generation)
+Lactation Rating: Safe / Compatible
+
+Primary Indications:
+- Relief of maternal seasonal allergic rhinitis, chronic idiopathic urticaria, and perennial environmental allergy symptoms.
+
+Mechanism of Action:
+- Long-acting, selective peripheral histamine H1-receptor antagonist. It prevents histamine-mediated pathways from activating without readily crossing the blood-brain barrier, drastically reducing central sedating effects.
+
+Dosage Forms:
+- Oral tablet, rapidly-disintegrating tablet, oral solution (syrup), liquid-filled capsule.
+
+Administration Guidelines:
+- Take orally once daily with or without food. The standard standard adult dosage is 10 mg daily. Rapidly-disintegrating variants are placed directly on the tongue to dissolve and can be swallowed with or without water. Avoid exceeding 10 mg within 24 hours.
+
+Important Precautions:
+- Use with caution and lower initial dosing frequencies (e.g., 10 mg every other day) in patients with severe hepatic or renal impairment due to reduced drug clearance rates.
+
+Serious Adverse Effects:
+- Severe hypersensitivity reactions (anaphylaxis, angioedema), severe hepatotoxicity or abnormal hepatic function parameters, or supraventricular tachycardias in exceptional cases.
+
+Overdose Symptoms:
+- Somnolence, tachycardia, and severe headaches. Extrapyramidal signs and palpitations have been noted in extreme ingestion profiles.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus Data: Loratadine and its active metabolite are excreted into human breast milk in extremely low, clinically insignificant levels. Following a single maternal dose of 40 mg (four times the standard dose), the maximum calculated relative infant dose (RID) is roughly 0.46% to 1.1% of the weight-adjusted maternal intake—far below the standard 10% safety margin. Both the American Academy of Pediatrics and the LactMed database classify Loratadine as completely compatible with breastfeeding. Infant exposure data has shown no signs of sedation, developmental delays, or feeding irregularities. Like other antihistamines, exceptionally high or chronic misuse could theoretically lower maternal prolactin and affect milk supply, but therapeutic daily usage shows zero impact on lactation parameters.
+
+Alternative Recommendations:
+- Compatible / Preferred choice. Along with Cetirizine, Loratadine represents the gold standard choice for non-sedating allergy management in breastfeeding and postpartum individuals.
+
+Storage Guidelines:
+- Store at controlled room temperature (20°C to 25°C) in a dry environment. Keep rapidly-disintegrating tablets in their original blister packs until immediate use. Keep out of reach of children.
+
+
+### Azithromycin Safety Profile
+Category: Macrolide Antibiotic
+Lactation Rating: Safe / Generally Compatible
+
+Primary Indications:
+- Treatment of maternal bacterial infections, including community-acquired pneumonia, chlamydia, urethritis, and skin/soft tissue infections.
+
+Mechanism of Action:
+- Binds reversibly to the 50S ribosomal subunit of susceptible microorganisms, interfering with microbial protein synthesis and inhibiting bacterial growth.
+
+Dosage Forms:
+- Oral tablet, oral suspension, intravenous injection.
+
+Administration Guidelines:
+- Take orally with or without food. Standard dosing typically follows a "Z-Pak" regimen: 500 mg on Day 1, followed by 250 mg once daily on Days 2 through 5. Complete the entire course of therapy precisely as prescribed.
+
+Important Precautions:
+- Contraindicated in patients with a history of cholestatic jaundice or hepatic dysfunction associated with prior azithromycin use. Use with extreme caution in patients with known proarrhythmic conditions or prolonged QT intervals.
+
+Serious Adverse Effects:
+- Hepatotoxicity (including severe liver failure), QT interval prolongation, Torsades de Pointes, pseudomembranous colitis (C. diff), or severe hypersensitivity reactions (DRESS syndrome).
+
+Overdose Symptoms:
+- Severe nausea, vomiting, diarrhea, transient hearing loss, or localized gastrointestinal distress.
+
+Lactation & Breastfeeding Data:
+- Clinical Consensus Data: Azithromycin is excreted into human breast milk in relatively low amounts. The calculated relative infant dose (RID) safely tracks around 6% to 7.5% of the weight-adjusted maternal intake, remaining below the standard 10% clinical safety threshold. Both the American Academy of Pediatrics and the LactMed database classify Azithromycin as compatible with breastfeeding. It is widely considered a safe alternative for individuals allergic to penicillin frameworks. The nursing infant should be monitored closely for transient shifts in gut flora, including mild diarrhea, diaper rash, or signs of thrush. A minute epidemiological risk note highlights checking for infantile hypertrophic pyloric stenosis (IHPS) with early macrolide exposure, though direct evidence via breast milk remains exceptionally low.
+
+Alternative Recommendations:
+- Compatible / Generally preferred alternative. Represents a reliable first-line option for lactating individuals with verified beta-lactam or penicillin hypersitivities.
+
+Storage Guidelines:
+- Store dry oral tablets at controlled room temperature (20°C to 25°C). Reconstituted oral suspensions may be stored at room temperature or refrigerated, but any remaining contents must be safely discarded after 10 days. Keep out of reach of children.
