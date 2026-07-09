@@ -6,5 +6,5 @@
 
 **Track:** HerWellness – Health & Wellness Tech for Women
 
-The project source code, documentation, and other deliverables will be added as the hackathon progresses.
+
 
