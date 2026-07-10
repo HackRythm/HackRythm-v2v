@@ -49,14 +49,7 @@ class MaternalRAGEngine:
     def __init__(self, vector_db_dir: str = VECTOR_DB_DIR):
         self.vector_db_dir = vector_db_dir
         self.response_cache = {}
-        
-        # Load embedding model
-        model_name = "sentence-transformers/all-MiniLM-L6-v2"
-        try:
-            self.model = SentenceTransformer(model_name)
-        except Exception as e:
-            print(f"[ERROR] Failed to load embedding model {model_name}: {e}")
-            raise
+        self.model = None
 
         # Initialize ChromaDB persistent client connection
         try:
@@ -70,6 +63,17 @@ class MaternalRAGEngine:
             )
             self.collection = None
 
+    def _get_model(self):
+        if self.model is None:
+            model_name = "sentence-transformers/all-MiniLM-L6-v2"
+            try:
+                from sentence_transformers import SentenceTransformer
+                self.model = SentenceTransformer(model_name)
+            except Exception as e:
+                print(f"[ERROR] Failed to load embedding model {model_name}: {e}")
+                raise
+        return self.model
+
     def retrieve_clinical_context(
         self, user_query: str, max_results: int = 2
     ) -> list[dict[str, Any]]:
@@ -82,7 +86,7 @@ class MaternalRAGEngine:
             return []
 
         # Generate 384-dimensional dense float vector
-        query_vector = self.model.encode(user_query).tolist()
+        query_vector = self._get_model().encode(user_query).tolist()
 
         # Query local vector store
         try:
@@ -133,7 +137,7 @@ class MaternalRAGEngine:
         else:
             try:
                 # Compile semantic embedding vector
-                query_vector = self.model.encode(user_query).tolist()
+                query_vector = self._get_model().encode(user_query).tolist()
                 
                 # Execute ChromaDB collection query
                 results = self.collection.query(
