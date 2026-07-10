@@ -1,9 +1,9 @@
-// frontend/src/components/MaternaWatch.jsx
 import React, { useState, useEffect, useRef } from "react";
 import MaternalTelemetrySimulator from "../utils/telemetryGenerator";
 import { postTelemetry, API_BASE } from "../utils/api";
-import VitalWave from "./VitalWave";
+import MaternalCharts from "./MaternalCharts";
 import FetalWatch from "./FetalWatch";
+import { saveVitalRecord, getVitalHistory } from "../utils/telemetryStorage";
 
 // ── Skeleton loader for vital cards ──────────────────────────────────────────
 function VitalCardSkeleton() {
@@ -43,7 +43,7 @@ function VitalCard({ label, value, unit, status }) {
 
 export default function MaternaWatch({ user }) {
   const [riskProfile, setRiskProfile] = useState("low");
-  const [vitalsHistory, setVitalsHistory] = useState([]);
+  const [vitalsHistory, setVitalsHistory] = useState(() => getVitalHistory(user?.user_id));
   const [latestVitals, setLatestVitals] = useState(null);
   const [alert, setAlert] = useState(null);
   const [isFetching, setIsFetching] = useState(false);
@@ -75,18 +75,25 @@ export default function MaternaWatch({ user }) {
     setFetchError(null);
 
     const reading = MaternalTelemetrySimulator.generateReading(riskProfile);
+    
+    // Save to Local Storage Data Persistence Layer
+    if (user?.user_id) {
+      saveVitalRecord(user.user_id, reading);
+    }
+
+    setLatestVitals(reading);
+    setVitalsHistory(getVitalHistory(user?.user_id));
+
+    // Persist latest vitals to localStorage for UnifiedAnalyticsPanel
+    try {
+      localStorage.setItem("heralink_latest_vitals", JSON.stringify(reading));
+    } catch { /* quota exceeded guard */ }
+
     const readingWithUser = { ...reading, user_id: user?.user_id };
 
     try {
       const payload = await postTelemetry(readingWithUser);
       setBackendOffline(false);
-      setLatestVitals(reading);
-      setVitalsHistory((prev) => [...prev, reading].slice(-30));
-
-      // Persist latest vitals to localStorage for UnifiedAnalyticsPanel
-      try {
-        localStorage.setItem("heralink_latest_vitals", JSON.stringify(reading));
-      } catch { /* quota exceeded guard */ }
 
       const riskStatus = payload.risk_status;
       if (riskStatus === "CRITICAL" || riskStatus === "MODERATE") {
@@ -104,7 +111,6 @@ export default function MaternaWatch({ user }) {
     } catch (err) {
       // Detect network-level backend offline vs server error
       setBackendOffline(true);
-      setIsLive(false);
     } finally {
       setIsFetching(false);
     }
@@ -259,15 +265,8 @@ export default function MaternaWatch({ user }) {
             ))}
       </div>
 
-      {/* ── Waveform Chart ─────────────────────────────────────────────────── */}
-      {vitalsHistory.length > 0 && (
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
-          <h3 className="text-slate-300 text-sm font-semibold uppercase tracking-widest mb-3">
-            BP Waveform Trace
-          </h3>
-          <VitalWave data={vitalsHistory} />
-        </div>
-      )}
+      {/* ── Visual Graph Interface ─────────────────────────────────────────── */}
+      <MaternalCharts user={user} />
 
       {/* ── System Clinical Audit Logs Feed ────────────────────────────────── */}
       <div className="bg-slate-950 border border-slate-850 rounded-xl p-5 font-mono text-xs shadow-2xl">
