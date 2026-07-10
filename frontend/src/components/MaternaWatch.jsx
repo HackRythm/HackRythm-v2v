@@ -41,7 +41,7 @@ function VitalCard({ label, value, unit, status }) {
   );
 }
 
-export default function MaternaWatch() {
+export default function MaternaWatch({ user }) {
   const [riskProfile, setRiskProfile] = useState("low");
   const [vitalsHistory, setVitalsHistory] = useState([]);
   const [latestVitals, setLatestVitals] = useState(null);
@@ -55,8 +55,10 @@ export default function MaternaWatch() {
 
   // ── Fetch Audit Logs ────────────────────────────────────────────────────────
   async function fetchAuditLogs() {
+    const userId = user?.user_id;
+    if (!userId) return;
     try {
-      const res = await fetch(`${API_BASE}/api/logs`);
+      const res = await fetch(`${API_BASE}/api/logs?user_id=${userId}`);
       if (res.ok) {
         const logs = await res.json();
         setAuditLogs(logs);
@@ -73,9 +75,10 @@ export default function MaternaWatch() {
     setFetchError(null);
 
     const reading = MaternalTelemetrySimulator.generateReading(riskProfile);
+    const readingWithUser = { ...reading, user_id: user?.user_id };
 
     try {
-      const payload = await postTelemetry(reading);
+      const payload = await postTelemetry(readingWithUser);
       setBackendOffline(false);
       setLatestVitals(reading);
       setVitalsHistory((prev) => [...prev, reading].slice(-30));
@@ -104,17 +107,28 @@ export default function MaternaWatch() {
 
   // ── Auto-poll toggle ────────────────────────────────────────────────────────
   useEffect(() => {
-    fetchAuditLogs(); // load initial logs
-  }, []);
+    if (user?.user_id) {
+      fetchAuditLogs(); // load initial logs
+    }
+  }, [user?.user_id]);
 
   useEffect(() => {
     if (isLive) {
       handlePullLiveVitals(); // immediate first fetch
       intervalRef.current = setInterval(handlePullLiveVitals, 5000);
+      window.maternaWatchInterval = intervalRef.current;
     } else {
       clearInterval(intervalRef.current);
+      if (window.maternaWatchInterval === intervalRef.current) {
+        window.maternaWatchInterval = null;
+      }
     }
-    return () => clearInterval(intervalRef.current);
+    return () => {
+      clearInterval(intervalRef.current);
+      if (window.maternaWatchInterval === intervalRef.current) {
+        window.maternaWatchInterval = null;
+      }
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLive, riskProfile]);
 

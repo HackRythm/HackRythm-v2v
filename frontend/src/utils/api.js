@@ -64,3 +64,13 @@ export function postEndoLensInterpret({ score, maxScore, percentage, riskBand, c
     cyclical_bowel_hits: cyclicalBowelHits,
   });
 }
+
+/** POST sign up new user */
+export function registerUser(registerData) {
+  return postJSON("/api/auth/register", registerData);
+}
+
+/** POST login credentials */
+export function loginUser(loginData) {
+  return postJSON("/api/auth/login", loginData);
+}

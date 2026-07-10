@@ -25,7 +25,7 @@ class MaternalAnalyticsEngine:
     """
 
     @staticmethod
-    def evaluate_vitals(vitals: dict[str, Any]) -> dict[str, Any]:
+    def evaluate_vitals(vitals: dict[str, Any], user_id: str) -> dict[str, Any]:
         """
         Evaluate maternal vital signs against safety thresholds:
         - Autonomic Crisis (HRV baseline drop)
@@ -103,7 +103,7 @@ class MaternalAnalyticsEngine:
         # ------------------------------------------------------------------
         # f. File Logging & Pruning (Upgrade B)
         # ------------------------------------------------------------------
-        log_file_path = TELEMETRY_LOG_PATH
+        log_file_path = os.path.join(os.path.dirname(TELEMETRY_LOG_PATH), f"telemetry_log_{user_id}.json")
 
         # Ensure dynamic directories exist
         os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
