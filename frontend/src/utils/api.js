@@ -4,7 +4,7 @@
 // that talks to the live FastAPI backend goes through these helpers so the
 // base URL, error handling, and request shape only live in one place.
 
-const API_BASE = "http://127.0.0.1:8000";
+export const API_BASE = "http://127.0.0.1:8000";
 
 async function postJSON(path, body) {
   let response;
