@@ -155,12 +155,56 @@ export default function MaternalCharts({ user }) {
     });
   };
 
+  const handleExportCSV = () => {
+    if (history.length === 0) return;
+    
+    const headers = [
+      "Timestamp",
+      "Systolic BP (mmHg)",
+      "Diastolic BP (mmHg)",
+      "Heart Rate (bpm)",
+      "SpO2 (%)",
+      "Temperature (C)",
+      "HRV (ms)"
+    ];
+
+    const rows = history.map((item) => [
+      new Date(item.timestamp).toISOString(),
+      item.sys_bp,
+      item.dia_bp,
+      item.heart_rate,
+      item.spo2,
+      item.temperature,
+      item.current_hrv
+    ]);
+
+    const csvContent = [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", `heralink_telemetry_${user?.user_id || "mother"}_export.csv`);
+    link.style.visibility = "hidden";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-2xl space-y-4">
-      <div className="flex justify-between items-center flex-wrap gap-2">
-        <h3 className="text-slate-300 text-sm font-semibold uppercase tracking-widest">
-          📊 Maternal Vital Sign Analytics
-        </h3>
+      <div className="flex justify-between items-center flex-wrap gap-4">
+        <div className="flex items-center gap-3">
+          <h3 className="text-slate-300 text-sm font-semibold uppercase tracking-widest">
+            📊 Maternal Vital Sign Analytics
+          </h3>
+          <button
+            onClick={handleExportCSV}
+            className="flex items-center gap-1.5 px-3 py-1 bg-slate-800 hover:bg-slate-700 text-cyan-400 hover:text-cyan-300 border border-slate-700 rounded-lg text-xs font-semibold tracking-wider uppercase font-sans transition-all duration-200"
+            title="Download full history as CSV"
+          >
+            📥 Export CSV
+          </button>
+        </div>
         <div className="flex gap-4 text-[10px] text-slate-500 font-mono">
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-rose-500" /> HBP Spike (≥160/110)
