@@ -12,6 +12,7 @@ export const API_BASE = (import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000
 const TUNNEL_HEADERS = {
   "Content-Type": "application/json",
   "bypass-tunnel-reminder": "true",
+  "X-Tunnel-Skip-AntiPhishing-Page": "true",
 };
 
 async function postJSON(path, body) {
