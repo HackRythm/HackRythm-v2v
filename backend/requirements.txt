@@ -3,3 +3,9 @@ uvicorn[standard]
 pydantic
 groq
 python-dotenv
+pandas
+scikit-learn
+langchain-core
+langchain-community
+chromadb
+sentence-transformers
