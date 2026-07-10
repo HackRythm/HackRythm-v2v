@@ -6,13 +6,19 @@
 
 export const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
 
+// Added so localtunnel passes programmatic requests through without showing
+// its HTML security warning page, which breaks JSON parsing on the frontend.
+const TUNNEL_HEADERS = {
+  "Content-Type": "application/json",
+  "bypass-tunnel-reminder": "true",
+};
 
 async function postJSON(path, body) {
   let response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: TUNNEL_HEADERS,
       body: JSON.stringify(body),
     });
   } catch (networkErr) {
@@ -99,7 +105,7 @@ export function updateCompanionProfile(profileData) {
 
 /** GET health companion profile metadata */
 export function getCompanionProfile(userId) {
-  return fetch(`${API_BASE}/api/companion/profile?user_id=${encodeURIComponent(userId)}`)
+  return fetch(`${API_BASE}/api/companion/profile?user_id=${encodeURIComponent(userId)}`, { headers: TUNNEL_HEADERS })
     .then((res) => {
       if (!res.ok) throw new Error("Failed to fetch companion profile");
       return res.json();
@@ -113,7 +119,7 @@ export function postCycleLog(payload) {
 
 /** GET full menstrual cycle history for a user */
 export function getCycleHistory(userId) {
-  return fetch(`${API_BASE}/api/cycle/history?user_id=${encodeURIComponent(userId)}`)
+  return fetch(`${API_BASE}/api/cycle/history?user_id=${encodeURIComponent(userId)}`, { headers: TUNNEL_HEADERS })
     .then((res) => {
       if (!res.ok) throw new Error("Failed to fetch cycle history");
       return res.json();
