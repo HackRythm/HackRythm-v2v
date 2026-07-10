@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pydantic
+groq
+python-dotenv
+pandas
+numpy
+scikit-learn
+langchain-core
+langchain-community
+chromadb
+sentence-transformers
+httpx
+starlette
