@@ -1,5 +1,6 @@
 // frontend/src/components/MaternalCharts.jsx
 import React from "react";
+import { createPortal } from "react-dom";
 import {
   ResponsiveContainer,
   LineChart,
@@ -215,19 +216,17 @@ export default function MaternalCharts({ user }) {
       {/* ── Global Styles for print media overrides ─────────────────────────── */}
       <style dangerouslySetInnerHTML={{__html: `
         @media print {
-          body * {
-            visibility: hidden !important;
+          /* Hide main app root completely */
+          body > *:not(#heralink-printable-report) {
+            display: none !important;
           }
-          #heralink-printable-report, #heralink-printable-report * {
-            visibility: visible !important;
-          }
+          /* Display printable report at body level */
           #heralink-printable-report {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100% !important;
+            display: block !important;
             background: white !important;
             color: black !important;
+            padding: 2.5rem !important;
+            width: 100% !important;
           }
         }
       `}} />
@@ -334,95 +333,97 @@ export default function MaternalCharts({ user }) {
         </div>
       </div>
 
-      {/* ── PRINT VIEW: Clinical Medical Record Page (Only visible when printing) ─ */}
-      <div id="heralink-printable-report" className="hidden p-10 font-sans bg-white text-black space-y-6">
-        {/* Report Header */}
-        <div className="border-b-4 border-cyan-800 pb-4 flex justify-between items-end">
-          <div>
-            <h1 className="text-3xl font-extrabold text-cyan-900 tracking-tight">Heralink Medical Record</h1>
-            <p className="text-xs uppercase tracking-widest text-slate-500 font-mono mt-1">
-              Maternal Health Registry & Time-Series Report
-            </p>
+      {/* ── PRINT VIEW: Clinical Medical Record (Rendered at body level via Portal) ─ */}
+      {createPortal(
+        <div id="heralink-printable-report" className="hidden font-sans bg-white text-black space-y-6">
+          {/* Report Header */}
+          <div className="border-b-4 border-cyan-800 pb-4 flex justify-between items-end">
+            <div>
+              <h1 className="text-3xl font-extrabold text-cyan-900 tracking-tight">Heralink Medical Record</h1>
+              <p className="text-xs uppercase tracking-widest text-slate-500 font-mono mt-1">
+                Maternal Health Registry & Time-Series Report
+              </p>
+            </div>
+            <div className="text-right text-xs text-slate-500 font-mono">
+              <p>Generated: {new Date().toLocaleString()}</p>
+              <p>Device ID: HL-WATCH-V2</p>
+            </div>
           </div>
-          <div className="text-right text-xs text-slate-500 font-mono">
-            <p>Generated: {new Date().toLocaleString()}</p>
-            <p>Device ID: HL-WATCH-V2</p>
-          </div>
-        </div>
 
-        {/* Patient Info Card Grid */}
-        <div className="grid grid-cols-3 gap-4 border border-slate-300 p-4 rounded-lg bg-slate-50">
-          <div>
-            <p className="text-[10px] text-slate-500 uppercase font-mono">Patient Name</p>
-            <p className="text-sm font-bold text-slate-800">{user?.name || "Patient Profile"}</p>
+          {/* Patient Info Card Grid */}
+          <div className="grid grid-cols-3 gap-4 border border-slate-300 p-4 rounded-lg bg-slate-50">
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase font-mono">Patient Name</p>
+              <p className="text-sm font-bold text-slate-800">{user?.name || "Patient Profile"}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase font-mono">Patient ID</p>
+              <p className="text-sm font-mono text-slate-800">{user?.user_id || "Unregistered"}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase font-mono">Age / Sex</p>
+              <p className="text-sm font-bold text-slate-800">{user?.age || "—"} Years / {user?.sex || "Female"}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase font-mono">Weight / Height</p>
+              <p className="text-sm font-bold text-slate-800">{user?.weight || "—"} kg / {user?.height || "—"} cm</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase font-mono">Gynaecologist Contact</p>
+              <p className="text-sm font-bold text-slate-800">{user?.gyno_contact || "Not Configured"}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-slate-500 uppercase font-mono">Emergency Contact</p>
+              <p className="text-sm font-bold text-slate-800">{user?.alternative_number || "—"}</p>
+            </div>
           </div>
-          <div>
-            <p className="text-[10px] text-slate-500 uppercase font-mono">Patient ID</p>
-            <p className="text-sm font-mono text-slate-800">{user?.user_id || "Unregistered"}</p>
-          </div>
-          <div>
-            <p className="text-[10px] text-slate-500 uppercase font-mono">Age / Sex</p>
-            <p className="text-sm font-bold text-slate-800">{user?.age || "—"} Years / {user?.sex || "Female"}</p>
-          </div>
-          <div>
-            <p className="text-[10px] text-slate-500 uppercase font-mono">Weight / Height</p>
-            <p className="text-sm font-bold text-slate-800">{user?.weight || "—"} kg / {user?.height || "—"} cm</p>
-          </div>
-          <div>
-            <p className="text-[10px] text-slate-500 uppercase font-mono">Gynaecologist Contact</p>
-            <p className="text-sm font-bold text-slate-800">{user?.gyno_contact || "Not Configured"}</p>
-          </div>
-          <div>
-            <p className="text-[10px] text-slate-500 uppercase font-mono">Emergency Contact</p>
-            <p className="text-sm font-bold text-slate-800">{user?.alternative_number || "—"}</p>
-          </div>
-        </div>
 
-        {/* Clinical Statistics Summaries */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1">
-            📋 Telemetry Summary Statistics
-          </h3>
-          <div className="grid grid-cols-4 gap-4 text-center">
-            <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
-              <p className="text-[10px] text-slate-500 uppercase font-mono">Avg Blood Pressure</p>
-              <p className="text-lg font-bold text-slate-800">{avgSys}/{avgDia} <span className="text-xs font-normal">mmHg</span></p>
-            </div>
-            <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
-              <p className="text-[10px] text-slate-500 uppercase font-mono">Max Heart Rate</p>
-              <p className="text-lg font-bold text-orange-600">{maxHr} <span className="text-xs font-normal">bpm</span></p>
-            </div>
-            <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
-              <p className="text-[10px] text-slate-500 uppercase font-mono">Min Oxygen SpO₂</p>
-              <p className="text-lg font-bold text-emerald-600">{minSpo2} <span className="text-xs font-normal">%</span></p>
-            </div>
-            <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
-              <p className="text-[10px] text-slate-500 uppercase font-mono">Data Records</p>
-              <p className="text-lg font-bold text-slate-800">{history.length} <span className="text-xs font-normal">logs</span></p>
+          {/* Clinical Statistics Summaries */}
+          <div className="space-y-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1">
+              📋 Telemetry Summary Statistics
+            </h3>
+            <div className="grid grid-cols-4 gap-4 text-center">
+              <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
+                <p className="text-[10px] text-slate-500 uppercase font-mono">Avg Blood Pressure</p>
+                <p className="text-lg font-bold text-slate-800">{avgSys}/{avgDia} <span className="text-xs font-normal">mmHg</span></p>
+              </div>
+              <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
+                <p className="text-[10px] text-slate-500 uppercase font-mono">Max Heart Rate</p>
+                <p className="text-lg font-bold text-orange-600">{maxHr} <span className="text-xs font-normal">bpm</span></p>
+              </div>
+              <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
+                <p className="text-[10px] text-slate-500 uppercase font-mono">Min Oxygen SpO₂</p>
+                <p className="text-lg font-bold text-emerald-600">{minSpo2} <span className="text-xs font-normal">%</span></p>
+              </div>
+              <div className="border border-slate-200 p-3 rounded-lg bg-slate-50">
+                <p className="text-[10px] text-slate-500 uppercase font-mono">Data Records</p>
+                <p className="text-lg font-bold text-slate-800">{history.length} <span className="text-xs font-normal">logs</span></p>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* The Graphic LineChart printed cleanly for paper */}
-        <div className="space-y-2">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1">
-            📈 Vital Signs Graphic Trace
-          </h3>
-          <div className="h-64 w-full bg-white border border-slate-200 p-2 rounded-lg">
-            <ResponsiveContainer width="100%" height="100%">
+          {/* The Graphic LineChart printed cleanly for paper with a fixed size constraint */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1">
+              📈 Vital Signs Graphic Trace
+            </h3>
+            <div className="bg-white border border-slate-200 p-2 rounded-lg flex justify-center">
               <LineChart
+                width={700}
+                height={260}
                 data={history}
                 margin={{ top: 15, right: 20, left: -10, bottom: 5 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#cbd5e1" />
                 <XAxis
                   dataKey="timestamp"
                   tickFormatter={formatXAxis}
-                  stroke="#475569"
+                  stroke="#334155"
                   tick={{ fontSize: 8, fontFamily: "monospace" }}
                 />
                 <YAxis
-                  stroke="#475569"
+                  stroke="#334155"
                   tick={{ fontSize: 8, fontFamily: "monospace" }}
                   domain={[40, 200]}
                 />
@@ -462,55 +463,56 @@ export default function MaternalCharts({ user }) {
                 />
                 {renderAnomalyMarkers()}
               </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-
-        {/* Diagnostic Status Alerts */}
-        <div className="space-y-3">
-          <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1">
-            ⚠️ Clinical Diagnostic Anomalies
-          </h3>
-          {(hbpSpikes > 0 || hrSpikes > 0 || spo2Spikes > 0) ? (
-            <div className="grid grid-cols-3 gap-4">
-              {hbpSpikes > 0 && (
-                <div className="border border-red-200 bg-red-50 p-3 rounded-lg text-xs">
-                  <p className="font-bold text-red-800">🚨 Severe Hypertension Spike</p>
-                  <p className="text-slate-600 mt-1">Crossed clinical cutoff thresholds (≥160/110) a total of <strong>{hbpSpikes}</strong> times.</p>
-                </div>
-              )}
-              {hrSpikes > 0 && (
-                <div className="border border-amber-200 bg-amber-50 p-3 rounded-lg text-xs">
-                  <p className="font-bold text-amber-800">⚠️ Tachycardia Event</p>
-                  <p className="text-slate-600 mt-1">Heart rate met or exceeded 115 bpm <strong>{hrSpikes}</strong> times.</p>
-                </div>
-              )}
-              {spo2Spikes > 0 && (
-                <div className="border border-red-200 bg-red-50 p-3 rounded-lg text-xs">
-                  <p className="font-bold text-red-800">🚨 Hypoxia Drop Event</p>
-                  <p className="text-slate-600 mt-1">Oxygen levels dropped below critical levels (≤93%) <strong>{spo2Spikes}</strong> times.</p>
-                </div>
-              )}
             </div>
-          ) : (
-            <div className="border border-emerald-200 bg-emerald-50 text-emerald-800 p-4 rounded-lg text-xs font-semibold">
-              ✅ All historical vital telemetry records lie within standard physiological limits. No anomalies detected.
-            </div>
-          )}
-        </div>
+          </div>
 
-        {/* Clinician Signature Footer */}
-        <div className="pt-12 grid grid-cols-2 gap-10 text-xs">
-          <div>
-            <p className="text-slate-500 uppercase font-mono">Patient / Guardian Signature</p>
-            <div className="border-b border-slate-400 h-10 w-2/3" />
+          {/* Diagnostic Status Alerts */}
+          <div className="space-y-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-cyan-900 border-b border-slate-200 pb-1">
+              ⚠️ Clinical Diagnostic Alerts
+            </h3>
+            {(hbpSpikes > 0 || hrSpikes > 0 || spo2Spikes > 0) ? (
+              <div className="grid grid-cols-3 gap-4">
+                {hbpSpikes > 0 && (
+                  <div className="border border-red-200 bg-red-50 p-3 rounded-lg text-xs">
+                    <p className="font-bold text-red-800">🚨 Severe Hypertension Spike</p>
+                    <p className="text-slate-600 mt-1">Crossed clinical cutoff thresholds (≥160/110) a total of <strong>{hbpSpikes}</strong> times.</p>
+                  </div>
+                )}
+                {hrSpikes > 0 && (
+                  <div className="border border-amber-200 bg-amber-50 p-3 rounded-lg text-xs">
+                    <p className="font-bold text-amber-800">⚠️ Tachycardia Event</p>
+                    <p className="text-slate-600 mt-1">Heart rate met or exceeded 115 bpm <strong>{hrSpikes}</strong> times.</p>
+                  </div>
+                )}
+                {spo2Spikes > 0 && (
+                  <div className="border border-red-200 bg-red-50 p-3 rounded-lg text-xs">
+                    <p className="font-bold text-red-800">🚨 Hypoxia Drop Event</p>
+                    <p className="text-slate-600 mt-1">Oxygen levels dropped below critical levels (≤93%) <strong>{spo2Spikes}</strong> times.</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="border border-emerald-200 bg-emerald-50 text-emerald-800 p-4 rounded-lg text-xs font-semibold">
+                ✅ All historical vital telemetry records lie within standard physiological limits. No anomalies detected.
+              </div>
+            )}
           </div>
-          <div className="text-right">
-            <p className="text-slate-500 uppercase font-mono">Attending Obstetrician Verification</p>
-            <div className="border-b border-slate-400 h-10 w-2/3 ml-auto" />
+
+          {/* Clinician Signature Footer */}
+          <div className="pt-12 grid grid-cols-2 gap-10 text-xs">
+            <div>
+              <p className="text-slate-500 uppercase font-mono">Patient / Guardian Signature</p>
+              <div className="border-b border-slate-400 h-10 w-2/3" />
+            </div>
+            <div className="text-right">
+              <p className="text-slate-500 uppercase font-mono">Attending Obstetrician Verification</p>
+              <div className="border-b border-slate-400 h-10 w-2/3 ml-auto" />
+            </div>
           </div>
-        </div>
-      </div>
+        </div>,
+        document.body
+      )}
     </>
   );
 }
