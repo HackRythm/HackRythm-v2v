@@ -73,7 +73,7 @@ export default function HybridChat({ user }) {
       setError(err.message || "Failed to query the Hybrid AI Engine.");
       setMessages((prev) => [
         ...prev,
-        { sender: "system", text: "⚠️ Error communicating with HeraLink Core." },
+        { sender: "system", text: `⚠️ Error communicating with HeraLink Core: ${err.message}` },
       ]);
     } finally {
       setIsLoading(false);
