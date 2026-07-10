@@ -100,6 +100,7 @@ def health_check():
 
 # ── 1. Vital Signs Analysis ───────────────────────────────────────────────────
 @app.post("/analyze-vitals")
+@app.post("/api/telemetry")
 async def analyze_vitals(payload: TelemetryPayload):
     """
     Evaluate maternal vitals against clinical thresholds (analytics engine),
@@ -125,15 +126,19 @@ async def analyze_vitals(payload: TelemetryPayload):
     # Persist telemetry log
     _log_telemetry(vitals_dict, triage_result)
 
+    # Return structure compatible with both frontend versions
     return {
         **triage_result,
         "llm_narrative": narrative,
+        "risk_status": triage_result.get("risk_status"),
+        "anomalies_detected": triage_result.get("anomalies_detected", []),
         "timestamp": payload.timestamp or datetime.datetime.utcnow().isoformat(),
     }
 
 
 # ── 2. Fetal Kick Counter ─────────────────────────────────────────────────────
 @app.post("/fetal-check")
+@app.post("/api/fetal")
 async def fetal_check(payload: FetalPayload):
     """
     Evaluate fetal kick count against historical baseline.
@@ -148,6 +153,7 @@ async def fetal_check(payload: FetalPayload):
 
 # ── 3. MilkMap Drug Safety ────────────────────────────────────────────────────
 @app.post("/milkmap-query")
+@app.post("/api/milkmap")
 async def milkmap_query(payload: MilkMapPayload):
     """
     Query Groq LLaMA 3 for a structured lactation drug safety summary.
@@ -178,6 +184,37 @@ async def endolens_interpret(payload: EndoLensPayload):
         return {"narrative": narrative}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── 5. System Logs Feed ───────────────────────────────────────────────────────
+@app.get("/api/logs")
+def get_telemetry_logs() -> list[dict[str, Any]]:
+    """
+    Retrieves time-stamped history logs of maternal vital signs telemetry.
+    """
+    if not os.path.exists(TELEMETRY_LOG_PATH):
+        return []
+    try:
+        with open(TELEMETRY_LOG_PATH, "r", encoding="utf-8") as f:
+            content = f.read().strip()
+            if not content:
+                return []
+            logs = json.loads(content)
+            # Map newer logs schema structure to old dashboard structure if needed
+            mapped_logs = []
+            for item in logs:
+                timestamp = item.get("timestamp")
+                vitals = item.get("vitals")
+                result = item.get("result")
+                mapped_logs.append({
+                    "timestamp": timestamp,
+                    "vitals": vitals,
+                    "analysis": result
+                })
+            return mapped_logs
+    except Exception as e:
+        print(f"[ERROR] Failed to parse telemetry logs: {e}")
+        return []
 
 
 # =============================================================================

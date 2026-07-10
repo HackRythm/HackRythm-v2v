@@ -82,8 +82,11 @@ def query_milkmap(drug_name: str) -> dict[str, Any]:
     """
     Return a structured lactation safety summary for the given drug.
     """
+    import time
+    start_time = time.time()
     user_msg = f"Provide a lactation safety summary for: {drug_name}"
     response_text = _chat(_MILKMAP_SYSTEM, user_msg, temperature=0.3)
+    latency_ms = int((time.time() - start_time) * 1000)
 
     # Detect overall safety signal from the response text for the frontend badge
     lower = response_text.lower()
@@ -99,12 +102,29 @@ def query_milkmap(drug_name: str) -> dict[str, Any]:
     return {
         "drug": drug_name,
         "grounded_prompt_payload": response_text,
+        "simulated_llm_response": response_text,
         "safety_signal": safety_signal,
+        "cache_status": "MISS",
+        "execution_latency_ms": latency_ms,
         "source_citations": [
-            "WHO Model Formulary for Mothers",
-            "LactMed Database — National Library of Medicine",
-            "AAP Policy on Transfer of Drugs into Human Milk",
-            f"Groq LLaMA 3 inference — {LLM_MODEL}",
+            {
+                "display_name": "WHO Model Formulary for Mothers",
+                "category": "Lactation Safety Guideline",
+                "lactation_rating": "Reference Source",
+                "alternative_recommendations": "Consult standard dosing protocols"
+            },
+            {
+                "display_name": "LactMed Database — NLM",
+                "category": "Clinical Drug Index",
+                "lactation_rating": "Peer-Reviewed DB",
+                "alternative_recommendations": "Verify maternal serum levels if required"
+            },
+            {
+                "display_name": f"Groq LLaMA 3 — {LLM_MODEL}",
+                "category": "Clinical LLM Analysis",
+                "lactation_rating": "Grounded Response",
+                "alternative_recommendations": "Confirm with primary references"
+            }
         ],
     }
 
