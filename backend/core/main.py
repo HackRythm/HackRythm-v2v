@@ -1,8 +1,8 @@
 """
 main.py
 =======
-FastAPI REST API server establishing endpoint loops for vital sign analysis,
-fetal activity calculations, and clinical knowledge context retrieval.
+FastAPI REST API — HeraLink Core Platform.
+Now powered by Groq LLaMA 3 for all clinical intelligence tasks.
 """
 
 from __future__ import annotations
@@ -10,26 +10,32 @@ from __future__ import annotations
 import os
 import sys
 import json
-import time
+import datetime
 from typing import Any
 
-# Ensure project root is in the path to avoid absolute import errors
+# Load .env file if python-dotenv is available
+try:
+    from dotenv import load_dotenv
+    load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "..", ".env"))
+except ImportError:
+    pass  # python-dotenv optional; set GROQ_API_KEY in shell env instead
+
+# Ensure project root is in sys.path
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _PROJECT_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, os.pardir, os.pardir))
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from fastapi.concurrency import run_in_threadpool
-from backend.core.rag_engine import MaternalRAGEngine
 from backend.core.analytics_engine import MaternalAnalyticsEngine, TELEMETRY_LOG_PATH
+from backend.core.llm_engine import query_milkmap, explain_vitals, interpret_endolens
 
 
 # =============================================================================
-# PYDANTIC ROUTE SCHEMAS
+# PYDANTIC SCHEMAS
 # =============================================================================
 
 class TelemetryPayload(BaseModel):
@@ -50,99 +56,148 @@ class FetalPayload(BaseModel):
     history_log: list[int]
 
 
-class RAGPayload(BaseModel):
+class MilkMapPayload(BaseModel):
     query: str
 
 
+class EndoLensPayload(BaseModel):
+    score: int
+    max_score: int
+    percentage: int
+    risk_band: str
+    cyclical_bowel_hits: int
+
+
 # =============================================================================
-# API ENGINE STARTUP & CONFIGURATION
+# APP INIT
 # =============================================================================
 
 app = FastAPI(
-    title="HeraLink Core API Platform",
-    description="FastAPI Backend for Maternal Health Ingestion & Evaluation",
-    version="2.0.0"
+    title="HeraLink Core API",
+    description="Maternal health intelligence powered by Groq LLaMA 3",
+    version="3.0.0",
 )
 
-# Apply CORS middleware to prevent client-side origin blockages
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Instantiate engines globally
-rag_engine = MaternalRAGEngine()
-analytics_engine = MaternalAnalyticsEngine()
+_analytics = MaternalAnalyticsEngine()
 
 
 # =============================================================================
-# API ENDPOINT ROUTING
+# ROUTES
 # =============================================================================
 
 @app.get("/health")
-def health_check() -> dict[str, str]:
-    """Basic service health check verification."""
-    return {"status": "healthy", "service": "HeraLink Backend"}
+def health_check():
+    return {"status": "ok", "model": "groq/llama-3.3-70b-versatile"}
 
 
-@app.post("/api/telemetry")
-async def evaluate_maternal_telemetry(payload: TelemetryPayload) -> dict[str, Any]:
+# ── 1. Vital Signs Analysis ───────────────────────────────────────────────────
+@app.post("/analyze-vitals")
+async def analyze_vitals(payload: TelemetryPayload):
     """
-    Accepts maternal vital signs telemetry, evaluates them against established
-    guideline thresholds, and returns anomaly flags and risk status ratings.
+    Evaluate maternal vitals against clinical thresholds (analytics engine),
+    then generate a human-readable LLM narrative explaining the risk status.
     """
     vitals_dict = payload.model_dump()
-    analysis = await run_in_threadpool(analytics_engine.evaluate_vitals, vitals_dict)
-    return analysis
+
+    # Rule-based risk triage (fast, deterministic)
+    triage_result = _analytics.evaluate_vitals(vitals_dict)
+
+    # LLM narrative — only call for non-LOW risk to save API quota
+    narrative = None
+    if triage_result["risk_status"] in ("MODERATE", "CRITICAL", "ELEVATED"):
+        try:
+            narrative = explain_vitals(
+                vitals=vitals_dict,
+                risk_status=triage_result["risk_status"],
+                anomalies=triage_result.get("anomalies_detected", []),
+            )
+        except Exception as e:
+            narrative = f"[LLM explanation unavailable: {e}]"
+
+    # Persist telemetry log
+    _log_telemetry(vitals_dict, triage_result)
+
+    return {
+        **triage_result,
+        "llm_narrative": narrative,
+        "timestamp": payload.timestamp or datetime.datetime.utcnow().isoformat(),
+    }
 
 
-@app.post("/api/fetal")
-async def evaluate_maternal_fetal(payload: FetalPayload) -> dict[str, Any]:
+# ── 2. Fetal Kick Counter ─────────────────────────────────────────────────────
+@app.post("/fetal-check")
+async def fetal_check(payload: FetalPayload):
     """
-    Evaluates current kick count cycles against rolling baselines, computing
-    variance values and warning flags.
+    Evaluate fetal kick count against historical baseline.
+    Pure rule-based logic — no LLM needed here.
     """
-    current_count = payload.current_count
-    history_log = payload.history_log
-    analysis = analytics_engine.evaluate_fetal_activity(current_count, history_log)
-    return analysis
+    result = _analytics.evaluate_fetal_activity(
+        current_count=payload.current_count,
+        history_log=payload.history_log,
+    )
+    return result
 
 
-@app.post("/api/milkmap")
-async def retrieve_milkmap_rag(payload: RAGPayload) -> dict[str, Any]:
+# ── 3. MilkMap Drug Safety ────────────────────────────────────────────────────
+@app.post("/milkmap-query")
+async def milkmap_query(payload: MilkMapPayload):
     """
-    Pipes query text queries directly into the RAG engine to retrieve clinical
-    reference documentation context and returns a grounded instructions payload.
+    Query Groq LLaMA 3 for a structured lactation drug safety summary.
     """
-    user_query = payload.query
-    grounded_data = rag_engine.generate_clinical_response(user_query)
-    return grounded_data
-
-
-@app.get("/api/logs")
-def get_telemetry_logs() -> list[dict[str, Any]]:
-    """
-    Retrieves time-stamped history logs of maternal vital signs telemetry.
-    Includes safeguards to prevent parsing crashes if the log file is blank,
-    corrupted, or uninitialized.
-    """
-    log_file_path = TELEMETRY_LOG_PATH
-
-    if not os.path.exists(log_file_path):
-        return []
-
+    if not payload.query.strip():
+        raise HTTPException(status_code=400, detail="Query cannot be empty.")
     try:
-        with open(log_file_path, "r", encoding="utf-8") as f:
-            content = f.read().strip()
-            if not content:
-                return []
-            logs = json.loads(content)
-            if isinstance(logs, list):
-                return logs
-            return []
+        result = query_milkmap(payload.query.strip())
+        return result
     except Exception as e:
-        print(f"[ERROR] Failed to parse telemetry logs at {log_file_path}: {e}")
-        return []
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── 4. EndoLens Interpretation (NEW) ─────────────────────────────────────────
+@app.post("/endolens-interpret")
+async def endolens_interpret(payload: EndoLensPayload):
+    """
+    Generate a compassionate LLM narrative for an EndoLens triage result.
+    """
+    try:
+        narrative = interpret_endolens(
+            score=payload.score,
+            max_score=payload.max_score,
+            percentage=payload.percentage,
+            risk_band=payload.risk_band,
+            cyclical_bowel_hits=payload.cyclical_bowel_hits,
+        )
+        return {"narrative": narrative}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# =============================================================================
+# INTERNAL HELPERS
+# =============================================================================
+
+def _log_telemetry(vitals: dict, result: dict) -> None:
+    """Append telemetry reading to local JSON log."""
+    try:
+        os.makedirs(os.path.dirname(TELEMETRY_LOG_PATH), exist_ok=True)
+        log: list = []
+        if os.path.exists(TELEMETRY_LOG_PATH):
+            with open(TELEMETRY_LOG_PATH, "r") as f:
+                log = json.load(f)
+        log.append({
+            "timestamp": datetime.datetime.utcnow().isoformat(),
+            "vitals": vitals,
+            "result": result,
+        })
+        with open(TELEMETRY_LOG_PATH, "w") as f:
+            json.dump(log[-500:], f, indent=2)  # keep last 500 readings
+    except Exception:
+        pass  # logging failure should never crash the API

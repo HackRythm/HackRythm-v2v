@@ -1,5 +1,6 @@
 // frontend/src/components/EndoLens.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
+import { postEndoLensInterpret } from "../utils/api";
 
 const QUESTION_GROUPS = [
   {
@@ -40,7 +41,6 @@ const MAX_SCORE = QUESTION_GROUPS.flatMap((g) => g.items).reduce(
   0
 );
 
-// ── Result band config ─────────────────────────────────────────────────────────
 function getBand(percentage) {
   if (percentage >= 60)
     return {
@@ -48,50 +48,65 @@ function getBand(percentage) {
       sublabel: "Your symptom profile aligns significantly with endometriosis indicators.",
       advice: "We strongly recommend consulting a gynaecologist. Early diagnosis can prevent disease progression.",
       color: "red",
-      bg: "bg-red-950/80",
+      bg: "bg-red-950",
       border: "border-red-600",
       text: "text-red-300",
       badge: "bg-red-800 text-red-200",
       icon: "🔴",
-      barColor: "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]",
+      barColor: "bg-red-500",
     };
   if (percentage >= 35)
     return {
       label: "Moderate Concern",
       sublabel: "Several symptoms match patterns commonly associated with endometriosis.",
-      advice: "Consider discussing these symptoms with your GP or gynaecologist, especially if they are worsening.",
+      advice: "Consider discussing these symptoms with your GP or gynaecologist.",
       color: "amber",
-      bg: "bg-amber-950/80",
+      bg: "bg-amber-950",
       border: "border-amber-600",
       text: "text-amber-300",
       badge: "bg-amber-800 text-amber-200",
       icon: "🟡",
-      barColor: "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]",
+      barColor: "bg-amber-500",
     };
   return {
     label: "Lower Concern",
     sublabel: "Your current symptom profile shows fewer indicators for endometriosis.",
-    advice: "Continue monitoring. If symptoms change or worsen, re-assess and seek medical advice.",
+    advice: "Continue monitoring. If symptoms worsen, re-assess and seek medical advice.",
     color: "emerald",
-    bg: "bg-emerald-950/80",
+    bg: "bg-emerald-950",
     border: "border-emerald-700",
     text: "text-emerald-300",
     badge: "bg-emerald-800 text-emerald-200",
     icon: "🟢",
-    barColor: "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]",
+    barColor: "bg-emerald-500",
   };
+}
+
+// ── LLM Narrative skeleton ────────────────────────────────────────────────────
+function NarrativeSkeleton() {
+  return (
+    <div className="space-y-3 animate-pulse">
+      <div className="h-3 bg-slate-700 rounded w-full" />
+      <div className="h-3 bg-slate-700 rounded w-5/6" />
+      <div className="h-3 bg-slate-700 rounded w-4/6" />
+      <div className="h-3 bg-slate-600 rounded w-full mt-2" />
+      <div className="h-3 bg-slate-600 rounded w-3/4" />
+    </div>
+  );
 }
 
 export default function EndoLens() {
   const [checked, setChecked] = useState({});
   const [result, setResult] = useState(null);
-  const [animatedWidth, setAnimatedWidth] = useState(0);
+  const [narrative, setNarrative] = useState(null);
+  const [isFetchingNarrative, setIsFetchingNarrative] = useState(false);
+  const [narrativeError, setNarrativeError] = useState(null);
 
   function toggleItem(id) {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   }
 
-  function runEvaluation() {
+  async function runEvaluation() {
     let score = 0;
     let cyclicalBowelHits = 0;
 
@@ -106,48 +121,61 @@ export default function EndoLens() {
 
     const percentage = Math.round((score / MAX_SCORE) * 100);
     const band = getBand(percentage);
-    const checkedCount = Object.values(checked).filter(Boolean).length;
 
-    setResult({ score, percentage, band, cyclicalBowelHits, checkedCount });
+    setResult({ score, percentage, band, cyclicalBowelHits });
+    setNarrative(null);
+    setNarrativeError(null);
+
+    // ── Fetch LLM narrative from Groq ──────────────────────────────────────
+    setIsFetchingNarrative(true);
+    try {
+      const resp = await postEndoLensInterpret({
+        score,
+        maxScore: MAX_SCORE,
+        percentage,
+        riskBand: band.label,
+        cyclicalBowelHits,
+      });
+      setNarrative(resp.narrative);
+    } catch (err) {
+      setNarrativeError(
+        err.message.includes("Could not reach backend")
+          ? "Backend offline — start FastAPI to get AI interpretation."
+          : `AI interpretation unavailable: ${err.message}`
+      );
+    } finally {
+      setIsFetchingNarrative(false);
+    }
   }
 
   function handleReset() {
     setChecked({});
     setResult(null);
+    setNarrative(null);
+    setNarrativeError(null);
   }
-
-  // Effect to trace smooth width transitions on the progress fill scale
-  useEffect(() => {
-    if (result) {
-      const timer = setTimeout(() => setAnimatedWidth(result.percentage), 150);
-      return () => clearTimeout(timer);
-    } else {
-      setAnimatedWidth(0);
-    }
-  }, [result]);
 
   const totalChecked = Object.values(checked).filter(Boolean).length;
 
   return (
     <div className="max-w-3xl space-y-6">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-2xl">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h2 className="text-slate-100 font-semibold text-lg mb-1">
           🧬 EndoLens — Endometriosis Symptom Triage
         </h2>
         <p className="text-slate-500 text-sm">
-          Select all symptoms you experience. This weighted screening tool
-          generates a clinical concern score to guide your next steps. It is
-          not a diagnosis.
+          Select all symptoms you experience. This weighted screening tool generates a
+          clinical concern score and an AI-powered interpretation from LLaMA 3.
         </p>
       </div>
 
-      {/* ── Question Groups ──────────────────────────────────────────────────── */}
+      {/* ── Question Groups ─────────────────────────────────────────────────── */}
       {!result &&
         QUESTION_GROUPS.map((group) => (
           <div
             key={group.id}
-            className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl"
+            className="bg-slate-900 border border-slate-800 rounded-xl p-5"
           >
             <h3 className="text-slate-200 font-semibold text-sm mb-4 flex items-center gap-2">
               <span>{group.icon}</span>
@@ -159,7 +187,7 @@ export default function EndoLens() {
                   key={item.id}
                   className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all duration-150 ${
                     checked[item.id]
-                      ? "bg-cyan-950/60 border-cyan-700 shadow-md shadow-cyan-950/30"
+                      ? "bg-cyan-950 border-cyan-700"
                       : "bg-slate-800 border-slate-700 hover:border-slate-600"
                   }`}
                 >
@@ -181,40 +209,28 @@ export default function EndoLens() {
           </div>
         ))}
 
-      {/* ── Evaluate Button ──────────────────────────────────────────────────── */}
+      {/* ── Evaluate Button ─────────────────────────────────────────────────── */}
       {!result && (
-        <div className="flex items-center gap-4">
-          <button
-            onClick={runEvaluation}
-            disabled={totalChecked === 0}
-            className="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-cyan-500 shadow-lg shadow-cyan-600/20"
-          >
-            Evaluate Symptoms ({totalChecked} selected)
-          </button>
-        </div>
+        <button
+          onClick={runEvaluation}
+          disabled={totalChecked === 0}
+          className="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+        >
+          Evaluate Symptoms ({totalChecked} selected)
+        </button>
       )}
 
-      {/* ── Result Card ──────────────────────────────────────────────────────── */}
+      {/* ── Result Card ─────────────────────────────────────────────────────── */}
       {result && (
         <div
-          className={`rounded-xl border p-6 space-y-5 shadow-2xl transition-all duration-300 ${
-            result.band.bg
-          } ${
-            result.band.color === "red"
-              ? "border-rose-600 shadow-[0_0_15px_rgba(244,63,94,0.3)]"
-              : result.band.color === "amber"
-              ? "border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.3)]"
-              : "border-emerald-600 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
-          }`}
+          className={`rounded-xl border p-6 space-y-5 ${result.band.bg} ${result.band.border}`}
         >
-          {/* Badge + Score */}
+          {/* Score + Badge */}
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-3">
               <span className="text-3xl">{result.band.icon}</span>
               <div>
-                <span
-                  className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${result.band.badge} mb-1`}
-                >
+                <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${result.band.badge} mb-1`}>
                   {result.band.label}
                 </span>
                 <p className={`text-sm font-medium ${result.band.text}`}>
@@ -232,44 +248,72 @@ export default function EndoLens() {
             </div>
           </div>
 
-          {/* Smooth animated progress scale bar widget */}
-          <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+          {/* Progress Bar */}
+          <div className="w-full bg-slate-800 rounded-full h-2.5">
             <div
-              className={`h-2.5 rounded-full transition-all duration-700 ease-out ${result.band.barColor}`}
-              style={{ width: `${animatedWidth}%` }}
+              className={`h-2.5 rounded-full transition-all duration-700 ${result.band.barColor}`}
+              style={{ width: `${result.percentage}%` }}
             />
           </div>
 
-          {/* Clinical Note */}
-          <div className="bg-slate-900/60 rounded-lg p-4 border border-slate-800">
-            <p className="text-xs text-slate-400 uppercase tracking-widest mb-1 font-semibold">
-              Clinical Guidance
-            </p>
-            <p className="text-slate-300 text-sm leading-relaxed">
-              {result.band.advice}
-            </p>
-          </div>
-
-          {/* Deep Infiltrating Endometriosis High-Alert Interceptor (Bowel symptoms >= 2) */}
+          {/* Deep Infiltrating Flag */}
           {result.cyclicalBowelHits >= 2 && (
-            <div className="flex items-center gap-3 bg-red-950 border-2 border-red-600 rounded-xl p-4 text-red-200 text-sm font-semibold shadow-lg shadow-red-950/50 animate-pulse">
-              <span className="text-xl">⚠️</span>
+            <div className="flex gap-2 bg-purple-950 border border-purple-700 rounded-lg p-3 text-purple-300 text-xs">
+              <span>🔬</span>
               <span>
-                High-Probability Indicator Flagged for Deep Infiltrating Endometriosis (DIE).
+                <strong>Deep infiltrating pattern flagged:</strong> Multiple cyclic
+                bowel/bladder symptoms detected — clinically associated with deep
+                infiltrating endometriosis (DIE). Specialist evaluation recommended.
               </span>
             </div>
           )}
 
-          {/* Disclaimer + Reset Control */}
-          <div className="flex items-center justify-between pt-4 border-t border-slate-850 flex-wrap gap-4">
+          {/* ── AI Clinical Narrative ──────────────────────────────────────── */}
+          <div className="bg-slate-900/70 border border-slate-700 rounded-xl p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <span className="text-base">🤖</span>
+              <p className="text-xs text-slate-400 uppercase tracking-widest font-semibold">
+                AI Clinical Interpretation — LLaMA 3 via Groq
+              </p>
+            </div>
+
+            {isFetchingNarrative && <NarrativeSkeleton />}
+
+            {!isFetchingNarrative && narrative && (
+              <div className="space-y-2">
+                {narrative.split(/\n+/).filter(Boolean).map((para, i) => (
+                  <p key={i} className="text-slate-300 text-sm leading-relaxed">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            {!isFetchingNarrative && narrativeError && (
+              <p className="text-amber-400 text-sm">⚠ {narrativeError}</p>
+            )}
+          </div>
+
+          {/* Static guidance fallback */}
+          <div className="bg-slate-900/40 rounded-lg p-4 border border-slate-700">
+            <p className="text-xs text-slate-500 uppercase tracking-widest mb-1">
+              Screening Guidance
+            </p>
+            <p className="text-slate-400 text-sm leading-relaxed">
+              {result.band.advice}
+            </p>
+          </div>
+
+          {/* Footer */}
+          <div className="flex items-center justify-between pt-2 border-t border-slate-700 flex-wrap gap-3">
             <p className="text-xs text-slate-600">
-              ⚕ This is a screening tool only, not a medical diagnosis.
+              ⚕ Screening tool only — not a medical diagnosis.
             </p>
             <button
               onClick={handleReset}
-              className="px-5 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors border border-slate-700"
+              className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
             >
-              Re-evaluate Screening Metrics
+              ↩ Re-evaluate
             </button>
           </div>
         </div>
