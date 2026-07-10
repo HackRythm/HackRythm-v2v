@@ -126,6 +126,17 @@ export default function EndoLens() {
     setNarrative(null);
     setNarrativeError(null);
 
+    // Persist EndoLens state to localStorage for UnifiedAnalyticsPanel
+    try {
+      const checkedCount = Object.values(checked).filter(Boolean).length;
+      const deepPelvicFlag = !!checked["p1"];
+      localStorage.setItem("heralink_endolens_state", JSON.stringify({
+        checkedCount,
+        cyclicalBowelHits,
+        deepPelvicFlag,
+      }));
+    } catch { /* quota exceeded guard */ }
+
     // ── Fetch LLM narrative from Groq ──────────────────────────────────────
     setIsFetchingNarrative(true);
     try {

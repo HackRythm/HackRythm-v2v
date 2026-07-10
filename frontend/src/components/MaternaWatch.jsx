@@ -83,6 +83,11 @@ export default function MaternaWatch({ user }) {
       setLatestVitals(reading);
       setVitalsHistory((prev) => [...prev, reading].slice(-30));
 
+      // Persist latest vitals to localStorage for UnifiedAnalyticsPanel
+      try {
+        localStorage.setItem("heralink_latest_vitals", JSON.stringify(reading));
+      } catch { /* quota exceeded guard */ }
+
       const riskStatus = payload.risk_status;
       if (riskStatus === "CRITICAL" || riskStatus === "MODERATE") {
         setAlert({

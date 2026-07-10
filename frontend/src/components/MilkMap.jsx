@@ -150,6 +150,15 @@ export default function MilkMap() {
       setSourceCitations(payload.source_citations ?? null);
       setCacheStatus(payload.cache_status ?? null);
       setLatencyMs(payload.execution_latency_ms ?? null);
+
+      // Persist to localStorage for UnifiedAnalyticsPanel Groq telemetry row
+      try {
+        localStorage.setItem("heralink_milkmap_state", JSON.stringify({
+          lastQuery: q,
+          latencyMs: payload.execution_latency_ms ?? null,
+          response: payload.simulated_llm_response ?? "",
+        }));
+      } catch { /* quota exceeded guard */ }
     } catch (err) {
       setError(err.message);
     } finally {
