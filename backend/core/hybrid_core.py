@@ -50,6 +50,23 @@ class VitalsSummary(TypedDict):
 # ENGINE 1: GOOGLE FIT INGESTION & WEARABLE ML
 # =============================================================================
 
+def _safe_int(val: Any, default: int = 0) -> int:
+    if val is None:
+        return default
+    try:
+        return int(val)
+    except (ValueError, TypeError):
+        return default
+
+def _safe_float(val: Any, default: float = 0.0) -> float:
+    if val is None:
+        return default
+    try:
+        return float(val)
+    except (ValueError, TypeError):
+        return default
+
+
 class GoogleFitParser:
     """Parses standard Health Connect / Google Fit time-series payload data."""
     
@@ -436,19 +453,19 @@ class HeraLinkHybridCore:
             dia_bp_key = "diastolic_bp" if "diastolic_bp" in entry else ("dia_bp" if "dia_bp" in entry else None)
             
             if sys_bp_key and dia_bp_key:
-                sys_val = float(entry[sys_bp_key])
-                dia_val = float(entry[dia_bp_key])
-                map_val = float(entry.get("map", dia_val + (sys_val - dia_val) / 3.0))
+                sys_val = _safe_float(entry.get(sys_bp_key), 120.0)
+                dia_val = _safe_float(entry.get(dia_bp_key), 80.0)
+                map_val = _safe_float(entry.get("map"), dia_val + (sys_val - dia_val) / 3.0)
                 
                 history_summaries.append({
-                    "heart_rate": float(entry.get("heart_rate", 70.0)),
+                    "heart_rate": _safe_float(entry.get("heart_rate"), 70.0),
                     "systolic_bp": sys_val,
                     "diastolic_bp": dia_val,
                     "map": round(map_val, 1),
-                    "sleep_duration_mins": float(entry.get("sleep_duration_mins", entry.get("sleep_duration", 480.0))),
-                    "sleep_efficiency": float(entry.get("sleep_efficiency", 100.0)),
-                    "sleep_fragmentation": float(entry.get("sleep_fragmentation", 0.0)),
-                    "steps": int(entry.get("steps", 8000)),
+                    "sleep_duration_mins": _safe_float(entry.get("sleep_duration_mins", entry.get("sleep_duration")), 480.0),
+                    "sleep_efficiency": _safe_float(entry.get("sleep_efficiency"), 100.0),
+                    "sleep_fragmentation": _safe_float(entry.get("sleep_fragmentation"), 0.0),
+                    "steps": _safe_int(entry.get("steps"), 8000),
                     "timestamp": entry.get("timestamp", f"Day-{len(history)-idx}")
                 })
             else:
