@@ -7,7 +7,15 @@ clinical alert status flags and risk escalation indexes.
 
 from __future__ import annotations
 
+import os
+import json
+import datetime
 from typing import Any
+
+# Dynamic path resolution to telemetry log file (Issue 4)
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_BACKEND_DIR = os.path.abspath(os.path.join(_SCRIPT_DIR, os.pardir))
+TELEMETRY_LOG_PATH = os.path.join(_BACKEND_DIR, "data", "telemetry_log.json")
 
 
 class MaternalAnalyticsEngine:
@@ -91,6 +99,51 @@ class MaternalAnalyticsEngine:
         # e. Return Contract
         # ------------------------------------------------------------------
         requires_escalation = current_status in ("MODERATE", "CRITICAL")
+
+        # ------------------------------------------------------------------
+        # f. File Logging & Pruning (Upgrade B)
+        # ------------------------------------------------------------------
+        log_file_path = TELEMETRY_LOG_PATH
+
+        # Ensure dynamic directories exist
+        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
+
+        # Read existing logs with safeguard
+        logs = []
+        if os.path.exists(log_file_path):
+            try:
+                with open(log_file_path, "r", encoding="utf-8") as f:
+                    content = f.read().strip()
+                    if content:
+                        logs = json.loads(content)
+                        if not isinstance(logs, list):
+                            logs = []
+            except Exception:
+                logs = []
+
+        # Build and append the new time-stamped history log record
+        timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        log_entry = {
+            "timestamp": timestamp,
+            "vitals": vitals,
+            "analysis": {
+                "risk_status": current_status,
+                "anomalies_detected": anomalies_detected,
+                "requires_escalation": requires_escalation
+            }
+        }
+        logs.append(log_entry)
+
+        # Restrict telemetry_log.json to trailing 50 historical entries
+        if len(logs) > 50:
+            logs = logs[-50:]
+
+        # Save back to file
+        try:
+            with open(log_file_path, "w", encoding="utf-8") as f:
+                json.dump(logs, f, indent=2)
+        except Exception as e:
+            print(f"[ERROR] Failed to save telemetry log to {log_file_path}: {e}")
 
         return {
             "risk_status": current_status,

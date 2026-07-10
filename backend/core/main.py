@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import os
 import sys
+import json
+import time
 from typing import Any
 
 # Ensure project root is in the path to avoid absolute import errors
@@ -21,8 +23,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from fastapi.concurrency import run_in_threadpool
 from backend.core.rag_engine import MaternalRAGEngine
-from backend.core.analytics_engine import MaternalAnalyticsEngine
+from backend.core.analytics_engine import MaternalAnalyticsEngine, TELEMETRY_LOG_PATH
 
 
 # =============================================================================
@@ -91,7 +94,7 @@ async def evaluate_maternal_telemetry(payload: TelemetryPayload) -> dict[str, An
     guideline thresholds, and returns anomaly flags and risk status ratings.
     """
     vitals_dict = payload.model_dump()
-    analysis = analytics_engine.evaluate_vitals(vitals_dict)
+    analysis = await run_in_threadpool(analytics_engine.evaluate_vitals, vitals_dict)
     return analysis
 
 
@@ -116,3 +119,29 @@ async def retrieve_milkmap_rag(payload: RAGPayload) -> dict[str, Any]:
     user_query = payload.query
     grounded_data = rag_engine.generate_clinical_response(user_query)
     return grounded_data
+
+
+@app.get("/api/logs")
+def get_telemetry_logs() -> list[dict[str, Any]]:
+    """
+    Retrieves time-stamped history logs of maternal vital signs telemetry.
+    Includes safeguards to prevent parsing crashes if the log file is blank,
+    corrupted, or uninitialized.
+    """
+    log_file_path = TELEMETRY_LOG_PATH
+
+    if not os.path.exists(log_file_path):
+        return []
+
+    try:
+        with open(log_file_path, "r", encoding="utf-8") as f:
+            content = f.read().strip()
+            if not content:
+                return []
+            logs = json.loads(content)
+            if isinstance(logs, list):
+                return logs
+            return []
+    except Exception as e:
+        print(f"[ERROR] Failed to parse telemetry logs at {log_file_path}: {e}")
+        return []

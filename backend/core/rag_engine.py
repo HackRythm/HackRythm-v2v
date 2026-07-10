@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+import time
 from typing import Any
 
 # Try-except safety block for required vector space dependencies
@@ -113,6 +114,7 @@ class MaternalRAGEngine:
         Processes query, checks internal memory cache, compiles query embedding,
         queries ChromaDB, formats a medical-grade system prompt, and simulates LLM response.
         """
+        start_time = time.perf_counter()
         normalized_query = user_query.strip().lower()
         if normalized_query in self.response_cache:
             try:
@@ -121,6 +123,7 @@ class MaternalRAGEngine:
                 print("CACHE HIT")
             cached_data = dict(self.response_cache[normalized_query])
             cached_data["cache_status"] = "HIT"
+            cached_data["execution_latency_ms"] = round((time.perf_counter() - start_time) * 1000, 4)
             return cached_data
 
         # Cache miss path: Compile semantic embedding vectors and query ChromaDB
@@ -143,16 +146,23 @@ class MaternalRAGEngine:
                     docs = results["documents"][0]
                     metas = results["metadatas"][0] if "metadatas" in results and results["metadatas"] else [{}] * len(docs)
                     ids = results["ids"][0] if "ids" in results and results["ids"] else [""] * len(docs)
+                    distances = results["distances"][0] if "distances" in results and results["distances"] else [0.0] * len(docs)
                     
                     for idx in range(len(docs)):
-                        snippets.append({
-                            "id": ids[idx],
-                            "document": docs[idx],
-                            "metadata": metas[idx]
-                        })
+                        # Filter out poor semantic matches (Issue 1 fallback trigger)
+                        if distances[idx] <= 0.65:
+                            snippets.append({
+                                "id": ids[idx],
+                                "document": docs[idx],
+                                "metadata": metas[idx]
+                            })
             except Exception as e:
                 print(f"[ERROR] Vector collection query failed: {e}")
                 snippets = []
+
+        # Calculate embedding & ChromaDB execution delta
+        end_time = time.perf_counter()
+        execution_latency_ms = round((end_time - start_time) * 1000, 2)
 
         evidence_blocks = []
         source_citations = []
@@ -183,7 +193,7 @@ class MaternalRAGEngine:
 
         # Build simulated_llm_response
         if not snippets:
-            simulated_llm_response = "⚠️ Evaluation Clear: No negative lactation interactions found in the indexed regulatory source guidelines."
+            simulated_llm_response = "⚠️ No matching clinical reference was found in the knowledge base for this query. This does not confirm safety or absence of interaction — consult a clinician directly."
         else:
             simulated_responses = []
             for item in snippets:
@@ -208,14 +218,15 @@ class MaternalRAGEngine:
             if simulated_responses:
                 simulated_llm_response = "\n\n---\n\n".join(simulated_responses)
             else:
-                simulated_llm_response = "⚠️ Evaluation Clear: No negative lactation interactions found in the indexed regulatory source guidelines."
+                simulated_llm_response = "⚠️ No matching clinical reference was found in the knowledge base for this query. This does not confirm safety or absence of interaction — consult a clinician directly."
 
         payload = {
             "query": user_query,
             "grounded_prompt_payload": system_prompt,
             "source_citations": source_citations,
             "simulated_llm_response": simulated_llm_response,
-            "cache_status": "MISS"
+            "cache_status": "MISS",
+            "execution_latency_ms": execution_latency_ms
         }
         
         self.response_cache[normalized_query] = payload
