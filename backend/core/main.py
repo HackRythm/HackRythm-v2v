@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+from typing import Any
 
 # Ensure project root is in the path to avoid absolute import errors
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -113,5 +114,5 @@ async def retrieve_milkmap_rag(payload: RAGPayload) -> dict[str, Any]:
     reference documentation context and returns a grounded instructions payload.
     """
     user_query = payload.query
-    grounded_data = rag_engine.generate_grounded_prompt(user_query)
+    grounded_data = rag_engine.generate_clinical_response(user_query)
     return grounded_data
