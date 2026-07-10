@@ -1,0 +1,1022 @@
+[
+  {
+    "timestamp": "2026-06-10T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-10T21:59:09.609684",
+      "heart_rate": 62,
+      "hrv": 67.44694279531527,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.03,
+      "spo2": 98,
+      "steps": 12523,
+      "cycle_day": 11,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-11T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-11T21:59:09.609684",
+      "heart_rate": 61,
+      "hrv": 67.06345217220328,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.08,
+      "spo2": 98,
+      "steps": 11767,
+      "cycle_day": 12,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-12T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-12T21:59:09.609684",
+      "heart_rate": 61,
+      "hrv": 70.17024017434386,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.98,
+      "spo2": 98,
+      "steps": 10534,
+      "cycle_day": 13,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-13T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-13T21:59:09.609684",
+      "heart_rate": 64,
+      "hrv": 56.260159266026605,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.81,
+      "spo2": 98,
+      "steps": 9825,
+      "cycle_day": 14,
+      "cycle_phase": "OVULATORY"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "OVULATORY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-14T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-14T21:59:09.609684",
+      "heart_rate": 62,
+      "hrv": 62.942741997785824,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.85,
+      "spo2": 98,
+      "steps": 8805,
+      "cycle_day": 15,
+      "cycle_phase": "OVULATORY"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "OVULATORY"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-15T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-15T21:59:09.609684",
+      "heart_rate": 69,
+      "hrv": 49.3226710985404,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.61,
+      "spo2": 98,
+      "steps": 7717,
+      "cycle_day": 16,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-16T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-16T21:59:09.609684",
+      "heart_rate": 66,
+      "hrv": 50.332767769129596,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.51,
+      "spo2": 98,
+      "steps": 9338,
+      "cycle_day": 17,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-17T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-17T21:59:09.609684",
+      "heart_rate": 66,
+      "hrv": 49.12491875062017,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.55,
+      "spo2": 98,
+      "steps": 10667,
+      "cycle_day": 18,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-18T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-18T21:59:09.609684",
+      "heart_rate": 67,
+      "hrv": 46.8268672131323,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.67,
+      "spo2": 98,
+      "steps": 7901,
+      "cycle_day": 19,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-19T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-19T21:59:09.609684",
+      "heart_rate": 67,
+      "hrv": 44.120989628360675,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.49,
+      "spo2": 98,
+      "steps": 9177,
+      "cycle_day": 20,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-20T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-20T21:59:09.609684",
+      "heart_rate": 68,
+      "hrv": 50.51410484356991,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.59,
+      "spo2": 98,
+      "steps": 8729,
+      "cycle_day": 21,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-21T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-21T21:59:09.609684",
+      "heart_rate": 65,
+      "hrv": 47.84046737481587,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.56,
+      "spo2": 98,
+      "steps": 9951,
+      "cycle_day": 22,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-22T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-22T21:59:09.609684",
+      "heart_rate": 67,
+      "hrv": 44.7108795339118,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.63,
+      "spo2": 98,
+      "steps": 8653,
+      "cycle_day": 23,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-23T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-23T21:59:09.609684",
+      "heart_rate": 66,
+      "hrv": 51.835028866522606,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.68,
+      "spo2": 98,
+      "steps": 9838,
+      "cycle_day": 24,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-24T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-24T21:59:09.609684",
+      "heart_rate": 66,
+      "hrv": 49.072362872446355,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.63,
+      "spo2": 98,
+      "steps": 9877,
+      "cycle_day": 25,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-25T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-25T21:59:09.609684",
+      "heart_rate": 105,
+      "hrv": 22.0,
+      "baseline_hrv": 60.0,
+      "sys_bp": 135,
+      "dia_bp": 85,
+      "respiratory_rate": 22,
+      "temperature": 38.4,
+      "spo2": 94,
+      "steps": 2200,
+      "cycle_day": 26,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-26T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-26T21:59:09.609684",
+      "heart_rate": 68,
+      "hrv": 54.06872008571247,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.59,
+      "spo2": 98,
+      "steps": 9903,
+      "cycle_day": 27,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-27T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-27T21:59:09.609684",
+      "heart_rate": 67,
+      "hrv": 48.06464073618463,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.63,
+      "spo2": 98,
+      "steps": 10384,
+      "cycle_day": 28,
+      "cycle_phase": "LUTEAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "LUTEAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-28T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-28T21:59:09.609684",
+      "heart_rate": 64,
+      "hrv": 62.69393096744202,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.97,
+      "spo2": 98,
+      "steps": 7657,
+      "cycle_day": 1,
+      "cycle_phase": "MENSTRUAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "MENSTRUAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-29T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-29T21:59:09.609684",
+      "heart_rate": 65,
+      "hrv": 57.1029779486024,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.1,
+      "spo2": 98,
+      "steps": 5409,
+      "cycle_day": 2,
+      "cycle_phase": "MENSTRUAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "MENSTRUAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-06-30T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-06-30T21:59:09.609684",
+      "heart_rate": 88,
+      "hrv": 59.07133771453524,
+      "baseline_hrv": 60.0,
+      "sys_bp": 165,
+      "dia_bp": 112,
+      "respiratory_rate": 15,
+      "temperature": 36.17,
+      "spo2": 98,
+      "steps": 6585,
+      "cycle_day": 3,
+      "cycle_phase": "MENSTRUAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "MENSTRUAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-01T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-01T21:59:09.609684",
+      "heart_rate": 64,
+      "hrv": 56.49472886924639,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.15,
+      "spo2": 98,
+      "steps": 7263,
+      "cycle_day": 4,
+      "cycle_phase": "MENSTRUAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "MENSTRUAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-02T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-02T21:59:09.609684",
+      "heart_rate": 64,
+      "hrv": 59.53980229934007,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.1,
+      "spo2": 98,
+      "steps": 7774,
+      "cycle_day": 5,
+      "cycle_phase": "MENSTRUAL"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "MENSTRUAL"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-03T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-03T21:59:09.609684",
+      "heart_rate": 61,
+      "hrv": 66.68935141360893,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.98,
+      "spo2": 98,
+      "steps": 9536,
+      "cycle_day": 6,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-04T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-04T21:59:09.609684",
+      "heart_rate": 62,
+      "hrv": 69.04422108871955,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.0,
+      "spo2": 98,
+      "steps": 10765,
+      "cycle_day": 7,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-05T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-05T21:59:09.609684",
+      "heart_rate": 60,
+      "hrv": 66.31741870893856,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.98,
+      "spo2": 98,
+      "steps": 10197,
+      "cycle_day": 8,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-06T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-06T21:59:09.609684",
+      "heart_rate": 61,
+      "hrv": 69.61620342725816,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.09,
+      "spo2": 98,
+      "steps": 11174,
+      "cycle_day": 9,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-07T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-07T21:59:09.609684",
+      "heart_rate": 62,
+      "hrv": 67.70221633693534,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.9,
+      "spo2": 98,
+      "steps": 10973,
+      "cycle_day": 10,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-08T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-08T21:59:09.609684",
+      "heart_rate": 62,
+      "hrv": 77.85296844994114,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 35.99,
+      "spo2": 98,
+      "steps": 11301,
+      "cycle_day": 11,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  },
+  {
+    "timestamp": "2026-07-09T21:59:09.609684",
+    "vitals": {
+      "timestamp": "2026-07-09T21:59:09.609684",
+      "heart_rate": 61,
+      "hrv": 63.32528784952187,
+      "baseline_hrv": 60.0,
+      "sys_bp": 115,
+      "dia_bp": 75,
+      "respiratory_rate": 15,
+      "temperature": 36.06,
+      "spo2": 98,
+      "steps": 11751,
+      "cycle_day": 12,
+      "cycle_phase": "FOLLICULAR"
+    },
+    "analysis": {
+      "risk_status": "LOW",
+      "anomalies_detected": [],
+      "requires_escalation": false,
+      "ai_analysis": {
+        "is_anomaly": false,
+        "anomaly_score": 10.0,
+        "explanation": "Vitals consistent with baseline.",
+        "engineered_features": {
+          "stress_index": 15.0,
+          "map": 88.0,
+          "shock_index": 0.55,
+          "hrv_deviation": 0.0
+        },
+        "cycle_phase": "FOLLICULAR"
+      }
+    }
+  }
+]

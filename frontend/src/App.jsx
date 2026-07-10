@@ -7,12 +7,14 @@ import EndoLens from "./components/EndoLens";
 import LoginPortal from "./components/LoginPortal";
 import UserProfile from "./components/UserProfile";
 import UnifiedAnalyticsPanel from "./components/UnifiedAnalyticsPanel";
+import HybridChat from "./components/HybridChat";
 import { API_BASE } from "./utils/api";
 
 const TAB_TITLES = {
   maternawatch: "MaternaWatch — Live Telemetry",
   milkmap: "MilkMap — Drug Safety Checker",
   endolens: "EndoLens — Triage Tool",
+  hybridchat: "HeraLink Hybrid Chatbot",
 };
 
 export default function App() {
@@ -91,6 +93,8 @@ export default function App() {
         return <MilkMap user={user} />;
       case "endolens":
         return <EndoLens user={user} />;
+      case "hybridchat":
+        return <HybridChat user={user} />;
       default:
         return <MaternaWatch user={user} onBackendStatusChange={setBackendOffline} />;
     }

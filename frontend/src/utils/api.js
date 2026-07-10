@@ -73,4 +73,9 @@ export function registerUser(registerData) {
 /** POST login credentials */
 export function loginUser(loginData) {
   return postJSON("/api/auth/login", loginData);
+}
+
+/** POST hybrid chatbot query combining fit telemetry and RAG lookup */
+export function postHybridChat(chatData) {
+  return postJSON("/api/hybrid/chat", chatData);
 }

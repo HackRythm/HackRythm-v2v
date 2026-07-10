@@ -17,6 +17,11 @@ const NAV_ITEMS = [
     label: "🧬 EndoLens Triage Tool",
     description: "Symptom screening wizard",
   },
+  {
+    id: "hybridchat",
+    label: "💬 Hybrid AI Chatbot",
+    description: "Vital-aware clinical RAG dialogue",
+  },
 ];
 
 export default function Sidebar({ activeTab, setActiveTab, user, onLogout }) {
