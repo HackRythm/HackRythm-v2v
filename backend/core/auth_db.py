@@ -61,8 +61,8 @@ def register_user(profile: dict) -> bool:
             db_password_entry,
             profile["name"],
             profile["age"],
-            profile.get("sex", "Female"),
-            profile.get("gyno_contact", ""),
+            profile.get("sex") or "Female",
+            profile.get("gyno_contact") or "",
             profile["alternative_number"],
             profile["weight"],
             profile["height"]

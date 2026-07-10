@@ -3,6 +3,7 @@ analytics_engine.py
 ===================
 Algorithmic triage engine mapping vital signs and fetal movement history to
 clinical alert status flags and risk escalation indexes.
+Augmented with unsupervised AI-driven wearable telemetry checks.
 """
 
 from __future__ import annotations
@@ -32,6 +33,7 @@ class MaternalAnalyticsEngine:
         - Hypertensive Alerts (Systolic / Diastolic limits)
         - Hypoxia Alerts (SPO2 thresholds)
         - Pyrexia / Sepsis Alerts (Core body temperature limits)
+        - Augmented: Unsupervised Wearable Intelligence Anomaly Detection
         """
         sys_bp = int(vitals.get("sys_bp", 120))
         dia_bp = int(vitals.get("dia_bp", 80))
@@ -96,19 +98,12 @@ class MaternalAnalyticsEngine:
             upgrade_status("MODERATE")
 
         # ------------------------------------------------------------------
-        # e. Return Contract
+        # AI-Augmented Wearable Intelligence Integration
         # ------------------------------------------------------------------
-        requires_escalation = current_status in ("MODERATE", "CRITICAL")
-
-        # ------------------------------------------------------------------
-        # f. File Logging & Pruning (Upgrade B)
-        # ------------------------------------------------------------------
+        ai_res = {}
         log_file_path = os.path.join(os.path.dirname(TELEMETRY_LOG_PATH), f"telemetry_log_{user_id}.json")
-
-        # Ensure dynamic directories exist
-        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
-
-        # Read existing logs with safeguard
+        
+        # Read existing logs to get history for ML training
         logs = []
         if os.path.exists(log_file_path):
             try:
@@ -121,6 +116,48 @@ class MaternalAnalyticsEngine:
             except Exception:
                 logs = []
 
+        try:
+            from backend.core.ai_model import WearableIntelligenceEngine
+            
+            # Map standard vitals fields to ai_model telemetry fields if needed
+            ai_input = vitals.copy()
+            if "hrv" not in ai_input:
+                ai_input["hrv"] = current_hrv
+            
+            # Extract historical logs
+            history_vitals = []
+            for entry in logs:
+                hist_v = entry.get("vitals", {})
+                if hist_v:
+                    if "hrv" not in hist_v and "current_hrv" in hist_v:
+                        hist_v["hrv"] = hist_v["current_hrv"]
+                    history_vitals.append(hist_v)
+            
+            # Instantiate engine
+            ai_engine = WearableIntelligenceEngine()
+            has_trained = ai_engine.train_detector(history_vitals)
+            
+            # Run inference
+            ai_res = ai_engine.evaluate_daily_reading(ai_input, history_vitals, has_trained=has_trained)
+            
+            # If AI detects an anomaly, incorporate it
+            if ai_res.get("is_anomaly"):
+                anomalies_detected.append("AI_WEARABLE_ANOMALY_DETECTED")
+                upgrade_status("MODERATE")
+                
+        except Exception as e:
+            ai_res = {"error": f"Wearable Intelligence Engine offline: {e}"}
+
+        # ------------------------------------------------------------------
+        # e. Return Contract
+        # ------------------------------------------------------------------
+        requires_escalation = current_status in ("MODERATE", "CRITICAL")
+
+        # ------------------------------------------------------------------
+        # f. File Logging & Pruning (Upgrade B)
+        # ------------------------------------------------------------------
+        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
+
         # Build and append the new time-stamped history log record
         timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
         log_entry = {
@@ -129,16 +166,15 @@ class MaternalAnalyticsEngine:
             "analysis": {
                 "risk_status": current_status,
                 "anomalies_detected": anomalies_detected,
-                "requires_escalation": requires_escalation
+                "requires_escalation": requires_escalation,
+                "ai_analysis": ai_res
             }
         }
         logs.append(log_entry)
 
-        # Restrict telemetry_log.json to trailing 50 historical entries
         if len(logs) > 50:
             logs = logs[-50:]
 
-        # Save back to file
         try:
             with open(log_file_path, "w", encoding="utf-8") as f:
                 json.dump(logs, f, indent=2)
@@ -148,7 +184,8 @@ class MaternalAnalyticsEngine:
         return {
             "risk_status": current_status,
             "anomalies_detected": anomalies_detected,
-            "requires_escalation": requires_escalation
+            "requires_escalation": requires_escalation,
+            "ai_analysis": ai_res
         }
 
     @staticmethod
