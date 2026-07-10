@@ -50,18 +50,19 @@ export function postFetalCheck(currentCount, historyLog) {
 }
 
 /** POST drug name for Groq LLM lactation safety lookup */
-export function postMilkMapQuery(query) {
-  return postJSON("/milkmap-query", { query });
+export function postMilkMapQuery(query, userId) {
+  return postJSON("/milkmap-query", { query, user_id: userId });
 }
 
 /** POST EndoLens triage score for LLM clinical narrative interpretation */
-export function postEndoLensInterpret({ score, maxScore, percentage, riskBand, cyclicalBowelHits }) {
+export function postEndoLensInterpret({ score, maxScore, percentage, riskBand, cyclicalBowelHits, userId }) {
   return postJSON("/endolens-interpret", {
     score,
     max_score: maxScore,
     percentage,
     risk_band: riskBand,
     cyclical_bowel_hits: cyclicalBowelHits,
+    user_id: userId,
   });
 }
 
@@ -78,4 +79,28 @@ export function loginUser(loginData) {
 /** POST hybrid chatbot query combining fit telemetry and RAG lookup */
 export function postHybridChat(chatData) {
   return postJSON("/api/hybrid/chat", chatData);
+}
+
+/** POST diet planner request context */
+export function postDietPlan(userId) {
+  return postJSON("/api/diet-plan", { user_id: userId });
+}
+
+/** POST health companion chat message */
+export function postCompanionChat(userId, query) {
+  return postJSON("/api/companion/chat", { user_id: userId, query });
+}
+
+/** POST health companion profile updates */
+export function updateCompanionProfile(profileData) {
+  return postJSON("/api/companion/profile", profileData);
+}
+
+/** GET health companion profile metadata */
+export function getCompanionProfile(userId) {
+  return fetch(`${API_BASE}/api/companion/profile?user_id=${encodeURIComponent(userId)}`)
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to fetch companion profile");
+      return res.json();
+    });
 }

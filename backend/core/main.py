@@ -29,6 +29,7 @@ if _PROJECT_ROOT not in sys.path:
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from starlette.concurrency import run_in_threadpool
 
 from backend.core.analytics_engine import MaternalAnalyticsEngine, TELEMETRY_LOG_PATH
 from backend.core.llm_engine import query_milkmap, explain_vitals, interpret_endolens
@@ -37,6 +38,9 @@ from backend.core import auth_db
 # Custom AI Wearable Intelligence & Hybrid Core imports
 from backend.core.ai_model import PcodTracker, EndometriosisTracker, generate_mock_data
 from backend.core.hybrid_core import HeraLinkHybridCore
+from backend.core.diet_planner import generate_diet_plan
+from backend.core.health_companion import process_health_companion_query
+from backend.core.auth_db import update_user_profile, get_user_profile
 
 
 # =============================================================================
@@ -90,6 +94,7 @@ class FetalPayload(BaseModel):
 
 class MilkMapPayload(BaseModel):
     query: str
+    user_id: str | None = None
 
 
 class EndoLensPayload(BaseModel):
@@ -98,6 +103,32 @@ class EndoLensPayload(BaseModel):
     percentage: int
     risk_band: str
     cyclical_bowel_hits: int
+    user_id: str | None = None
+
+
+class DietPlanRequest(BaseModel):
+    user_id: str
+
+
+class CompanionPayload(BaseModel):
+    user_id: str
+    query: str
+
+
+class UpdateProfilePayload(BaseModel):
+    user_id: str
+    name: str | None = None
+    age: int | None = None
+    weight: float | None = None
+    height: float | None = None
+    alternative_number: str | None = None
+    pregnancy_status: str | None = None
+    pregnancy_trimester: str | None = None
+    medical_history: str | None = None
+    current_medications: str | None = None
+    allergies: str | None = None
+    existing_health_conditions: str | None = None
+    food_preferences: str | None = None
 
 
 # =============================================================================
@@ -188,12 +219,12 @@ async def fetal_check(payload: FetalPayload):
 @app.post("/api/milkmap")
 async def milkmap_query(payload: MilkMapPayload):
     """
-    Query Groq LLaMA 3 for a structured lactation drug safety summary.
+    Evaluate lactation safety of a pharmaceutical drug utilizing our local Chroma database.
     """
-    if not payload.query.strip():
-        raise HTTPException(status_code=400, detail="Query cannot be empty.")
     try:
-        result = query_milkmap(payload.query.strip())
+        result = query_milkmap(payload.query)
+        if payload.user_id:
+            _log_milkmap(payload.user_id, payload.query, result)
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -213,6 +244,8 @@ async def endolens_interpret(payload: EndoLensPayload):
             risk_band=payload.risk_band,
             cyclical_bowel_hits=payload.cyclical_bowel_hits,
         )
+        if payload.user_id:
+            _log_endolens(payload.user_id, payload, narrative)
         return {"narrative": narrative}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -297,6 +330,70 @@ def _log_telemetry(vitals: dict, result: dict, user_id: str) -> None:
             json.dump(log[-500:], f, indent=2)  # keep last 500 readings
     except Exception:
         pass  # logging failure should never crash the API
+
+
+def _log_chat(user_id: str, query: str, response: str) -> None:
+    """Append chat query & response to local user-specific log."""
+    try:
+        log_file_path = os.path.join(os.path.dirname(TELEMETRY_LOG_PATH), f"chat_log_{user_id}.json")
+        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
+        log: list = []
+        if os.path.exists(log_file_path):
+            with open(log_file_path, "r", encoding="utf-8") as f:
+                log = json.load(f)
+        log.append({
+            "timestamp": datetime.datetime.utcnow().isoformat(),
+            "query": query,
+            "response": response
+        })
+        with open(log_file_path, "w", encoding="utf-8") as f:
+            json.dump(log[-100:], f, indent=2)  # keep last 100 entries
+    except Exception:
+        pass
+
+
+def _log_milkmap(user_id: str, query: str, result: dict) -> None:
+    """Append MilkMap query & response to local user-specific log."""
+    try:
+        log_file_path = os.path.join(os.path.dirname(TELEMETRY_LOG_PATH), f"milkmap_log_{user_id}.json")
+        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
+        log: list = []
+        if os.path.exists(log_file_path):
+            with open(log_file_path, "r", encoding="utf-8") as f:
+                log = json.load(f)
+        log.append({
+            "timestamp": datetime.datetime.utcnow().isoformat(),
+            "query": query,
+            "result": result
+        })
+        with open(log_file_path, "w", encoding="utf-8") as f:
+            json.dump(log[-100:], f, indent=2)  # keep last 100 entries
+    except Exception:
+        pass
+
+
+def _log_endolens(user_id: str, payload: EndoLensPayload, narrative: str) -> None:
+    """Append EndoLens scoring check to local user-specific log."""
+    try:
+        log_file_path = os.path.join(os.path.dirname(TELEMETRY_LOG_PATH), f"endolens_log_{user_id}.json")
+        os.makedirs(os.path.dirname(log_file_path), exist_ok=True)
+        log: list = []
+        if os.path.exists(log_file_path):
+            with open(log_file_path, "r", encoding="utf-8") as f:
+                log = json.load(f)
+        log.append({
+            "timestamp": datetime.datetime.utcnow().isoformat(),
+            "score": payload.score,
+            "max_score": payload.max_score,
+            "percentage": payload.percentage,
+            "risk_band": payload.risk_band,
+            "cyclical_bowel_hits": payload.cyclical_bowel_hits,
+            "narrative": narrative
+        })
+        with open(log_file_path, "w", encoding="utf-8") as f:
+            json.dump(log[-100:], f, indent=2)  # keep last 100 entries
+    except Exception:
+        pass
 
 
 # ── 7. Wearable Insights Scorer ────────────────────────────────────────────────
@@ -450,6 +547,61 @@ async def post_hybrid_chat(payload: HybridChatPayload):
         # Instantiate core
         core = HeraLinkHybridCore(trimester=payload.trimester)
         result = core.process_query(payload.query, latest_payload, history_vitals)
+        
+        # Log conversation history
+        _log_chat(payload.user_id, payload.query, result.get("chatbot_response", ""))
+        
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── 9. Diet Planner Endpoint ───────────────────────────────────────────────────
+@app.post("/api/diet-plan")
+async def get_diet_plan_endpoint(payload: DietPlanRequest):
+    """
+    Generate or retrieve the personalized 7-day maternal diet plan for a user.
+    Uses run_in_threadpool to perform blocking file I/O operations asynchronously.
+    """
+    try:
+        result = await run_in_threadpool(generate_diet_plan, payload.user_id)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ── 10. AI Health Companion Endpoints ───────────────────────────────────────────
+@app.post("/api/companion/chat")
+async def companion_chat_endpoint(payload: CompanionPayload):
+    """
+    Run health companion symptom/lifestyle dialogue.
+    """
+    try:
+        result = await run_in_threadpool(process_health_companion_query, payload.user_id, payload.query)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/api/companion/profile")
+async def update_companion_profile(payload: UpdateProfilePayload):
+    """
+    Save the updated clinical metadata details to the user's sqlite entry.
+    """
+    updates = payload.dict(exclude_unset=True)
+    user_id = updates.pop("user_id")
+    success = update_user_profile(user_id, updates)
+    if not success:
+        raise HTTPException(status_code=400, detail="Failed to update clinical profile metadata.")
+    updated_profile = get_user_profile(user_id)
+    return {"status": "success", "profile": updated_profile}
+
+@app.get("/api/companion/profile")
+async def get_companion_profile(user_id: str):
+    """
+    Fetch the user profile.
+    """
+    profile = get_user_profile(user_id)
+    if not profile:
+        raise HTTPException(status_code=404, detail="User profile not found.")
+    return profile
+

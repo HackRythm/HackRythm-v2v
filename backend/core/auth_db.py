@@ -30,6 +30,24 @@ def init_db():
         )
     """)
     conn.commit()
+    
+    # Schema upgrade for medical context parameters
+    columns_to_add = [
+        ("pregnancy_status", "TEXT DEFAULT 'Not Pregnant'"),
+        ("pregnancy_trimester", "TEXT DEFAULT 'N/A'"),
+        ("medical_history", "TEXT DEFAULT ''"),
+        ("current_medications", "TEXT DEFAULT ''"),
+        ("allergies", "TEXT DEFAULT ''"),
+        ("existing_health_conditions", "TEXT DEFAULT ''"),
+        ("food_preferences", "TEXT DEFAULT ''"),
+    ]
+    for col_name, col_type in columns_to_add:
+        try:
+            cursor.execute(f"ALTER TABLE users ADD COLUMN {col_name} {col_type}")
+        except sqlite3.OperationalError:
+            pass  # Column already exists
+            
+    conn.commit()
     conn.close()
 
 def hash_password(password: str, salt: str = None) -> str:
@@ -54,8 +72,10 @@ def register_user(profile: dict) -> bool:
         
         cursor.execute("""
             INSERT INTO users (
-                user_id, password_hash, name, age, sex, gyno_contact, alternative_number, weight, height
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                user_id, password_hash, name, age, sex, gyno_contact, alternative_number, weight, height,
+                pregnancy_status, pregnancy_trimester, medical_history, current_medications, allergies,
+                existing_health_conditions, food_preferences
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             profile["user_id"],
             db_password_entry,
@@ -65,11 +85,42 @@ def register_user(profile: dict) -> bool:
             profile.get("gyno_contact") or "",
             profile["alternative_number"],
             profile["weight"],
-            profile["height"]
+            profile["height"],
+            profile.get("pregnancy_status") or "Not Pregnant",
+            profile.get("pregnancy_trimester") or "N/A",
+            profile.get("medical_history") or "",
+            profile.get("current_medications") or "",
+            profile.get("allergies") or "",
+            profile.get("existing_health_conditions") or "",
+            profile.get("food_preferences") or ""
         ))
         conn.commit()
         return True
     except sqlite3.IntegrityError:
+        return False
+    finally:
+        conn.close()
+
+def update_user_profile(user_id: str, updates: dict) -> bool:
+    init_db()
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    try:
+        keys = []
+        values = []
+        for k, v in updates.items():
+            if k in ["name", "age", "sex", "gyno_contact", "alternative_number", "weight", "height",
+                     "pregnancy_status", "pregnancy_trimester", "medical_history", "current_medications",
+                     "allergies", "existing_health_conditions", "food_preferences"]:
+                keys.append(f"{k} = ?")
+                values.append(v)
+        if not keys:
+            return False
+        values.append(user_id)
+        cursor.execute(f"UPDATE users SET {', '.join(keys)} WHERE user_id = ?", tuple(values))
+        conn.commit()
+        return True
+    except Exception:
         return False
     finally:
         conn.close()
@@ -100,6 +151,22 @@ def verify_user_credentials(user_id: str, password: str) -> Optional[dict]:
             profile.pop("password_hash", None)
             return profile
         return None
+    finally:
+        conn.close()
+
+def get_user_profile(user_id: str) -> Optional[dict]:
+    init_db()
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT * FROM users WHERE user_id = ?", (user_id,))
+        row = cursor.fetchone()
+        if not row:
+            return None
+        profile = dict(row)
+        profile.pop("password_hash", None)
+        return profile
     finally:
         conn.close()
 

@@ -95,7 +95,7 @@ function NarrativeSkeleton() {
   );
 }
 
-export default function EndoLens() {
+export default function EndoLens({ user }) {
   const [checked, setChecked] = useState({});
   const [result, setResult] = useState(null);
   const [narrative, setNarrative] = useState(null);
@@ -146,6 +146,7 @@ export default function EndoLens() {
         percentage,
         riskBand: band.label,
         cyclicalBowelHits,
+        userId: user?.user_id,
       });
       setNarrative(resp.narrative);
     } catch (err) {

@@ -118,7 +118,7 @@ const QUICK_SEARCHES = [
   "Aspirin",
 ];
 
-export default function MilkMap() {
+export default function MilkMap({ user }) {
   const [query, setQuery] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const [error, setError] = useState(null);
@@ -145,7 +145,7 @@ export default function MilkMap() {
     setLastQuery(q);
 
     try {
-      const payload = await postMilkMapQuery(q);
+      const payload = await postMilkMapQuery(q, user?.user_id);
       setSimulatedResponse(payload.simulated_llm_response ?? null);
       setSourceCitations(payload.source_citations ?? null);
       setCacheStatus(payload.cache_status ?? null);

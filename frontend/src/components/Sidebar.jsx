@@ -22,6 +22,16 @@ const NAV_ITEMS = [
     label: "💬 Hybrid AI Chatbot",
     description: "Vital-aware clinical RAG dialogue",
   },
+  {
+    id: "dietplanner",
+    label: "🥗 Personalized Diet Planner",
+    description: "7-day customized pregnancy menu",
+  },
+  {
+    id: "healthcompanion",
+    label: "🩺 AI Health Companion",
+    description: "Empathetic health triage & memory",
+  },
 ];
 
 export default function Sidebar({ activeTab, setActiveTab, user, onLogout }) {
