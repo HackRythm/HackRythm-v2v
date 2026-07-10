@@ -40,6 +40,13 @@ def init_db():
         ("allergies", "TEXT DEFAULT ''"),
         ("existing_health_conditions", "TEXT DEFAULT ''"),
         ("food_preferences", "TEXT DEFAULT ''"),
+        # Menstrual cycle context
+        ("lmp_date", "TEXT DEFAULT ''"),
+        ("avg_cycle_length", "INTEGER DEFAULT 28"),
+        ("period_duration", "INTEGER DEFAULT 5"),
+        ("cycle_regularity", "TEXT DEFAULT 'Regular'"),
+        ("menstrual_symptoms", "TEXT DEFAULT ''"),
+        ("contraceptive_method", "TEXT DEFAULT ''"),
     ]
     for col_name, col_type in columns_to_add:
         try:
@@ -111,7 +118,9 @@ def update_user_profile(user_id: str, updates: dict) -> bool:
         for k, v in updates.items():
             if k in ["name", "age", "sex", "gyno_contact", "alternative_number", "weight", "height",
                      "pregnancy_status", "pregnancy_trimester", "medical_history", "current_medications",
-                     "allergies", "existing_health_conditions", "food_preferences"]:
+                     "allergies", "existing_health_conditions", "food_preferences",
+                     "lmp_date", "avg_cycle_length", "period_duration", "cycle_regularity",
+                     "menstrual_symptoms", "contraceptive_method"]:
                 keys.append(f"{k} = ?")
                 values.append(v)
         if not keys:

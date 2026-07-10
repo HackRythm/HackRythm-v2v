@@ -103,4 +103,24 @@ export function getCompanionProfile(userId) {
       if (!res.ok) throw new Error("Failed to fetch companion profile");
       return res.json();
     });
-}
+}
+
+/** POST a new menstrual cycle log entry */
+export function postCycleLog(payload) {
+  return postJSON("/api/cycle/log", payload);
+}
+
+/** GET full menstrual cycle history for a user */
+export function getCycleHistory(userId) {
+  return fetch(`${API_BASE}/api/cycle/history?user_id=${encodeURIComponent(userId)}`)
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to fetch cycle history");
+      return res.json();
+    });
+}
+
+/** POST to trigger full AI menstrual cycle prediction */
+export function postCyclePredict(userId) {
+  return postJSON("/api/cycle/predict", { user_id: userId });
+}
+

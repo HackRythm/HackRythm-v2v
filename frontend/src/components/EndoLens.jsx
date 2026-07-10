@@ -1,6 +1,7 @@
 // frontend/src/components/EndoLens.jsx
 import React, { useState } from "react";
 import { postEndoLensInterpret } from "../utils/api";
+import CycleTracker from "./CycleTracker";
 
 const QUESTION_GROUPS = [
   {
@@ -96,11 +97,17 @@ function NarrativeSkeleton() {
 }
 
 export default function EndoLens({ user }) {
+  const [activeTab, setActiveTab] = useState("triage");
   const [checked, setChecked] = useState({});
   const [result, setResult] = useState(null);
   const [narrative, setNarrative] = useState(null);
   const [isFetchingNarrative, setIsFetchingNarrative] = useState(false);
   const [narrativeError, setNarrativeError] = useState(null);
+
+  const TABS = [
+    { id: "triage", label: "🧬 Symptom Triage", desc: "Endometriosis screening" },
+    { id: "cycle",  label: "🗓 Cycle Tracker",  desc: "AI menstrual predictions" },
+  ];
 
   function toggleItem(id) {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -171,7 +178,30 @@ export default function EndoLens({ user }) {
 
   return (
     <div className="max-w-3xl space-y-6">
-      {/* ── Header ──────────────────────────────────────────────────────────── */}
+      {/* ── Tab Pill Header ───────────────────────────────────────────────── */}
+      <div className="flex gap-2 p-1 bg-slate-900 border border-slate-800 rounded-xl">
+        {TABS.map(tab => (
+          <button
+            key={tab.id}
+            onClick={() => setActiveTab(tab.id)}
+            className={[
+              "flex-1 flex flex-col items-center gap-0.5 px-4 py-3 rounded-lg transition-colors duration-150 border",
+              activeTab === tab.id
+                ? "bg-slate-800 border-cyan-500/40 text-cyan-300 shadow-inner"
+                : "bg-transparent border-transparent text-slate-400 hover:bg-slate-800/50 hover:text-slate-200",
+            ].join(" ")}
+          >
+            <span className="text-sm font-semibold">{tab.label}</span>
+            <span className={`text-[10px] ${activeTab === tab.id ? "text-cyan-400/70" : "text-slate-600"}`}>{tab.desc}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* ── Tab B: Cycle Tracker ─────────────────────────────────────────── */}
+      {activeTab === "cycle" && <CycleTracker user={user} />}
+
+      {/* ── Tab A: Symptom Triage (existing — unchanged) ─────────────────── */}
+      {activeTab === "triage" && <>}
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h2 className="text-slate-100 font-semibold text-lg mb-1">
           🧬 EndoLens — Endometriosis Symptom Triage
@@ -330,6 +360,9 @@ export default function EndoLens({ user }) {
           </div>
         </div>
       )}
+      {/* ── End of Tab A ────────────────────────────────────────────────── */}
+      </>
+      }
     </div>
   );
 }

@@ -1,153 +1,104 @@
-# 🩺 HeraLink — Maternal Digital Twin & Hybrid RAG Intelligence Platform
+# HeraLink — Maternal Digital Twin & Hybrid RAG Intelligence Platform
 
 > **Vibe2Vision Hackathon — IEEE WIE VSSUT · IEEE SHE Aspire 3.0**  
-> Built by **HackRythm** · [GitHub](https://github.com/HackRythm/HackRythm-v2v)
+> Built by **HackRythm**
 
-HeraLink is an AI-powered maternal health digital twin dashboard. It fuses live biometric telemetry simulation, unsupervised machine learning anomaly detection, Google Fit wearable logs, and clinical RAG guidelines with a Groq LLaMA 3 chatbot to provide real-time maternal care triage and screening.
+## The Idea
 
----
+Women's health — particularly maternal and reproductive health — is chronically underserved by technology. Diagnoses like endometriosis take an average of 7–10 years to identify. Maternal mortality remains preventable in most cases with early biometric triage. Diet during pregnancy is highly personal yet rarely addressed with clinical depth. And most health apps treat all women identically, ignoring individual physiology.
 
-## 🧩 Key Platform Modules
-
-| Module | Technical Features |
-|--------|--------------------|
-| **🔐 Authentication Portal** | SQLite-backed registration & login session manager (`heralink_auth.db`) with local persistence across browser refreshes |
-| **🚨 MaternaWatch** | Smartwatch telemetry simulation, risk alerts, offline-reliable `localStorage` time-series data layer, and interactive Recharts dashboard with conditional warning dot indicators |
-| **📊 Wearable Insights Console** | Irregularity scanners evaluating Basal Body Temperature (BBT) variance for **PCOD risk**, and Menstrual step count dips via **Endometriosis trackers** |
-| **💬 Hybrid RAG Chatbot** | Fuses real-time Google Fit sleep/steps logs with ChromaDB-indexed ACOG/NIH guidelines, grounding Groq LLaMA 3 responses |
-| **💊 MilkMap** | RAG-grounded drug safety & lactation compatibility analyzer featuring sub-millisecond cache latency tracking |
-| **🧬 EndoLens** | Weighted gynecological symptom triage screening with color-coded risk bands and Cyclic Bowel (DIE) flags |
-| **📄 Clinical Reporting** | Client-side CSV data exporter and a print-to-PDF Clinical Medical Record Portal utilizing React Portals to generate clean paper reports with patient demographics, summary stats, and graphic traces |
+**HeraLink** solves this by building a personalized AI clinical digital twin for women. Rather than a generic chatbot or a static symptom checker, HeraLink fuses live biometric telemetry, unsupervised ML anomaly detection, Hybrid RAG clinical guidelines retrieval, and Groq LLaMA 3 reasoning into a single unified platform — one that learns each user's unique physiological baseline and grows more accurate over time.
 
 ---
 
-## 🏗 System Architecture
+## Important Links
 
-```
-                               ┌────────────────────────────────┐
-                               │       React Frontend App       │
-                               └──────────────┬─────────────────┘
-                                              │
-                      ┌───────────────────────┴───────────────────────┐
-                      ▼ (REST API)                                    ▼ (REST API)
-        ┌───────────────────────────┐                   ┌───────────────────────────┐
-        │  Authentication Services  │                   │    Wearable ML Engine     │
-        │   - SQLite User Registry  │                   │    - Isolation Forest     │
-        └─────────────┬─────────────┘                   │    - Clinical Extractors  │
-                      ▼                                 └─────────────┬─────────────┘
-        ┌───────────────────────────┐                                 │
-        │      heralink_auth.db     │                                 ▼
-        └───────────────────────────┘                   ┌───────────────────────────┐
-                                                        │    Telemetry JSON Log     │
-                                                        └─────────────┬─────────────┘
-                                                                      │
-                                                                      ▼
-        ┌───────────────────────────┐                   ┌───────────────────────────┐
-        │     Groq API Gateway      │ ◄──────────────── │     Hybrid Chat Bridge    │
-        │  - LLaMA 3.3 70B Models   │                   │   - Wearable Data Fusion  │
-        └───────────────────────────┘                   └─────────────┬─────────────┘
-                                                                      ▲
-                                                                      │
-                                                        ┌─────────────┴─────────────┐
-                                                        │    Langchain RAG Core     │
-                                                        │    - ChromaDB Vector Store│
-                                                        └───────────────────────────┘
-```
+* **Live Deployment Link:** *(coming soon)*
+* **Demo Video Link:** *(coming soon)*
 
 ---
 
-## ⚡ Setup & Run Instructions
+## Features
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/HackRythm/HackRythm-v2v.git
-cd HackRythm-v2v
-```
-
-### 2. Configure Environment Variables
-Create a `.env` file in the `backend/` folder:
-```bash
-# Inside backend/ folder:
-cp .env.example .env
-```
-Open `backend/.env` and insert your Groq API key:
-```ini
-GROQ_API_KEY=gsk_your_actual_key_here
-```
-*(Note: `.env` is already configured in `.gitignore` to prevent credentials leaking.)*
+* **🚨 MaternaWatch Telemetry:** Real-time smartwatch biometric simulation (BP, SpO₂, HR, HRV, temperature, blood glucose). Risk-tiered triage alerts (LOW / MODERATE / CRITICAL) powered by an Isolation Forest anomaly detection model trained on each user's rolling vitals history.
+* **🧬 EndoLens Triage Tool:** Weighted gynecological symptom screening for endometriosis with color-coded risk bands, Deep Infiltrating Endometriosis (DIE) pattern flags, and LLaMA 3 clinical narrative interpretation.
+* **🗓 AI Menstrual Cycle Tracker:** Logs cycle history and predicts the next period and ovulation window using statistical modeling + RAG-grounded LLM synthesis. Renders an interactive calendar, SVG trend graph, and personalized health recommendations — all without external calendar dependencies.
+* **💬 Hybrid RAG Chatbot:** Fuses real-time Google Fit wearable biometrics with ChromaDB-indexed ACOG/NIH/WHO clinical guidelines to generate evidence-grounded responses via Groq LLaMA 3.
+* **💊 MilkMap Drug Checker:** RAG-powered lactation drug safety analyzer that queries the local Chroma vector store for drug-specific breastfeeding compatibility data with sub-millisecond cache latency.
+* **🥗 Personalized Maternal Diet Planner:** Generates a culturally-aware 7-day Indian pregnancy meal plan by aggregating the user's trimester, allergies, vitals history, and RAG context. Features an interactive **Meal Roulette** carousel with AI-generated food photography.
+* **🩺 AI Health Companion:** An empathetic AI clinical assistant for general health queries. Aggregates full cross-module history, detects emergency symptoms (triggering a locking alert modal), supports multilingual responses (English, Hindi, Tamil, Malayalam), and maintains long-term conversational memory.
+* **📊 Wearable Insights Console:** Long-term pattern scanners scoring PCOD risk via BBT variance analysis and endometriosis risk via menstrual-phase mobility dip tracking.
+* **📄 Clinical Report Portal:** Print-to-PDF medical record generator built with React Portals — produces a clean paper report with demographics, average vitals, and embedded chart traces.
+* **🔐 Secure Authentication:** SQLite-backed registration and login with salted SHA-256 password hashing. Extended user profile stores clinical context: pregnancy status, trimester, medications, allergies, existing conditions, and menstrual cycle metadata.
 
 ---
 
-### 3. Run the FastAPI Backend
-```bash
-cd backend
+## Tech Stack & Tools
 
-# Create and activate a virtual environment
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS / Linux
-
-# Install dependencies (fastapi, groq, numpy, scikit-learn, langchain, chromadb, etc.)
-pip install -r requirements.txt
-
-# Reset/Setup database files (optional)
-python core/reset_db.py
-
-# Start the FastAPI server
-uvicorn core.main:app --reload --host 127.0.0.1 --port 8000
-```
-- API Health Status: **http://127.0.0.1:8000/health**
-- Interactive Swagger Documentation: **http://127.0.0.1:8000/docs**
+| Layer | Technologies |
+|-------|-------------|
+| **Frontend** | React 18 (Vite), Recharts, vanilla CSS, React Portals |
+| **Backend** | Python 3.14, FastAPI, Uvicorn |
+| **Database** | SQLite (`heralink_auth.db`), JSON flat-file logs (per-user telemetry, cycle, diet, companion history) |
+| **ML / AI** | scikit-learn Isolation Forest (anomaly detection), SentenceTransformers `all-MiniLM-L6-v2` (RAG embeddings) |
+| **Vector Store** | ChromaDB (persistent local Chroma vector database) |
+| **RAG Framework** | LangChain (document loading, chunking, retrieval pipeline) |
+| **LLM** | Groq API — LLaMA 3.3 70B Versatile (clinical reasoning, narrative generation, predictions) |
+| **Clinical Knowledge** | ACOG, NIH, WHO guidelines indexed into ChromaDB |
+| **AI Image Generation** | Google Imagen (food photography for Meal Roulette) |
+| **Dev Tools** | Git, Python `unittest`, FastAPI `TestClient` |
 
 ---
 
-### 4. Run the React Frontend
-Open a **new** terminal tab:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-- Workspace Portal: **http://localhost:5173**
+## Documentation
+
+HeraLink is structured as a decoupled full-stack application. The React frontend communicates exclusively via a centralized REST API layer (`api.js`) to a FastAPI backend. All AI reasoning is performed server-side, keeping the frontend lightweight and stateless.
+
+### Data Flow
+
+1. **User authenticates** via `LoginPortal.jsx` → credentials verified against SQLite via `auth_db.py` → user profile (including clinical metadata) is returned and stored in `localStorage`.
+2. **Biometrics are submitted** from any module → FastAPI route calls the relevant engine (`analytics_engine`, `diet_planner`, `cycle_tracker`, etc.) → result is returned to the frontend and optionally persisted to a per-user JSON log file.
+3. **AI queries** pass through a shared context assembly layer → fetches user profile + cross-module history + RAG retrieval → passes to Groq LLaMA 3 → structured JSON response is parsed and rendered.
+
+### Per-User Data Storage
+
+| File | Content |
+|------|---------|
+| `heralink_auth.db` | User credentials and full clinical profile |
+| `telemetry_log_{user_id}.json` | Rolling vitals history (last 500 readings) |
+| `menstrual_log_{user_id}.json` | All logged menstrual cycle entries |
+| `diet_plans_{user_id}.json` | 3-week diet plan history |
+| `health_companion_log_{user_id}.json` | Companion conversation memory |
+
+### Unsupervised ML (MaternaWatch)
+
+Vitals are normalized relative to the user's follicular phase baseline before being evaluated by a scikit-learn `IsolationForest` trained on the user's own rolling history. This means the system flags deviations relative to *that user's* normal — not a generic population threshold. A parallel rule-based triage engine checks clinical hard limits (e.g. SpO₂ < 94%, systolic BP > 160) and the two scores are merged into a final risk tier.
+
+### Hybrid RAG Pipeline
+
+Clinical documents (ACOG, NIH, WHO) are chunked, embedded via SentenceTransformers `all-MiniLM-L6-v2`, and stored in a persistent ChromaDB vector store. On every query, the user's input (or assembled clinical context) is embedded and semantically searched. Top-k retrieved passages are concatenated with the user's biometric history, profile, and cross-module logs into a structured system prompt, which is then sent to Groq LLaMA 3.3 70B for generation.
+
+### AI Menstrual Cycle Prediction
+
+Cycle history (start date, end date, flow intensity, symptoms) is stored per-user. The prediction engine:
+1. Computes mean cycle length and standard deviation from all logged cycles.
+2. Projects the next period window (mean ± 2 days) and ovulation window (mean − 14 days).
+3. Assigns a confidence level — Low (< 2 cycles), Medium (2–4), High (≥ 5).
+4. Retrieves RAG context relevant to the user's diagnosed conditions (e.g. PCOS, thyroid, anemia).
+5. Passes everything to LLaMA 3 for a structured output: predicted windows, trend analysis, irregular pattern flags, influencing factors, lifestyle recommendations, and a consult advisory.
+
+### AI Tool Coordination
+
+HeraLink coordinates AI tools across three tiers:
+
+**Tier 1 — Retrieval (ChromaDB + SentenceTransformers):** Before any LLM call, the system performs a semantic search against the clinical knowledge base. This grounds every response in real clinical literature and prevents hallucination on medical facts.
+
+**Tier 2 — Reasoning (Groq LLaMA 3.3 70B):** The LLM receives a richly assembled system prompt that includes: retrieved RAG passages, the user's clinical profile, relevant cross-module history (vitals trends, MilkMap queries, EndoLens scores, prior conversations), and a task-specific instruction. Every module (Diet Planner, Health Companion, Cycle Tracker, EndoLens Interpreter) constructs this prompt independently but uses the same shared `MedicalRAGEngine` and Groq client.
+
+**Tier 3 — Structured Output Parsing:** LLM responses for prediction-heavy modules (Cycle Tracker, Health Companion) are prompted to include a `json` code block containing machine-readable metadata (dates, confidence scores, risk levels, specialist recommendations). The backend parses this block and merges it with fallback heuristics — so even if the LLM does not produce valid JSON, emergency detection and risk scoring still function correctly via keyword scanning.
+
+This three-tier design means the AI tools are not independent — they are layered. The retrieval tier constrains what the LLM can say; the LLM tier synthesizes evidence into actionable clinical language; and the parsing tier translates natural language back into structured data the frontend can act on.
 
 ---
 
-## 🔬 Unsupervised ML & RAG Workflows
-
-1. **Menstrual Baseline Normalization:** Vitals (HR, Temperature, HRV) are normalized relative to follicular baselines to eliminate normal menstrual phase cycle variances before anomaly evaluation.
-2. **Isolation Forest Outlier Detection:** An unsupervised `IsolationForest` is trained on normalized historical logs to identify multi-variable biometrics deviations.
-3. **Hybrid Prompts Context Fusion:** The RAG system searches ChromaDB vector store for clinical references matching the user query, merges them with current Google Fit steps/sleep biometrics, and formats a system prompt for Groq LLaMA 3.
-
----
-
-## 📡 Offline Data Persistence & Medical Reports
-
-HeraLink implements a robust client-side storage architecture to ensure telemetry tracking and charting dashboards operate with **100% offline reliability**:
-* **`localStorage` Rolling Database:** All biometric metrics generated by the watch simulator are persisted straight to the browser disk under user-isolated storage keys (`telemetry_history_${user_id}`), capped at a rolling history of the last `50` logs.
-* **Print-to-PDF Clinical Record Portal:** When a clinician clicks **`Medical File`**, a React Portal mounts a styled white-paper document layout directly under the `document.body` while hiding the rest of the application layout (`@media print`). 
-* **Vector Chart Tracing:** The printed PDF embeds a fixed-dimension vector trace chart of Systolic/Diastolic BP, Heart Rate, and Oxygen levels, alongside demographic summary profiles, average vitals statistics, and diagnostic threshold alert counters.
-
----
-
-## 📡 Essential REST API Endpoints
-
-| Method | Route | Description |
-|--------|-------|-------------|
-| `POST` | `/api/auth/register` | Register a new user in `heralink_auth.db` |
-| `POST` | `/api/auth/login` | Validate user credentials and return metadata |
-| `POST` | `/api/telemetry` | Process smartwatch vitals and run Isolation Forest |
-| `GET`  | `/api/logs` | Retrieve chronological vitals audit logs for user |
-| `GET`  | `/api/wearable-insights` | Run long-term PCOD / Endometriosis tracker scorers |
-| `POST` | `/api/hybrid/chat` | Run Google Fit fused Langchain-Groq LLM chatbot |
-| `POST` | `/api/milkmap` | Run drug safety search utilizing local Chroma cache |
-| `POST` | `/endolens-interpret` | Narrative LLaMA 3 screening evaluation score |
-
----
-
-## ⚕ Clinical Disclaimer
-
-HeraLink is a research and demonstration prototype built for a hackathon. It is **not a certified medical device** and should not be used as a substitute for professional medical advice, diagnosis, or treatment.
-
----
-
-*Built with ❤️ for women's health — Vibe2Vision 2026*
+*Built with ❤️ for women's health — Vibe2Vision 2026 · HackRythm*

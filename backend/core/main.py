@@ -40,6 +40,7 @@ from backend.core.ai_model import PcodTracker, EndometriosisTracker, generate_mo
 from backend.core.hybrid_core import HeraLinkHybridCore
 from backend.core.diet_planner import generate_diet_plan
 from backend.core.health_companion import process_health_companion_query
+from backend.core.cycle_tracker import generate_cycle_prediction, load_cycle_history, save_cycle_entry
 from backend.core.auth_db import update_user_profile, get_user_profile
 
 
@@ -129,6 +130,26 @@ class UpdateProfilePayload(BaseModel):
     allergies: str | None = None
     existing_health_conditions: str | None = None
     food_preferences: str | None = None
+    # Menstrual cycle context
+    lmp_date: str | None = None
+    avg_cycle_length: int | None = None
+    period_duration: int | None = None
+    cycle_regularity: str | None = None
+    menstrual_symptoms: str | None = None
+    contraceptive_method: str | None = None
+
+
+class CycleLogPayload(BaseModel):
+    user_id: str
+    start_date: str
+    end_date: str | None = None
+    flow_intensity: str = "Moderate"
+    symptoms: str = ""
+    notes: str = ""
+
+
+class CyclePredictRequest(BaseModel):
+    user_id: str
 
 
 # =============================================================================
@@ -605,3 +626,47 @@ async def get_companion_profile(user_id: str):
         raise HTTPException(status_code=404, detail="User profile not found.")
     return profile
 
+
+# ── 11. Menstrual Cycle Tracker Endpoints ──────────────────────────────────────
+@app.post("/api/cycle/log")
+async def log_cycle_entry(payload: CycleLogPayload):
+    """
+    Persist a new menstrual cycle entry for a user.
+    """
+    entry = {
+        "start_date": payload.start_date,
+        "end_date": payload.end_date,
+        "flow_intensity": payload.flow_intensity,
+        "symptoms": payload.symptoms,
+        "notes": payload.notes,
+        "logged_at": datetime.datetime.utcnow().isoformat(),
+    }
+    try:
+        await run_in_threadpool(save_cycle_entry, payload.user_id, entry)
+        return {"status": "success", "entry": entry}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/cycle/history")
+async def get_cycle_history_endpoint(user_id: str):
+    """
+    Retrieve all logged menstrual cycles for a user.
+    """
+    try:
+        history = await run_in_threadpool(load_cycle_history, user_id)
+        return history
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.post("/api/cycle/predict")
+async def predict_cycle_endpoint(payload: CyclePredictRequest):
+    """
+    Run the full AI menstrual cycle prediction pipeline for a user.
+    """
+    try:
+        result = await run_in_threadpool(generate_cycle_prediction, payload.user_id)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
