@@ -1,7 +1,7 @@
 // frontend/src/components/MaternaWatch.jsx
 import React, { useState, useEffect, useRef } from "react";
 import MaternalTelemetrySimulator from "../utils/telemetryGenerator";
-import { postTelemetry } from "../utils/api";
+import { postTelemetry, getTelemetryLogs } from "../utils/api";
 import VitalWave from "./VitalWave";
 import FetalWatch from "./FetalWatch";
 
@@ -56,11 +56,8 @@ export default function MaternaWatch() {
   // ── Fetch Audit Logs ────────────────────────────────────────────────────────
   async function fetchAuditLogs() {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/logs");
-      if (res.ok) {
-        const logs = await res.json();
-        setAuditLogs(logs);
-      }
+      const logs = await getTelemetryLogs();
+      setAuditLogs(logs);
     } catch (err) {
       console.warn("Failed to fetch clinical audit logs:", err);
     }

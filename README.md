@@ -35,7 +35,18 @@ git clone https://github.com/HackRythm/HackRythm-v2v.git
 cd HackRythm-v2v
 ```
 
-### 2. Start the Backend (Manual CLI Execution)
+### 2. Configure Environment Variables
+
+Create `.env` files from the templates:
+```bash
+# In backend/
+cp backend/.env.example backend/.env
+
+# In frontend/
+cp frontend/.env.example frontend/.env
+```
+
+### 3. Start the Backend (Manual CLI Execution)
 
 ```bash
 cd backend
@@ -51,14 +62,14 @@ pip install -r requirements.txt
 # Pre-populate the vector database (run once)
 python core/preprocess_knowledge.py
 
-# Start the FastAPI server via Uvicorn
-python -m uvicorn backend.core.main:app --reload --host 127.0.0.1 --port 8000
+# Start the FastAPI server
+python main.py
 ```
 
 Backend will be live at: **http://127.0.0.1:8000**  
 API docs at: **http://127.0.0.1:8000/docs**
 
-### 3. Start the Frontend (Manual CLI Execution)
+### 4. Start the Frontend (Manual CLI Execution)
 
 ```bash
 cd frontend
@@ -72,7 +83,7 @@ npm run dev
 
 Frontend will be live at: **http://localhost:5173**
 
-### 4. Containerized Deploy (Docker Compose)
+### 5. Containerized Deploy (Docker Compose)
 
 To automatically boot the synchronized backend API cluster and Vite application server simultaneously in a closed production network workspace, simply execute:
 
