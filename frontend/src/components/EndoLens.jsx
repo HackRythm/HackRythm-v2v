@@ -1,5 +1,5 @@
 // frontend/src/components/EndoLens.jsx
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 const QUESTION_GROUPS = [
   {
@@ -48,12 +48,12 @@ function getBand(percentage) {
       sublabel: "Your symptom profile aligns significantly with endometriosis indicators.",
       advice: "We strongly recommend consulting a gynaecologist. Early diagnosis can prevent disease progression.",
       color: "red",
-      bg: "bg-red-950",
+      bg: "bg-red-950/80",
       border: "border-red-600",
       text: "text-red-300",
       badge: "bg-red-800 text-red-200",
       icon: "🔴",
-      barColor: "bg-red-500",
+      barColor: "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.6)]",
     };
   if (percentage >= 35)
     return {
@@ -61,30 +61,31 @@ function getBand(percentage) {
       sublabel: "Several symptoms match patterns commonly associated with endometriosis.",
       advice: "Consider discussing these symptoms with your GP or gynaecologist, especially if they are worsening.",
       color: "amber",
-      bg: "bg-amber-950",
+      bg: "bg-amber-950/80",
       border: "border-amber-600",
       text: "text-amber-300",
       badge: "bg-amber-800 text-amber-200",
       icon: "🟡",
-      barColor: "bg-amber-500",
+      barColor: "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.6)]",
     };
   return {
     label: "Lower Concern",
     sublabel: "Your current symptom profile shows fewer indicators for endometriosis.",
     advice: "Continue monitoring. If symptoms change or worsen, re-assess and seek medical advice.",
     color: "emerald",
-    bg: "bg-emerald-950",
+    bg: "bg-emerald-950/80",
     border: "border-emerald-700",
     text: "text-emerald-300",
     badge: "bg-emerald-800 text-emerald-200",
     icon: "🟢",
-    barColor: "bg-emerald-500",
+    barColor: "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]",
   };
 }
 
 export default function EndoLens() {
   const [checked, setChecked] = useState({});
   const [result, setResult] = useState(null);
+  const [animatedWidth, setAnimatedWidth] = useState(0);
 
   function toggleItem(id) {
     setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -115,12 +116,22 @@ export default function EndoLens() {
     setResult(null);
   }
 
+  // Effect to trace smooth width transitions on the progress fill scale
+  useEffect(() => {
+    if (result) {
+      const timer = setTimeout(() => setAnimatedWidth(result.percentage), 150);
+      return () => clearTimeout(timer);
+    } else {
+      setAnimatedWidth(0);
+    }
+  }, [result]);
+
   const totalChecked = Object.values(checked).filter(Boolean).length;
 
   return (
     <div className="max-w-3xl space-y-6">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-2xl">
         <h2 className="text-slate-100 font-semibold text-lg mb-1">
           🧬 EndoLens — Endometriosis Symptom Triage
         </h2>
@@ -136,7 +147,7 @@ export default function EndoLens() {
         QUESTION_GROUPS.map((group) => (
           <div
             key={group.id}
-            className="bg-slate-900 border border-slate-800 rounded-xl p-5"
+            className="bg-slate-900 border border-slate-800 rounded-xl p-5 shadow-xl"
           >
             <h3 className="text-slate-200 font-semibold text-sm mb-4 flex items-center gap-2">
               <span>{group.icon}</span>
@@ -148,7 +159,7 @@ export default function EndoLens() {
                   key={item.id}
                   className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-all duration-150 ${
                     checked[item.id]
-                      ? "bg-cyan-950 border-cyan-700"
+                      ? "bg-cyan-950/60 border-cyan-700 shadow-md shadow-cyan-950/30"
                       : "bg-slate-800 border-slate-700 hover:border-slate-600"
                   }`}
                 >
@@ -176,7 +187,7 @@ export default function EndoLens() {
           <button
             onClick={runEvaluation}
             disabled={totalChecked === 0}
-            className="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            className="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-cyan-500 shadow-lg shadow-cyan-600/20"
           >
             Evaluate Symptoms ({totalChecked} selected)
           </button>
@@ -186,7 +197,15 @@ export default function EndoLens() {
       {/* ── Result Card ──────────────────────────────────────────────────────── */}
       {result && (
         <div
-          className={`rounded-xl border p-6 space-y-5 ${result.band.bg} ${result.band.border}`}
+          className={`rounded-xl border p-6 space-y-5 shadow-2xl transition-all duration-300 ${
+            result.band.bg
+          } ${
+            result.band.color === "red"
+              ? "border-rose-600 shadow-[0_0_15px_rgba(244,63,94,0.3)]"
+              : result.band.color === "amber"
+              ? "border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.3)]"
+              : "border-emerald-600 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+          }`}
         >
           {/* Badge + Score */}
           <div className="flex items-center justify-between flex-wrap gap-3">
@@ -213,17 +232,17 @@ export default function EndoLens() {
             </div>
           </div>
 
-          {/* Progress Bar */}
-          <div className="w-full bg-slate-800 rounded-full h-2.5">
+          {/* Smooth animated progress scale bar widget */}
+          <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
             <div
-              className={`h-2.5 rounded-full transition-all duration-700 ${result.band.barColor}`}
-              style={{ width: `${result.percentage}%` }}
+              className={`h-2.5 rounded-full transition-all duration-700 ease-out ${result.band.barColor}`}
+              style={{ width: `${animatedWidth}%` }}
             />
           </div>
 
           {/* Clinical Note */}
-          <div className="bg-slate-900/60 rounded-lg p-4 border border-slate-700">
-            <p className="text-xs text-slate-400 uppercase tracking-widest mb-1">
+          <div className="bg-slate-900/60 rounded-lg p-4 border border-slate-800">
+            <p className="text-xs text-slate-400 uppercase tracking-widest mb-1 font-semibold">
               Clinical Guidance
             </p>
             <p className="text-slate-300 text-sm leading-relaxed">
@@ -231,29 +250,26 @@ export default function EndoLens() {
             </p>
           </div>
 
-          {/* Cyclical bowel flag */}
+          {/* Deep Infiltrating Endometriosis High-Alert Interceptor (Bowel symptoms >= 2) */}
           {result.cyclicalBowelHits >= 2 && (
-            <div className="flex gap-2 bg-purple-950 border border-purple-700 rounded-lg p-3 text-purple-300 text-xs">
-              <span>🔬</span>
+            <div className="flex items-center gap-3 bg-red-950 border-2 border-red-600 rounded-xl p-4 text-red-200 text-sm font-semibold shadow-lg shadow-red-950/50 animate-pulse">
+              <span className="text-xl">⚠️</span>
               <span>
-                <strong>Deep infiltrating pattern flagged:</strong> Multiple
-                cyclic bowel/bladder symptoms detected — this pattern is
-                clinically associated with deep infiltrating endometriosis (DIE)
-                and warrants specialist evaluation.
+                High-Probability Indicator Flagged for Deep Infiltrating Endometriosis (DIE).
               </span>
             </div>
           )}
 
-          {/* Disclaimer + Reset */}
-          <div className="flex items-center justify-between pt-2 border-t border-slate-700 flex-wrap gap-3">
+          {/* Disclaimer + Reset Control */}
+          <div className="flex items-center justify-between pt-4 border-t border-slate-850 flex-wrap gap-4">
             <p className="text-xs text-slate-600">
               ⚕ This is a screening tool only, not a medical diagnosis.
             </p>
             <button
               onClick={handleReset}
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+              className="px-5 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors border border-slate-700"
             >
-              ↩ Re-evaluate
+              Re-evaluate Screening Metrics
             </button>
           </div>
         </div>

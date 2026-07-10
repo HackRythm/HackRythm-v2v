@@ -11,9 +11,9 @@ HeraLink is an AI-powered maternal health dashboard that combines live biometric
 
 | Module | Description |
 |--------|-------------|
-| **🚨 MaternaWatch** | Real-time maternal vitals telemetry with auto-polling, risk escalation alerts, and a live BP waveform trace |
-| **💊 MilkMap** | Drug/compound lactation safety checker powered by ChromaDB RAG + clinical guidelines |
-| **🧬 EndoLens** | Weighted symptom triage wizard for endometriosis screening with colour-coded clinical guidance |
+| **🚨 MaternaWatch** | Real-time maternal vitals telemetry with auto-polling, risk escalation alerts, a live BP waveform trace, and terminal clinical logs |
+| **💊 MilkMap** | Drug/compound lactation safety checker powered by ChromaDB RAG + local latency and cache status tracking |
+| **🧬 EndoLens** | Weighted symptom triage wizard for endometriosis screening with color-coded risk bands and DIE indicators |
 
 ---
 
@@ -35,7 +35,7 @@ git clone https://github.com/HackRythm/HackRythm-v2v.git
 cd HackRythm-v2v
 ```
 
-### 2. Start the Backend
+### 2. Start the Backend (Manual CLI Execution)
 
 ```bash
 cd backend
@@ -51,22 +51,34 @@ pip install -r requirements.txt
 # Pre-populate the vector database (run once)
 python core/preprocess_knowledge.py
 
-# Start the FastAPI server
-uvicorn core.main:app --reload --host 127.0.0.1 --port 8000
+# Start the FastAPI server via Uvicorn
+python -m uvicorn backend.core.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Backend will be live at: **http://127.0.0.1:8000**  
 API docs at: **http://127.0.0.1:8000/docs**
 
-### 3. Start the Frontend
+### 3. Start the Frontend (Manual CLI Execution)
 
 ```bash
 cd frontend
+
+# Install package dependencies
 npm install
+
+# Start Vite application server
 npm run dev
 ```
 
 Frontend will be live at: **http://localhost:5173**
+
+### 4. Containerized Deploy (Docker Compose)
+
+To automatically boot the synchronized backend API cluster and Vite application server simultaneously in a closed production network workspace, simply execute:
+
+```bash
+docker-compose up --build
+```
 
 ---
 
@@ -74,9 +86,11 @@ Frontend will be live at: **http://localhost:5173**
 
 | Method | Route | Description |
 |--------|-------|-------------|
-| `POST` | `/analyze-vitals` | Evaluate maternal biometric telemetry |
-| `POST` | `/fetal-check` | Analyse fetal kick count against historical baseline |
-| `POST` | `/milkmap-query` | RAG-powered lactation drug safety lookup |
+| `GET`  | `/health` | Basic service health verification status |
+| `POST` | `/api/telemetry` | Ingest maternal smartwatch vitals & log evaluations |
+| `POST` | `/api/fetal` | Analyze fetal kick count against baseline metrics |
+| `POST` | `/api/milkmap` | RAG-powered drug lactation safety & latency checks |
+| `GET`  | `/api/logs` | Retrieve historical vitals clinical log stream |
 
 ---
 
@@ -91,20 +105,21 @@ HackRythm-v2v/
 │   │   ├── rag_engine.py            # ChromaDB vector store + sentence embeddings
 │   │   └── preprocess_knowledge.py  # Knowledge base ingestion script
 │   ├── data/
-│   │   └── vector_db/               # Persistent ChromaDB store (auto-generated)
+│   │   ├── vector_db/               # Persistent ChromaDB store (auto-generated)
+│   │   └── telemetry_log.json       # Pruned time-stamped history logs
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── MaternaWatch.jsx     # Live telemetry dashboard
-│   │   │   ├── MilkMap.jsx          # Drug safety checker
-│   │   │   ├── EndoLens.jsx         # Endometriosis screening
-│   │   │   ├── VitalWave.jsx        # Canvas-based waveform chart
-│   │   │   ├── FetalWatch.jsx       # Fetal kick counter
-│   │   │   └── Sidebar.jsx          # Navigation
+│   │   │   ├── MaternaWatch.jsx     # Live telemetry dashboard & clinical audit logs
+│   │   │   ├── MilkMap.jsx          # Drug safety checker & latency performance tracker
+│   │   │   ├── EndoLens.jsx         # Endometriosis screening triage wizard
+│   │   │   ├── VitalWave.jsx        # Canvas-based BP waveform chart
+│   │   │   ├── FetalWatch.jsx       # Fetal kick counter & variance validator
+│   │   │   └── Sidebar.jsx          # Sidebar navigation panel
 │   │   ├── utils/
-│   │   │   ├── api.js               # Centralized API layer
-│   │   │   └── telemetryGenerator.js # Maternal vitals simulator
+│   │   │   ├── api.js               # Centralized Axios API loop layer
+│   │   │   └── telemetryGenerator.js # Maternal smartwatch telemetry simulator
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   └── package.json
@@ -118,6 +133,7 @@ HackRythm-v2v/
 1. **Preprocessing** — `preprocess_knowledge.py` ingests clinical PDFs and guidelines, chunks them, generates 384-dimensional embeddings using `all-MiniLM-L6-v2`, and stores them in a persistent ChromaDB collection.
 2. **Query** — When a user submits a drug name in MilkMap, the query is embedded and cosine-similarity searched against the vector store.
 3. **Retrieval** — The top matching clinical passages are returned as context for the grounded response.
+4. **Caching** — Subsequent query matches hit the response dictionary cache layer instantly (sub-millisecond latency).
 
 ---
 

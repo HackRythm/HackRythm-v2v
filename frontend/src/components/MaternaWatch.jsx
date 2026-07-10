@@ -18,13 +18,12 @@ function VitalCardSkeleton() {
 
 // ── Single vital display card ─────────────────────────────────────────────────
 function VitalCard({ label, value, unit, status }) {
+  const isGlowMetric = ["Systolic BP", "Diastolic BP", "SpO₂", "Temperature"].includes(label);
   const statusColor =
-    status === "CRITICAL"
-      ? "border-red-500 shadow-red-500/20"
-      : status === "MODERATE"
-      ? "border-amber-500 shadow-amber-500/20"
-      : status === "ELEVATED"
-      ? "border-yellow-400 shadow-yellow-400/20"
+    isGlowMetric && status === "CRITICAL"
+      ? "border-rose-600 shadow-[0_0_15px_rgba(244,63,94,0.5)] shadow-rose-600/50"
+      : isGlowMetric && status === "MODERATE"
+      ? "border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.5)] shadow-amber-500/50"
       : "border-slate-700";
 
   return (
@@ -51,7 +50,21 @@ export default function MaternaWatch() {
   const [fetchError, setFetchError] = useState(null);
   const [isLive, setIsLive] = useState(false);
   const [backendOffline, setBackendOffline] = useState(false);
+  const [auditLogs, setAuditLogs] = useState([]);
   const intervalRef = useRef(null);
+
+  // ── Fetch Audit Logs ────────────────────────────────────────────────────────
+  async function fetchAuditLogs() {
+    try {
+      const res = await fetch("http://127.0.0.1:8000/api/logs");
+      if (res.ok) {
+        const logs = await res.json();
+        setAuditLogs(logs);
+      }
+    } catch (err) {
+      console.warn("Failed to fetch clinical audit logs:", err);
+    }
+  }
 
   // ── Core fetch handler ──────────────────────────────────────────────────────
   async function handlePullLiveVitals() {
@@ -76,20 +89,24 @@ export default function MaternaWatch() {
       } else {
         setAlert(null);
       }
+      
+      // Sync the clinical logs feed on successfully posting telemetry
+      await fetchAuditLogs();
+
     } catch (err) {
       // Detect network-level backend offline vs server error
-      if (err.message.includes("Could not reach backend")) {
-        setBackendOffline(true);
-        setIsLive(false);
-      } else {
-        setFetchError(err.message);
-      }
+      setBackendOffline(true);
+      setIsLive(false);
     } finally {
       setIsFetching(false);
     }
   }
 
   // ── Auto-poll toggle ────────────────────────────────────────────────────────
+  useEffect(() => {
+    fetchAuditLogs(); // load initial logs
+  }, []);
+
   useEffect(() => {
     if (isLive) {
       handlePullLiveVitals(); // immediate first fetch
@@ -119,13 +136,8 @@ export default function MaternaWatch() {
 
       {/* ── Backend Offline Banner ──────────────────────────────────────────── */}
       {backendOffline && (
-        <div className="flex items-center gap-3 bg-red-950 border border-red-700 rounded-xl px-5 py-3 text-red-300 text-sm">
-          <span className="text-lg">🔌</span>
-          <span>
-            <strong>Backend Offline.</strong> Start the FastAPI server at{" "}
-            <code className="font-mono text-red-200">localhost:8000</code> and
-            then resume live monitoring.
-          </span>
+        <div className="w-full bg-amber-500 border border-amber-600 text-slate-950 font-bold px-4 py-2 text-center text-sm shadow-md animate-pulse rounded-xl">
+          ⚠️ Backend Offline Backup Mode Active
         </div>
       )}
 
@@ -174,26 +186,22 @@ export default function MaternaWatch() {
           </select>
         </div>
 
-        {/* LIVE toggle */}
+        {/* Prominent 🔴 LIVE Toggle Button */}
         <button
           onClick={() => setIsLive((v) => !v)}
           disabled={backendOffline}
           className={`flex items-center gap-2 px-5 py-2 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 ${
             isLive
               ? "bg-red-600 hover:bg-red-700 text-white focus:ring-red-500 shadow-lg shadow-red-600/30"
-              : "bg-cyan-600 hover:bg-cyan-700 text-white focus:ring-cyan-500"
+              : "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700"
           } disabled:opacity-40`}
         >
-          {isLive ? (
-            <>
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
-              </span>
-              LIVE — Stop
-            </>
-          ) : (
-            <>▶ Start Live Monitor</>
+          🔴 LIVE
+          {isLive && (
+            <span className="relative flex h-2 w-2 ml-1">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500" />
+            </span>
           )}
         </button>
 
@@ -219,7 +227,7 @@ export default function MaternaWatch() {
 
       {/* ── Vital Cards Grid ───────────────────────────────────────────────── */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        {isFetching && !latestVitals
+        {!latestVitals
           ? Array.from({ length: 8 }).map((_, i) => <VitalCardSkeleton key={i} />)
           : VITAL_CARDS.map((c) => (
               <VitalCard
@@ -241,6 +249,35 @@ export default function MaternaWatch() {
           <VitalWave data={vitalsHistory} />
         </div>
       )}
+
+      {/* ── System Clinical Audit Logs Feed ────────────────────────────────── */}
+      <div className="bg-slate-950 border border-slate-850 rounded-xl p-5 font-mono text-xs shadow-2xl">
+        <h3 className="text-slate-400 text-sm font-semibold uppercase tracking-widest mb-3 flex items-center gap-2">
+          <span>📁</span> System Clinical Audit Logs
+        </h3>
+        <div className="h-40 overflow-y-auto space-y-1.5 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-transparent pr-2">
+          {auditLogs.length === 0 ? (
+            <p className="text-slate-600 italic">No clinical audit log entries retrieved.</p>
+          ) : (
+            [...auditLogs].reverse().map((log, idx) => {
+              const dateStr = new Date(log.timestamp).toLocaleString();
+              const alerts = log.analysis?.anomalies_detected?.join(", ") || "None";
+              const risk = log.analysis?.risk_status || "LOW";
+              const riskColor = risk === "CRITICAL" ? "text-rose-400" : risk === "MODERATE" ? "text-amber-400" : "text-emerald-400";
+              return (
+                <div key={idx} className="border-b border-slate-900 pb-1.5 last:border-0 last:pb-0">
+                  <span className="text-slate-500">[{dateStr}]</span>{" "}
+                  <span className={`font-bold ${riskColor}`}>[{risk}]</span>{" "}
+                  <span className="text-slate-300">Vitals: BP={log.vitals?.sys_bp}/{log.vitals?.dia_bp} HR={log.vitals?.heart_rate} SpO₂={log.vitals?.spo2} Temp={log.vitals?.temperature}°C</span>{" "}
+                  {log.analysis?.anomalies_detected?.length > 0 && (
+                    <span className="text-rose-400 font-semibold ml-2">⚠️ {alerts}</span>
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
 
       {/* ── Fetal Watch Panel ──────────────────────────────────────────────── */}
       <FetalWatch />
