@@ -1,6 +1,6 @@
 # render.yaml
 # ============================================================
-# Render Blueprint — HeraLink FastAPI Backend
+# Render Blueprint — HeraLink FastAPI Backend (Free Tier)
 # Docs: https://render.com/docs/blueprint-spec
 # ============================================================
 
@@ -11,14 +11,11 @@ services:
     rootDir: .
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn backend.core.main:app --host 0.0.0.0 --port $PORT
+    plan: free
     envVars:
       - key: GROQ_API_KEY
-        sync: false          # You will paste this in the Render dashboard
+        sync: false          # Paste this in the Render dashboard
       - key: PYTHON_VERSION
         value: "3.11"
       - key: RELOAD
         value: "false"
-    disk:
-      name: heralink-data
-      mountPath: /opt/render/project/src/backend/data
-      sizeGB: 1              # Persistent disk — keeps SQLite + ChromaDB between deploys
