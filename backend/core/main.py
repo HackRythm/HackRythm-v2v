@@ -42,6 +42,7 @@ class TelemetryPayload(BaseModel):
     blood_glucose: int
     current_hrv: float
     baseline_hrv: float
+    timestamp: str | None = None
 
 
 class FetalPayload(BaseModel):
@@ -64,12 +65,9 @@ app = FastAPI(
 )
 
 # Apply CORS middleware to prevent client-side origin blockages
-allowed_origins_raw = os.getenv("ALLOWED_ORIGINS", "*")
-allowed_origins = [origin.strip() for origin in allowed_origins_raw.split(",") if origin.strip()]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

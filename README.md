@@ -62,8 +62,12 @@ pip install -r requirements.txt
 # Pre-populate the vector database (run once)
 python core/preprocess_knowledge.py
 
-# Start the FastAPI server
-python main.py
+# Start the FastAPI server:
+# Option A: From inside the backend/ folder:
+python -m uvicorn core.main:app --reload --host 127.0.0.1 --port 8000
+
+# Option B: From the repository root directory (D:\#\HackRythm-v2v):
+python -m uvicorn backend.core.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Backend will be live at: **http://127.0.0.1:8000**  

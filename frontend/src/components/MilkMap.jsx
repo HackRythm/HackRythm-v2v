@@ -1,6 +1,6 @@
 // frontend/src/components/MilkMap.jsx
 import React, { useState } from "react";
-import { postMilkMapQuery } from "../utils/api";
+import { postMilkMapQuery, API_BASE } from "../utils/api";
 
 // ── Skeleton loader ───────────────────────────────────────────────────────────
 function ResultSkeleton() {

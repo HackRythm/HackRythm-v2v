@@ -4,9 +4,7 @@
 // that talks to the live FastAPI backend goes through these helpers so the
 // base URL, error handling, and request shape only live in one place.
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL !== undefined 
-  ? import.meta.env.VITE_API_BASE_URL 
-  : "http://127.0.0.1:8000";
+export const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 async function getJSON(path) {
   let response;
@@ -98,5 +96,3 @@ export function postMilkMapQuery(query) {
 export function getTelemetryLogs() {
   return getJSON("/api/logs");
 }
-
-export { API_BASE };
