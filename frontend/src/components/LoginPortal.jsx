@@ -1,6 +1,6 @@
 // frontend/src/components/LoginPortal.jsx
 import React, { useState } from "react";
-import { API_BASE } from "../utils/api";
+import { registerUser, loginUser } from "../utils/api";
 
 export default function LoginPortal({ onLoginSuccess }) {
   const [isRegister, setIsRegister] = useState(false);
@@ -57,17 +57,7 @@ export default function LoginPortal({ onLoginSuccess }) {
           height: parseFloat(height),
         };
 
-        const res = await fetch(`${API_BASE}/api/auth/register`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.detail || "Registration failed.");
-        }
-
+        const data = await registerUser(payload);
         setSuccessMsg("Maternal profile registered successfully! Proceeding to Sign-In.");
         setIsRegister(false);
       } else {
@@ -76,16 +66,7 @@ export default function LoginPortal({ onLoginSuccess }) {
           password: password,
         };
 
-        const res = await fetch(`${API_BASE}/api/auth/login`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.detail || "Invalid credentials.");
-        }
+        const data = await loginUser(payload);
 
         // Commit authentication state + metadata object to localStorage
         localStorage.setItem("isAuthenticated", "true");
