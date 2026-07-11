@@ -13,8 +13,8 @@ Women's health — particularly maternal and reproductive health — is chronica
 
 ## Important Links
 
-* **Live Deployment Link:** *(coming soon)*
-* **Demo Video Link:** *(coming soon)*
+* **Live Deployment Link:** *https://hack-rythm-v2v-d097ruoe1-chaseitjuices-projects.vercel.app?_vercel_share=p7HEQrOwk6OsN3FfnKPeFNRzDDMF3tpj*
+* **Demo Video Link:** *https://drive.google.com/file/d/1BTTpv4QnRkww8VLW91xad5Ndqj7cXtkx/view?usp=sharing*
 
 ---
 
