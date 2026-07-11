@@ -281,21 +281,14 @@ def check_emergency_alert(latest: VitalsSummary, history: list[VitalsSummary], t
 
 class MedicalRAGEngine:
     def __init__(self):
-        self._embeddings = None
+        print("  [RAG] Loading SentenceTransformers embedding model...")
+        self.embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         
         # Resolve path to persistent vector database
         _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
         _BACKEND_DIR = os.path.abspath(os.path.join(_SCRIPT_DIR, os.pardir))
         self.vector_db_dir = os.path.join(_BACKEND_DIR, "data", "vector_db")
         self.vector_store = None
-
-    @property
-    def embeddings(self):
-        if self._embeddings is None:
-            print("  [RAG] Loading SentenceTransformers embedding model...")
-            from langchain_community.embeddings import HuggingFaceEmbeddings
-            self._embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-        return self._embeddings
 
     def initialize_knowledge_base(self):
         # Attempt to load persistent Chroma DB collection first
