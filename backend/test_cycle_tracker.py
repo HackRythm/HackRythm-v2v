@@ -4,8 +4,17 @@ Integration tests for the Menstrual Cycle Tracker endpoints.
 Verifies: log storage, history retrieval, AI predictions, and
 that existing EndoLens triage endpoint remains unaffected.
 """
+import os
+import sys
 import unittest
 import datetime
+
+# Ensure project root is in sys.path so `backend.*` imports work regardless of CWD
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_PROJECT_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, os.pardir))
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
 from fastapi.testclient import TestClient
 from backend.core.main import app
 

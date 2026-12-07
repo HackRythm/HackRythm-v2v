@@ -58,7 +58,12 @@ export default function MaternaWatch({ user }) {
     const userId = user?.user_id;
     if (!userId) return;
     try {
-      const res = await fetch(`${API_BASE}/api/logs?user_id=${userId}`);
+      const res = await fetch(`${API_BASE}/api/logs?user_id=${encodeURIComponent(userId)}`, {
+        headers: {
+          "bypass-tunnel-reminder": "true",
+          "X-Tunnel-Skip-AntiPhishing-Page": "true",
+        },
+      });
       if (res.ok) {
         const logs = await res.json();
         setAuditLogs(logs);

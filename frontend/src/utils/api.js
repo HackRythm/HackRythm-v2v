@@ -4,7 +4,11 @@
 // that talks to the live FastAPI backend goes through these helpers so the
 // base URL, error handling, and request shape only live in one place.
 
-export const API_BASE = (import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000").replace(/\/$/, "");
+export const API_BASE = (
+  import.meta.env.VITE_API_BASE ||
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://127.0.0.1:8000"
+).replace(/\/$/, "");
 
 
 // Added so localtunnel passes programmatic requests through without showing

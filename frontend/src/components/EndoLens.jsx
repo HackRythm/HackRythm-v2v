@@ -201,7 +201,7 @@ export default function EndoLens({ user }) {
       {activeTab === "cycle" && <CycleTracker user={user} />}
 
       {/* ── Tab A: Symptom Triage (existing — unchanged) ─────────────────── */}
-      {activeTab === "triage" && <>}
+      {activeTab === "triage" && <>
       <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
         <h2 className="text-slate-100 font-semibold text-lg mb-1">
           🧬 EndoLens — Endometriosis Symptom Triage

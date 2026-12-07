@@ -608,7 +608,7 @@ async def update_companion_profile(payload: UpdateProfilePayload):
     """
     Save the updated clinical metadata details to the user's sqlite entry.
     """
-    updates = payload.dict(exclude_unset=True)
+    updates = payload.model_dump(exclude_unset=True)
     user_id = updates.pop("user_id")
     success = update_user_profile(user_id, updates)
     if not success:

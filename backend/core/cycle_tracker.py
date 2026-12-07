@@ -26,9 +26,8 @@ os.makedirs(_DATA_DIR, exist_ok=True)
 # ── Internal imports ───────────────────────────────────────────────────────────
 from backend.core.auth_db import get_user_profile
 from backend.core.rag_engine import MaternalRAGEngine
-from groq import Groq
+from backend.core.llm_engine import _has_valid_groq_key, _get_groq_client
 
-_groq_client = Groq(api_key=os.environ.get("GROQ_API_KEY", ""))
 _rag = MaternalRAGEngine()
 
 
@@ -260,39 +259,53 @@ def generate_cycle_prediction(user_id: str) -> dict:
     )
 
     # ── LLM call ──────────────────────────────────────────────────────────────
-    ai_insights = "AI insights unavailable."
     irregular_pattern = stats["stddev"] > 7
-    influencing_factors: list[str] = []
-    recommendations: list[str] = []
+    influencing_factors: list[str] = [
+        f"Observed cycle trend: {stats['trend']}",
+        f"Cycle variability (std dev): {stats['stddev']} days",
+    ]
+    recommendations: list[str] = [
+        "Continue logging cycle start/end dates and symptoms to improve prediction confidence.",
+        "Maintain balanced iron-rich nutrition, hydration, and consistent sleep hygiene.",
+        "Track any severe pain, unusually heavy flow, or skipped cycles for your OB-GYN visit.",
+    ]
     consult_advice = "Consult your OB-GYN if you notice significant changes in your cycle pattern."
+    ai_insights = (
+        f"Based on {len(history)} logged cycle(s) with an average length of {stats['mean']} days "
+        f"({stats['confidence']} confidence), your next period is projected around "
+        f"{windows['predicted_next_start']} and estimated ovulation around {windows['ovulation_window_start']}. "
+        "These predictions are statistical estimates and should not replace clinical medical advice."
+    )
 
-    try:
-        chat_response = _groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            temperature=0.4,
-            max_tokens=1024,
-        )
-        raw = chat_response.choices[0].message.content or ""
+    client = _get_groq_client() if _has_valid_groq_key() else None
+    if client is not None:
+        try:
+            chat_response = client.chat.completions.create(
+                model="llama-3.3-70b-versatile",
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                temperature=0.4,
+                max_tokens=1024,
+            )
+            raw = chat_response.choices[0].message.content or ""
 
-        # Extract JSON block
-        import re
-        json_blocks = re.findall(r"```json\s*(.*?)\s*```", raw, re.DOTALL)
-        if json_blocks:
-            meta = json.loads(json_blocks[-1].strip())
-            irregular_pattern = meta.get("irregular_pattern_detected", irregular_pattern)
-            influencing_factors = meta.get("influencing_factors", [])
-            recommendations = meta.get("recommendations", [])
-            consult_advice = meta.get("consult_advice", consult_advice)
-            ai_insights = meta.get("ai_insights", raw)
-        else:
-            ai_insights = raw
+            # Extract JSON block
+            import re
+            json_blocks = re.findall(r"```json\s*(.*?)\s*```", raw, re.DOTALL)
+            if json_blocks:
+                meta = json.loads(json_blocks[-1].strip())
+                irregular_pattern = meta.get("irregular_pattern_detected", irregular_pattern)
+                influencing_factors = meta.get("influencing_factors", influencing_factors)
+                recommendations = meta.get("recommendations", recommendations)
+                consult_advice = meta.get("consult_advice", consult_advice)
+                ai_insights = meta.get("ai_insights", raw)
+            else:
+                ai_insights = raw
 
-    except Exception as e:
-        ai_insights = f"[AI insights temporarily unavailable: {e}]"
+        except Exception as e:
+            print(f"[CycleTracker] Groq API call failed ({e}); using statistical fallback.")
 
     return {
         "cycle_count": len(history),
